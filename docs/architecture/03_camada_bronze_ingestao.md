@@ -8,14 +8,14 @@ Este documento descreve a arquitetura do **Ciclo 1 (Camada Bronze)**, responsáv
 > **Documentações Modulares da Camada Bronze**:
 > 1. [**`src/bronze/README.md`**](../../src/bronze/README.md): Arquitetura interna, diagramas de sequência e catálogo de métodos das classes extratoras (`AneelArcGisExtractor` e `InpeQueimadasExtractor`).
 > 2. [**`src/bronze/FONTES_E_APIS.md`**](../../src/bronze/FONTES_E_APIS.md): Especificação completa dos 6 provedores governamentais, endpoints HTTP, parâmetros de query, paginação e anomalias de formato nos dados brutos.
-> 3. [**`src/bronze/DICIONARIO_DADOS.md`**](../../src/bronze/DICIONARIO_DADOS.md): Esquema físico detalhado (colunas e tipos originais) de todos os arquivos persistidos em `src/bronze/data/`.
+> 3. [**`src/bronze/DICIONARIO_DADOS.md`**](../../src/bronze/DICIONARIO_DADOS.md): Esquema físico detalhado (colunas e tipos originais) de todos os arquivos persistidos em `data/bronze/`.
 
 ---
 
 ## 1. Papel Arquitetural e Princípio da Imutabilidade
 
 A Camada Bronze atua como a fronteira de entrada do sistema (*Landing / Raw Zone*). Seus componentes seguem três regras operacionais:
-1. **Fidelidade à Fonte Original**: Os arquivos baixados (GeoJSON, Shapefile ou CSV) são armazenados em `src/bronze/data/` exatamente como fornecidos pelas autarquias governamentais, preservando nomes de colunas, sistemas de coordenadas nativos (`EPSG:4326` ou `EPSG:4674`) e valores sentinela originais.
+1. **Fidelidade à Fonte Original**: Os arquivos baixados (GeoJSON, Shapefile ou CSV) são armazenados em `data/bronze/` exatamente como fornecidos pelas autarquias governamentais, preservando nomes de colunas, sistemas de coordenadas nativos (`EPSG:4326` ou `EPSG:4674`) e valores sentinela originais.
 2. **Tolerância a Falhas de Rede e Paginação**: Extratores HTTP implementam controle de timeout, retentativas com *backoff* exponencial e paginação determinística para contornar limites de transferência de servidores públicos.
 3. **Injeção de Dependência (`http_client`)**: Os extratores recebem sessões HTTP injetáveis no construtor, permitindo testes automatizados determinísticos em [`src/bronze/tests/`](../../src/bronze/tests/) sem requisições externas.
 
@@ -34,7 +34,7 @@ flowchart LR
         S6["6. CNES / DATASUS<br>(CSV Dump `;`)"]
     end
 
-    subgraph BRONZE_STORAGE ["Persistência Imutável (src/bronze/data/)"]
+    subgraph BRONZE_STORAGE ["Persistência Imutável (data/bronze/)"]
         B1[("inpe_bdqueimadas/<br>focos_brutos_*.csv")]
         B2[("geosampa_aneel/<br>Linhas, Subestações, Isolados (.geojson)")]
         B3[("funai_terras_indigenas/<br>tis_poligonais_portaria.geojson")]

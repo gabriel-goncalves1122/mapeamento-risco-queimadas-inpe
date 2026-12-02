@@ -19,12 +19,12 @@ scripts/
 ├── bootstrap_stack.sh                     # Provisionamento de diretórios, permissões e bootstrap do Superset
 ├── run_tests.sh                           # Executor padronizado da suíte pytest via uv
 ├── run/                                   # Pipeline operacional numerado (Etapas 01 a 05)
-│   ├── 01_etl_batch.sh                    # Etapa 01: Execução paralela das 7 Dimensões Silver
-│   ├── 02_modelos_ciencia.sh              # Etapa 02: Cálculo de centralidade de grafos do SIN (NetworkX)
-│   ├── 03_docker_e_kafka.sh               # Etapa 03: Subida dos contêineres Docker e criação de tópicos Kafka
-│   ├── 04_druid_dimensoes.sh              # Etapa 04: Submissão de Lookups URI e ingestão batch no Druid
+│   ├── 01_batch_etl.sh                    # Etapa 01: Execução paralela das 7 Dimensões Silver
+│   ├── 02_science_models.sh              # Etapa 02: Cálculo de centralidade de grafos do SIN (NetworkX)
+│   ├── 03_docker_kafka.sh               # Etapa 03: Subida dos contêineres Docker e criação de tópicos Kafka
+│   ├── 04_druid_dimensions.sh              # Etapa 04: Submissão de Lookups URI e ingestão batch no Druid
 │   ├── 04_druid_lookups.py                # CLI Python que aciona DruidLookupRegistrar
-│   └── 05_streaming_eventos.sh            # Etapa 05: Registro de supervisores Kafka e disparo do streaming
+│   └── 05_streaming_events.sh            # Etapa 05: Registro de supervisores Kafka e disparo do streaming
 ├── benchmarks/                            # Suíte de avaliação de desempenho e capacidade do Druid
 │   ├── capacity_metadata.py               # Definições de cenários, queries e metadados experimentais
 │   ├── compare_capacity_results.py        # Consolidador estatístico entre perfis de hardware
@@ -34,14 +34,14 @@ scripts/
 │   ├── benchmark_runner/                  # Motor de carga concorrente e coletor de telemetria Docker
 │   └── report_generator/                  # Geradores de figuras e tabelas estatísticas
 ├── maintenance/                           # Utilitários de diagnóstico e recarga do cluster OLAP
-│   ├── executar_validacoes_sql_druid.py   # Validador de latência e retorno das queries SQL no Broker
+│   ├── run_druid_sql_validations.py   # Validador de latência e retorno das queries SQL no Broker
 │   ├── run_superset_sector_queries.py     # Executor de consultas analíticas setoriais (ONS, FUNAI, Saúde)
 │   ├── update_docs_and_configs.py         # Utilitário de inspeção e sincronização de configurações
-│   ├── reindex_com_sample_bucket.sh       # Reindexação de segmentos adicionando a coluna sample_bucket
+│   ├── reindex_sample_bucket.sh       # Reindexação de segmentos adicionando a coluna sample_bucket
 │   └── druid_reload/                      # Rotinas de recarga de supervisores e fatos no Druid
 │       ├── reload_all.sh
 │       ├── reload_event_fact.sh
-│       └── reinicio_completo.sh
+│       └── druid_reload/full_reset.sh
 └── setup/                                 # Scripts auxiliares de configuração local
     └── register_datasets_superset.py      # Registro programático de datasets no Apache Superset
 ```
@@ -54,19 +54,19 @@ O fluxo de implantação local é dividido em 5 etapas sequenciais independentes
 
 ```mermaid
 flowchart LR
-    S1["01_etl_batch.sh<br>(7 Dimensões Silver)"] --> S2["02_modelos_ciencia.sh<br>(Grafos SIN NetworkX)"]
-    S2 --> S3["03_docker_e_kafka.sh<br>(Docker + Tópicos Kafka)"]
-    S3 --> S4["04_druid_dimensoes.sh<br>(23 Lookups + Batch Specs)"]
-    S4 --> S5["05_streaming_eventos.sh<br>(Supervisores + Streaming)"]
+    S1["01_batch_etl.sh<br>(7 Dimensões Silver)"] --> S2["02_science_models.sh<br>(Grafos SIN NetworkX)"]
+    S2 --> S3["03_docker_kafka.sh<br>(Docker + Tópicos Kafka)"]
+    S3 --> S4["04_druid_dimensions.sh<br>(23 Lookups + Batch Specs)"]
+    S4 --> S5["05_streaming_events.sh<br>(Supervisores + Streaming)"]
 ```
 
 | Etapa | Script | Módulos Python / Serviços Acionados | Artefatos e Efeitos Produzidos |
 | :-: | :--- | :--- | :--- |
-| **01** | [`run/01_etl_batch.sh`](run/01_etl_batch.sh) | `uv run python src/silver/etl/run_etl.py` | Gera os 7 arquivos CSV de dimensão em `src/silver/data/dimensions/` e valida integridade primária. |
-| **02** | [`run/02_modelos_ciencia.sh`](run/02_modelos_ciencia.sh) | `uv run python src/gold/science/networkx/network_builder.py` | Constrói o grafo do SIN, calcula `betweenness_score_norm` e `risco_cascata` e atualiza `dim_ons_subestacoes.csv`. |
-| **03** | [`run/03_docker_e_kafka.sh`](run/03_docker_e_kafka.sh) | `docker compose up -d` + `kafka-topics.sh` | Inicializa os contêineres e garante a existência dos tópicos `streaming_focos_incendio` e `streaming_eventos_incendio`. |
-| **04** | [`run/04_druid_dimensoes.sh`](run/04_druid_dimensoes.sh) | [`run/04_druid_lookups.py`](run/04_druid_lookups.py) (`DruidLookupRegistrar`) + API Overlord (`:8081/druid/indexer/v1/task`) | Registra os 23 Lookups URI em memória e submete as 7 tasks `index_parallel` das dimensões estáticas. |
-| **05** | [`run/05_streaming_eventos.sh`](run/05_streaming_eventos.sh) | API Overlord (`:8081/druid/indexer/v1/supervisor`) + `ProdutorEventosStreaming` | Registra os supervisores `fato_focos_incendio.json` e `fato_eventos_incendio.json` e inicia a publicação em streaming. |
+| **01** | [`run/01_batch_etl.sh`](run/01_batch_etl.sh) | `uv run python src/silver/etl/run_etl.py` | Gera os 7 arquivos CSV de dimensão em `data/silver/dimensions/` e valida integridade primária. |
+| **02** | [`run/02_science_models.sh`](run/02_science_models.sh) | `uv run python src/gold/science/networkx/network_builder.py` | Constrói o grafo do SIN, calcula `betweenness_score_norm` e `risco_cascata` e atualiza `dim_ons_subestacoes.csv`. |
+| **03** | [`run/03_docker_kafka.sh`](run/03_docker_kafka.sh) | `docker compose up -d` + `kafka-topics.sh` | Inicializa os contêineres e garante a existência dos tópicos `streaming_focos_incendio` e `streaming_eventos_incendio`. |
+| **04** | [`run/04_druid_dimensions.sh`](run/04_druid_dimensions.sh) | [`run/04_druid_lookups.py`](run/04_druid_lookups.py) (`DruidLookupRegistrar`) + API Overlord (`:8081/druid/indexer/v1/task`) | Registra os 23 Lookups URI em memória e submete as 7 tasks `index_parallel` das dimensões estáticas. |
+| **05** | [`run/05_streaming_events.sh`](run/05_streaming_events.sh) | API Overlord (`:8081/druid/indexer/v1/supervisor`) + `ProdutorEventosStreaming` | Registra os supervisores `fato_focos_incendio.json` e `fato_eventos_incendio.json` e inicia a publicação em streaming. |
 
 ### Parâmetros do Orquestrador Mestre ([`run_all.sh`](run_all.sh))
 ```bash
@@ -108,9 +108,9 @@ O subpacote [`scripts/benchmarks/`](benchmarks/) implementa a infraestrutura exp
 
 | Utilitário | Comando de Execução | Função Operacional |
 | :--- | :--- | :--- |
-| [`executar_validacoes_sql_druid.py`](maintenance/executar_validacoes_sql_druid.py) | `uv run python scripts/maintenance/executar_validacoes_sql_druid.py` | Executa a bateria de consultas SQL de validação contra o Broker (`localhost:8082`), verificando integridade dos joins com os 23 Lookups e latência de resposta. |
+| [`run_druid_sql_validations.py`](maintenance/run_druid_sql_validations.py) | `uv run python scripts/maintenance/run_druid_sql_validations.py` | Executa a bateria de consultas SQL de validação contra o Broker (`localhost:8082`), verificando integridade dos joins com os 23 Lookups e latência de resposta. |
 | [`run_superset_sector_queries.py`](maintenance/run_superset_sector_queries.py) | `uv run python scripts/maintenance/run_superset_sector_queries.py` | Executa o catálogo completo de queries setoriais (`infra/superset/queries/`) para auditar tempos de resposta por painel (ONS, FUNAI, Saúde/CNES, Rodovias). |
-| [`reindex_com_sample_bucket.sh`](maintenance/reindex_com_sample_bucket.sh) | `./scripts/maintenance/reindex_com_sample_bucket.sh` | Reindexa segmentos existentes no Druid aplicando a expressão de hash determinístico `sample_bucket` (`0..99`). |
+| [`reindex_sample_bucket.sh`](maintenance/reindex_sample_bucket.sh) | `./scripts/maintenance/reindex_sample_bucket.sh` | Reindexa segmentos existentes no Druid aplicando a expressão de hash determinístico `sample_bucket` (`0..99`). |
 | [`druid_reload/reload_all.sh`](maintenance/druid_reload/reload_all.sh) | `./scripts/maintenance/druid_reload/reload_all.sh` | Reinicia supervisores, recarrega os 23 mapas de lookup no Coordinator e reenvia especificações de tabelas fato após atualizações de schema. |
 
 ---

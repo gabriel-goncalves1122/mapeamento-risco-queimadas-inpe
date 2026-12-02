@@ -7,15 +7,9 @@ data/results/performance/druid_capacity/<timestamp>/<scenario>/*.csv
 import argparse
 import csv
 import json
-import sys
 from pathlib import Path
 
-# Scripts chamados por caminho precisam enxergar o pacote do projeto.
-PROJECT_ROOT_PATH = Path(__file__).resolve().parents[2]
-if str(PROJECT_ROOT_PATH) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT_PATH))
-
-from scripts.benchmarks.capacity_metadata import DEFAULT_MATRIX_ROOT  # noqa: E402
+from scripts.benchmarks.capacity_metadata import DEFAULT_MATRIX_ROOT
 
 
 def read_csv(path):

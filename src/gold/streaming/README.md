@@ -139,13 +139,13 @@ Quando `--progress-jsonl` ou `--progress-csv` são fornecidos, cada chunk proces
 
 ---
 
-## 4. Produtores de Streaming (`produtor_focos.py` e `produtor_eventos.py`)
+## 4. Produtores de Streaming (`producer_focus.py` e `producer_events.py`)
 
 ### 4.1 Fluxo Operacional de Janelas Fechadas Dual-Branch
 
 O sistema dispõe de dois modos de publicação:
-- **Modo Atômico Isolado ([`ProdutorFocosStreaming`](produtor_focos.py#L41-L162))**: lê o CSV bruto em chunks (`CHUNK_SIZE_FOCOS = 10000`), enriquece cada linha individualmente via [`ProcessadorFocos.transformar`](../../silver/streaming_processing/processador.py#L31-L33) e publica no tópico `streaming_focos_incendio`.
-- **Modo Dual-Branch com Micro-Batching de Janela Fechada ([`ProdutorEventosStreaming`](produtor_eventos.py#L72-L230))**: publica simultaneamente os focos atômicos válidos em `streaming_focos_incendio` e os clusters ST-DBSCAN consolidados em `streaming_eventos_incendio`.
+- **Modo Atômico Isolado ([`ProdutorFocosStreaming`](producer_focus.py#L41-L162))**: lê o CSV bruto em chunks (`CHUNK_SIZE_FOCOS = 10000`), enriquece cada linha individualmente via [`ProcessadorFocos.transformar`](../../silver/streaming_processing/focus_processor.py#L31-L33) e publica no tópico `streaming_focos_incendio`.
+- **Modo Dual-Branch com Micro-Batching de Janela Fechada ([`ProdutorEventosStreaming`](producer_events.py#L72-L230))**: publica simultaneamente os focos atômicos válidos em `streaming_focos_incendio` e os clusters ST-DBSCAN consolidados em `streaming_eventos_incendio`.
 
 ```mermaid
 sequenceDiagram
@@ -187,24 +187,24 @@ sequenceDiagram
 
 ### 4.2 Catálogo de Funções e Classes dos Produtores
 
-#### Módulo [`produtor_focos.py`](produtor_focos.py)
+#### Módulo [`producer_focus.py`](producer_focus.py)
 
 | Símbolo | Assinatura | Retorno | Descrição Técnica |
 | :--- | :--- | :--- | :--- |
-| [`linha_para_dict`](produtor_focos.py#L28-L32) | `(linha: Any)` | `dict[str, Any]` | Converte `namedtuple` produzida por `chunk.itertuples(index=False)` (`_asdict()`) ou `Mapping` em `dict` padrão. |
-| [`validar_payload_json`](produtor_focos.py#L35-L38) | `(payload: dict[str, Any])` | `bool` | Executa `json.dumps(payload, ensure_ascii=False, allow_nan=False)` antes de enfileirar no Kafka para rejeitar registros com `NaN`/`Inf` na origem. |
-| [`ProdutorFocosStreaming._run`](produtor_focos.py#L63-L162) | `(self, *args, **kwargs)` | `dict[str, Any]` | Verifica os 8 arquivos obrigatórios (`verificar_arquivos_obrigatorios()`), abre o `KafkaStreamClient` via bloco `with`, itera sobre `RAW_FOCOS` em chunks, executa `processador.transformar` e `kafka_client.enviar(topico, payload_final)` com `flush()` ao fim de cada chunk. Retorna dicionário de telemetria (`total_lido`, `total_enviado`, `total_erros`, `total_coord_invalidas`, `tempo_total_s`, `taxa_msg_s`). |
-| [`iniciar_produtor`](produtor_focos.py#L165-L167) | `()` | `dict[str, Any]` | Entrypoint CLI que instancia e executa `ProdutorFocosStreaming().execute()`. |
+| [`linha_para_dict`](producer_focus.py#L28-L32) | `(linha: Any)` | `dict[str, Any]` | Converte `namedtuple` produzida por `chunk.itertuples(index=False)` (`_asdict()`) ou `Mapping` em `dict` padrão. |
+| [`validar_payload_json`](producer_focus.py#L35-L38) | `(payload: dict[str, Any])` | `bool` | Executa `json.dumps(payload, ensure_ascii=False, allow_nan=False)` antes de enfileirar no Kafka para rejeitar registros com `NaN`/`Inf` na origem. |
+| [`ProdutorFocosStreaming._run`](producer_focus.py#L63-L162) | `(self, *args, **kwargs)` | `dict[str, Any]` | Verifica os 8 arquivos obrigatórios (`verificar_arquivos_obrigatorios()`), abre o `KafkaStreamClient` via bloco `with`, itera sobre `RAW_FOCOS` em chunks, executa `processador.transformar` e `kafka_client.enviar(topico, payload_final)` com `flush()` ao fim de cada chunk. Retorna dicionário de telemetria (`total_lido`, `total_enviado`, `total_erros`, `total_coord_invalidas`, `tempo_total_s`, `taxa_msg_s`). |
+| [`iniciar_produtor`](producer_focus.py#L165-L167) | `()` | `dict[str, Any]` | Entrypoint CLI que instancia e executa `ProdutorFocosStreaming().execute()`. |
 
-#### Módulo [`produtor_eventos.py`](produtor_eventos.py)
+#### Módulo [`producer_events.py`](producer_events.py)
 
 | Símbolo | Assinatura | Retorno | Descrição Técnica |
 | :--- | :--- | :--- | :--- |
-| [`_config_eventos`](produtor_eventos.py#L33-L35) | `(cfg: Any = settings)` | `EventoConfig` | Constrói `EventoConfig` a partir do objeto de configuração ativo via `EventoConfig.from_settings(cfg)`. |
-| [`_enviar_payload`](produtor_eventos.py#L60-L69) | `(kafka_client, topico: str, payload: Any, auditoria: IO[str] \| None = None)` | `None` | Converte `payload` (se possuir `.model_dump()`) em dicionário, envia ao tópico via `kafka_client.enviar(topico, payload_dict)` e, se `auditoria` estiver aberto, grava a linha JSONL correspondente. |
-| [`ProdutorEventosStreaming._run`](produtor_eventos.py#L96-L230) | `(self, debug_jsonl=None, progress_jsonl=None, progress_csv=None)` | `dict[str, Any]` | Executa o replay em janelas temporais fechadas gerenciando `StreamingAuditLogger` e `KafkaStreamClient` em um bloco `with` duplo. Retorna dicionário consolidado contendo `raw_lidas`, `focos_validos`, `focos_enviados`, `eventos_enviados`, `erros_janela` e `tempo_total_s`. |
-| [`iniciar_produtor`](produtor_eventos.py#L233-L243) | `(debug_jsonl=None, progress_jsonl=None, progress_csv=None)` | `dict[str, Any]` | Fachada funcional para execução programática ou via orquestrador. |
-| [`main`](produtor_eventos.py#L246-L258) | `()` | `None` | Parser CLI (`argparse`) que aceita `--debug-jsonl`, `--progress-jsonl` e `--progress-csv`. |
+| [`_config_eventos`](producer_events.py#L33-L35) | `(cfg: Any = settings)` | `EventoConfig` | Constrói `EventoConfig` a partir do objeto de configuração ativo via `EventoConfig.from_settings(cfg)`. |
+| [`_enviar_payload`](producer_events.py#L60-L69) | `(kafka_client, topico: str, payload: Any, auditoria: IO[str] \| None = None)` | `None` | Converte `payload` (se possuir `.model_dump()`) em dicionário, envia ao tópico via `kafka_client.enviar(topico, payload_dict)` e, se `auditoria` estiver aberto, grava a linha JSONL correspondente. |
+| [`ProdutorEventosStreaming._run`](producer_events.py#L96-L230) | `(self, debug_jsonl=None, progress_jsonl=None, progress_csv=None)` | `dict[str, Any]` | Executa o replay em janelas temporais fechadas gerenciando `StreamingAuditLogger` e `KafkaStreamClient` em um bloco `with` duplo. Retorna dicionário consolidado contendo `raw_lidas`, `focos_validos`, `focos_enviados`, `eventos_enviados`, `erros_janela` e `tempo_total_s`. |
+| [`iniciar_produtor`](producer_events.py#L233-L243) | `(debug_jsonl=None, progress_jsonl=None, progress_csv=None)` | `dict[str, Any]` | Fachada funcional para execução programática ou via orquestrador. |
+| [`main`](producer_events.py#L246-L258) | `()` | `None` | Parser CLI (`argparse`) que aceita `--debug-jsonl`, `--progress-jsonl` e `--progress-csv`. |
 
 ---
 

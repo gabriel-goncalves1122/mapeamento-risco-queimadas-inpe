@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 08 — Metodologia: Arquitetura SIRDA 2.0 | TCC 1 UNIFEI</title>
+    <link rel="stylesheet" href="assets/presentation.css">
+    <style>
+        .arch-flow {
+            display: grid;
+            grid-template-columns: 1fr 48px 1fr 48px 1fr 48px 1fr;
+            align-items: stretch;
+            gap: 8px;
+        }
+        .arch-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--ember);
+        }
+        .arch-col {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .arch-col h3 {
+            font-family: var(--font-display);
+            font-size: 27px;
+            margin: 0;
+            color: var(--navy);
+        }
+        .arch-box {
+            background: var(--surface-muted);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .arch-box strong {
+            display: block;
+            font-size: 21px;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .arch-box span {
+            font-size: 19px;
+            color: var(--text-muted);
+            line-height: 1.35;
+            display: block;
+        }
+    </style>
+</head>
+<body data-prev="slide_07.html" data-next="slide_09.html" data-index="index.html">
+    <div class="deck-viewport">
+        <div class="deck-stage">
+            <section class="slide active slide-bg-grid">
+                <div class="top-stripe"></div>
+                <div class="slide-shell">
+                    <header class="slide-header anim d1">
+                        <div>
+                            <div class="eyebrow eyebrow-navy">05 • Metodologia e Stack Tecnológica</div>
+                            <h2 class="slide-title">Arquitetura Alvo SIRDA 2.0 (Híbrida: Lote + Streaming + GeoAI)</h2>
+                            <p class="slide-subtitle">Preservando o padrão Functional Core, Imperative Shell (FCIS) em Python 3.12 via Astral uv</p>
+                        </div>
+                        <div class="header-meta">Dagster • DuckDB • Druid • FastMCP</div>
+                    </header>
+
+                    <div class="slide-body">
+                        <div class="arch-flow anim d2">
+                            <div class="arch-col" style="border-top: 6px solid var(--amber);">
+                                <span class="badge badge-ember">1. Bronze &amp; Clima</span>
+                                <h3>Fontes Expandidas</h3>
+                                <div class="arch-box">
+                                    <strong>Focos &amp; Ativos</strong>
+                                    <span>INPE, ONS, ANEEL, FUNAI, CNES, DNIT</span>
+                                </div>
+                                <div class="arch-box">
+                                    <strong>Vento &amp; Combustível</strong>
+                                    <span>ERA5 / INMET (vento 10m, UR%) + MapBiomas Fogo</span>
+                                </div>
+                                <div class="arch-box">
+                                    <strong>Histórico SIN</strong>
+                                    <span>Perturbações e cortes de carga do ONS (2007–2026)</span>
+                                </div>
+                            </div>
+
+                            <div class="arch-arrow">→</div>
+
+                            <div class="arch-col" style="border-top: 6px solid var(--teal);">
+                                <span class="badge badge-teal">2. Functional Core</span>
+                                <h3>Processamento Puro</h3>
+                                <div class="arch-box">
+                                    <strong>Contratos Pydantic</strong>
+                                    <span>Validação estrita nas bordas de ingestão</span>
+                                </div>
+                                <div class="arch-box">
+                                    <strong>Uber H3 (Res. 7 e 9)</strong>
+                                    <span>Conversão vetorial para índices inteiros <span class="mono">uint64</span></span>
+                                </div>
+                                <div class="arch-box">
+                                    <strong>Elipses + Grafos</strong>
+                                    <span>Buffers orientados pelo vento + NetworkX SIN</span>
+                                </div>
+                            </div>
+
+                            <div class="arch-arrow">→</div>
+
+                            <div class="arch-col" style="border-top: 6px solid var(--navy);">
+                                <span class="badge badge-navy">3. Armazenamento Híbrido</span>
+                                <h3>Batch + Tempo Real</h3>
+                                <div class="arch-box">
+                                    <strong>DuckDB Embedded</strong>
+                                    <span>Extensões <span class="mono">spatial</span>, <span class="mono">h3</span> e <span class="mono">vss</span> sobre GeoParquet</span>
+                                </div>
+                                <div class="arch-box">
+                                    <strong>Kafka → Apache Druid</strong>
+                                    <span>Simulação de streaming para ingestão colunar OLAP</span>
+                                </div>
+                                <div class="arch-box">
+                                    <strong>Orquestração</strong>
+                                    <span>Dagster (com avaliação comparativa de Airflow)</span>
+                                </div>
+                            </div>
+
+                            <div class="arch-arrow">→</div>
+
+                            <div class="arch-col" style="border-top: 6px solid var(--ember);">
+                                <span class="badge badge-ember">4. Inteligência Ativa</span>
+                                <h3>Consumo &amp; Ação</h3>
+                                <div class="arch-box">
+                                    <strong>Apache Superset</strong>
+                                    <span>Dashboards táticos + camada hexagonal H3</span>
+                                </div>
+                                <div class="arch-box">
+                                    <strong>Webhooks + SitRep PDF</strong>
+                                    <span>Alertas com <em>cooldown</em> (Telegram / REST)</span>
+                                </div>
+                                <div class="arch-box">
+                                    <strong>Servidor FastMCP + RAG</strong>
+                                    <span>Consultas em português com grounding documental</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-soft-navy anim d3" style="padding: 18px 28px; flex-direction: row; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 22px; color: var(--navy);"><strong>Princípio de Engenharia (FCIS):</strong> Regras matemáticas (H3, elipses, índices) são funções puras testáveis sem Docker; Kafka, DuckDB, Druid e Webhooks ficam isolados na casca OO.</span>
+                            <span class="badge badge-navy">Python 3.12 • uv</span>
+                        </div>
+                    </div>
+
+                    <footer class="slide-footer">
+                        <span>Arquitetura SIRDA 2.0 • 05-materiais_e_metodos.tex</span>
+                        <span>Slide 08 / 15</span>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="notes-drawer">
+        <h4>Notas de Apresentação (Tecla N)</h4>
+        <p>Explique a arquitetura da esquerda para a direita: primeiro validamos as novas bases (vento, vegetação, apagões) em lote no DuckDB (que já possui extensões spatial, h3 e busca vetorial vss nativas); depois publicamos no Kafka para manter a simulação em tempo real no Druid; e no topo conectamos Webhooks e FastMCP.</p>
+    </div>
+
+    <nav class="deck-controls">
+        <a href="index.html">Índice</a>
+        <a href="slide_07.html">← Anterior</a>
+        <span class="counter">08 / 15</span>
+        <a href="slide_09.html">Próximo →</a>
+        <button type="button" data-action="toggle-notes">Notas (N)</button>
+        <button type="button" data-action="fullscreen">Tela Cheia (F)</button>
+    </nav>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

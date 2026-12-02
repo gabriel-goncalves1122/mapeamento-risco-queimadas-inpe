@@ -9,6 +9,9 @@ Este diretório centraliza os modelos oficiais da coordenação de **Engenharia 
 ```text
 docs/academic/tcc/
 ├── README.md                                           # Este portal de documentação
+├── apresentacao_tcc1/                                  # Apresentação modular em HTML (1 arquivo por slide)
+│   ├── index.html                                      # Painel de navegação dos 15 slides (1920x1080)
+│   └── slide_01.html .. slide_15.html                  # Slides individuais (Motivação, IC, Metodologia, Resultados, Cronograma)
 ├── exemplos_e_templates/                               # Templates oficiais UNIFEI e referências
 │   ├── LEIAM-ME.txt                                    # Regras de formatação (Arial, 10pt/12pt, xelatex)
 │   ├── referencias_aprovadas/                          # Planos de trabalho reais aprovados

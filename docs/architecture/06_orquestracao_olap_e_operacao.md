@@ -69,7 +69,7 @@ A infraestrutura definida em [`docker-compose.yaml`](../../docker-compose.yaml) 
 ```mermaid
 flowchart LR
     Kafka(["Apache Kafka (9092)<br>streaming_focos_incendio<br>streaming_eventos_incendio"]) --> MM["MiddleManager (8091)<br>Kafka Indexing Service"]
-    CSVs[("7 CSVs Silver<br>/opt/src/silver/data/dimensions")] -.-> Coord["Coordinator & Overlord (8081)<br>23 Lookups cachedNamespace"]
+    CSVs[("7 CSVs Silver<br>/opt/data/silver/dimensions")] -.-> Coord["Coordinator & Overlord (8081)<br>23 Lookups cachedNamespace"]
     MM -->|"Handoff de Segmentos Diários"| Hist["Historical (8083)<br>Colunar LZ4 + Bitmaps Roaring"]
     Coord -->|"Sincroniza Lookups em RAM"| Broker["Broker (8082)<br>Motor SQL + Scatter-Gather"]
     MM --> Broker
@@ -87,7 +87,7 @@ flowchart LR
 ## 3. Automação Operacional e Avaliação de Capacidade (`scripts/`)
 
 O diretório [`scripts/`](../../scripts/README.md) provê o ferramental procedural para operação da stack e reprodução dos experimentos científicos:
-- **Pipeline Sequencial (`scripts/run/01..05` e `run_all.sh`)**: automatiza em 5 etapas a geração das dimensões Silver (`01_etl_batch.sh`), o cálculo de centralidade do SIN (`02_modelos_ciencia.sh`), a inicialização do Docker/Kafka (`03_docker_e_kafka.sh`), a carga de Lookups e dimensões no Druid (`04_druid_dimensoes.sh`) e o disparo do streaming de eventos (`05_streaming_eventos.sh`).
+- **Pipeline Sequencial (`scripts/run/01..05` e `run_all.sh`)**: automatiza em 5 etapas a geração das dimensões Silver (`01_batch_etl.sh`), o cálculo de centralidade do SIN (`02_science_models.sh`), a inicialização do Docker/Kafka (`03_docker_kafka.sh`), a carga de Lookups e dimensões no Druid (`04_druid_dimensions.sh`) e o disparo do streaming de eventos (`05_streaming_events.sh`).
 - **Suíte de Benchmarking (`scripts/benchmarks/`)**: avalia o comportamento do cluster Druid sob 3 perfis de hardware (`scenario_01_baseline`, `scenario_02_balanced`, `scenario_03_query_heavy`) e níveis crescentes de concorrência ($1$ a $16$ clientes simultâneos), cujos resultados estão documentados em [`docs/performance/README.md`](../performance/README.md).
 
 ---

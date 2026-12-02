@@ -35,12 +35,12 @@ A tabela abaixo detalha os limites estritos configurados no [`docker-compose.yam
 Em decorrência da reestruturação semântica sob `src/` (ADR 001), todos os volumes dimensionais montados nos contêineres refletem a nova árvore física:
 
 * **Dimensões Silver**:
-  `- ./src/silver/data:/opt/src/silver/data:ro`
-  *(com montagem legada de compatibilidade `./src/silver/data:/opt/pipelines/silver/data:ro`)*.
-  Permite que o Coordinator do Druid acesse os CSVs das 7 dimensões via protocolo local `file:///opt/src/silver/data/dimensions/*.csv` para construção dos mapas de *Lookup* em memória RAM sem tráfego de rede.
+  `- ./data/silver:/opt/data/silver:ro`
+  *(com montagem legada de compatibilidade `./data/silver:/opt/data/silver:ro`)*.
+  Permite que o Coordinator do Druid acesse os CSVs das 7 dimensões via protocolo local `file:///opt/data/silver/dimensions/*.csv` para construção dos mapas de *Lookup* em memória RAM sem tráfego de rede.
 * **Tabelas Fato Gold**:
-  `- ./src/gold/data:/opt/src/gold/data:ro`
-  Permite ao MiddleManager ingerir lotes históricos via task `index_parallel` apontando para `/opt/src/gold/data/fatos`.
+  `- ./data/gold:/opt/data/gold:ro`
+  Permite ao MiddleManager ingerir lotes históricos via task `index_parallel` apontando para `/opt/data/gold/fatos`.
 * **Deep Storage Compartilhado**:
   Volume Docker `druid_shared:/opt/shared` montado em Coordinator, Historical e MiddleManager, atuando como o armazenamento persistente (*Deep Storage*) de segmentos colunares indexados com compressão LZ4.
 * **Metadados Persistentes**:

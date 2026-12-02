@@ -11,7 +11,7 @@ Este documento sintetiza a arquitetura da **Camada Silver** ([`src/silver/`](../
 > 1. [**`src/silver/README.md`**](../../src/silver/README.md): Hub geral da Camada Silver.
 > 2. [**`src/silver/utils/README.md`**](../../src/silver/utils/README.md): Catálogo completo das funções puras de limpeza (`cleaners.py`, `string_helpers.py`, `keys.py`, `geo_helpers.py`, `df_helpers.py`) e do codec geométrico `PathJsonCodec`.
 > 3. [**`src/silver/etl/README.md`**](../../src/silver/etl/README.md): Especificação dos 7 pipelines ETL (`ETLDim*`), regras de classificação, joins espaciais (`sjoin`, `sjoin_nearest`, `overlay`) e thresholds.
-> 4. [**`src/silver/DICIONARIO_DADOS.md`**](../../src/silver/DICIONARIO_DADOS.md): Esquema físico (colunas, tipos, chaves primárias/estrangeiras e volumetria) dos 7 CSVs em `src/silver/data/dimensions/`.
+> 4. [**`src/silver/DICIONARIO_DADOS.md`**](../../src/silver/DICIONARIO_DADOS.md): Esquema físico (colunas, tipos, chaves primárias/estrangeiras e volumetria) dos 7 CSVs em `data/silver/dimensions/`.
 > 5. [**`src/silver/validators/README.md`**](../../src/silver/validators/README.md): Validadores `DimensionIntegrityValidator`, `HospitalMunicipioJoinValidator` e catálogo dos 23 Lookups URI registrados por `DruidLookupRegistrar`.
 > 6. [**`src/silver/spatial/README.md`**](../../src/silver/spatial/README.md): Arquitetura interna do `MotorEspacial`, `SpatialLayer`, `SpatialLayerCatalog` e `DistanceClassifier`.
 > 7. [**`src/silver/streaming_processing/README.md`**](../../src/silver/streaming_processing/README.md): Pipeline funcional `transformar_foco`, funções de extração (`extractor.py`) e equações matemáticas dos índices (`calculators.py`).

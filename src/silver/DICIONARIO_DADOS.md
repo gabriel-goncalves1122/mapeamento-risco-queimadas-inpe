@@ -1,8 +1,8 @@
-# Dicionário de Dados Estrutural: Camada Silver — Dimensões Conformadas (`src/silver/data/dimensions/`)
+# Dicionário de Dados Estrutural: Camada Silver — Dimensões Conformadas (`data/silver/dimensions/`)
 
 > **Trilha Modular — Etapa 08 de 18 (Ciclo 2.3 — Dicionário de Dados Dimensional (`src/silver/`))**: [Anterior: Ciclo 2.2 — Pipelines ETL das 7 Dimensões (`src/silver/etl/`)](etl/README.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 2.4 — Validadores de Qualidade e 23 Lookups URI (`src/silver/validators/`)](validators/README.md)
 
-Este documento especifica os esquemas físicos das 7 tabelas de dimensão geradas pelos pipelines de [`src/silver/etl/`](etl/README.md) e persistidas em `src/silver/data/dimensions/`. Todos os arquivos seguem a codificação `UTF-8`, delimitador vírgula (`,`), `csv.QUOTE_MINIMAL`, coordenadas em `EPSG:4326` e geometrias serializadas no contrato `path_json`.
+Este documento especifica os esquemas físicos das 7 tabelas de dimensão geradas pelos pipelines de [`src/silver/etl/`](etl/README.md) e persistidas em `data/silver/dimensions/`. Todos os arquivos seguem a codificação `UTF-8`, delimitador vírgula (`,`), `csv.QUOTE_MINIMAL`, coordenadas em `EPSG:4326` e geometrias serializadas no contrato `path_json`.
 
 ---
 
@@ -81,7 +81,7 @@ erDiagram
 ## 2. Especificação das Tabelas de Dimensão
 
 ### 2.1 `dim_municipios_coordenadas.csv` (5.564 linhas, 10 colunas)
-Gerada por [`ETLDimMunicipios`](etl/etl_dim_municipios.py).
+Gerada por [`ETLDimMunicipios`](etl/dim_municipalities.py).
 
 | Coluna | Tipo | Papel | Exemplo Real | Regra de Formação / Domínio |
 |:---|:---:|:---:|:---|:---|
@@ -99,7 +99,7 @@ Gerada por [`ETLDimMunicipios`](etl/etl_dim_municipios.py).
 ---
 
 ### 2.2 `dim_hospitais_cnes.csv` (550.882 linhas, 15 colunas)
-Gerada por [`ETLDimHospitais`](etl/etl_dim_hospitais.py).
+Gerada por [`ETLDimHospitais`](etl/dim_hospitals.py).
 
 | Coluna | Tipo | Papel | Exemplo Real | Regra de Formação / Domínio |
 |:---|:---:|:---:|:---|:---|
@@ -122,7 +122,7 @@ Gerada por [`ETLDimHospitais`](etl/etl_dim_hospitais.py).
 ---
 
 ### 2.3 `dim_terras_indigenas.csv` (650 linhas, 18 colunas)
-Gerada por [`ETLDimTerrasIndigenas`](etl/etl_dim_terras_indigenas.py).
+Gerada por [`ETLDimTerrasIndigenas`](etl/dim_indigenous_lands.py).
 
 | Coluna | Tipo | Papel | Exemplo Real | Regra de Formação / Domínio |
 |:---|:---:|:---:|:---|:---|
@@ -148,7 +148,7 @@ Gerada por [`ETLDimTerrasIndigenas`](etl/etl_dim_terras_indigenas.py).
 ---
 
 ### 2.4 `dim_ons_linhas_transmissao.csv` (1.817 linhas, 11 colunas)
-Gerada por [`ETLDimLinhasTransmissao`](etl/etl_dim_ons_linhas_transmissao.py).
+Gerada por [`ETLDimLinhasTransmissao`](etl/dim_transmission_lines.py).
 
 | Coluna | Tipo | Papel | Exemplo Real | Regra de Formação / Domínio |
 |:---|:---:|:---:|:---|:---|
@@ -167,7 +167,7 @@ Gerada por [`ETLDimLinhasTransmissao`](etl/etl_dim_ons_linhas_transmissao.py).
 ---
 
 ### 2.5 `dim_ons_subestacoes.csv` (627 linhas, 13 colunas)
-Gerada inicialmente por [`ETLDimSubestacoes`](etl/etl_dim_ons_subestacoes.py) (10 colunas) e enriquecida topologicamente por [`SINNetworkCentralityModel`](../gold/science/networkx/network_builder.py) (+3 colunas de grafos).
+Gerada inicialmente por [`ETLDimSubestacoes`](etl/dim_substations.py) (10 colunas) e enriquecida topologicamente por [`SINNetworkCentralityModel`](../gold/science/networkx/network_builder.py) (+3 colunas de grafos).
 
 | Coluna | Tipo | Papel | Exemplo Real | Regra de Formação / Domínio |
 |:---|:---:|:---:|:---|:---|
@@ -188,7 +188,7 @@ Gerada inicialmente por [`ETLDimSubestacoes`](etl/etl_dim_ons_subestacoes.py) (1
 ---
 
 ### 2.6 `dim_ons_sistemas_isolados.csv` (120 linhas, 9 colunas)
-Gerada por [`ETLDimSistemasIsolados`](etl/etl_dim_ons_sistemas_isolados.py).
+Gerada por [`ETLDimSistemasIsolados`](etl/dim_isolated_systems.py).
 
 | Coluna | Tipo | Papel | Exemplo Real | Regra de Formação / Domínio |
 |:---|:---:|:---:|:---|:---|
@@ -205,7 +205,7 @@ Gerada por [`ETLDimSistemasIsolados`](etl/etl_dim_ons_sistemas_isolados.py).
 ---
 
 ### 2.7 `dim_rodovias_federais.csv` (14.255 linhas, 11 colunas)
-Gerada por [`ETLDimRodoviasFederais`](etl/etl_dim_rodovias_federais.py).
+Gerada por [`ETLDimRodoviasFederais`](etl/dim_federal_highways.py).
 
 | Coluna | Tipo | Papel | Exemplo Real | Regra de Formação / Domínio |
 |:---|:---:|:---:|:---|:---|

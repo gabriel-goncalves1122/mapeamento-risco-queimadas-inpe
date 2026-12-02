@@ -2,7 +2,7 @@
 
 > **Trilha Modular — Etapa 07 de 18 (Ciclo 2.2 — Pipelines ETL das 7 Dimensões (`src/silver/etl/`))**: [Anterior: Ciclo 2.1 — Utilitários de Limpeza e Geometria (`src/silver/utils/`)](../utils/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 2.3 — Dicionário de Dados Dimensional (`src/silver/`)](../DICIONARIO_DADOS.md)
 
-O pacote `src/silver/etl/` implementa os 7 pipelines de Extração, Transformação e Carga (ETL) responsáveis por converter os arquivos brutos da Camada Bronze nas tabelas de dimensão do modelo **Snowflake** (`src/silver/data/dimensions/*.csv`). Todas as classes herdam de [`BaseETL`](../utils/base.py) (`ExecutablePipelineStep`), operando sobre `GeoDataFrames` e aplicando as funções puras de limpeza de [`src/silver/utils/`](../utils/README.md).
+O pacote `src/silver/etl/` implementa os 7 pipelines de Extração, Transformação e Carga (ETL) responsáveis por converter os arquivos brutos da Camada Bronze nas tabelas de dimensão do modelo **Snowflake** (`data/silver/dimensions/*.csv`). Todas as classes herdam de [`BaseETL`](../utils/base.py) (`ExecutablePipelineStep`), operando sobre `GeoDataFrames` e aplicando as funções puras de limpeza de [`src/silver/utils/`](../utils/README.md).
 
 ---
 
@@ -19,13 +19,13 @@ flowchart TB
     end
 
     subgraph Pipelines ["Pipelines de Dimensão (src/silver/etl/)"]
-        P_MUN["1. etl_dim_municipios.py<br>ETLDimMunicipios"]
-        P_TI["2. etl_dim_terras_indigenas.py<br>ETLDimTerrasIndigenas"]
-        P_HOSP["3. etl_dim_hospitais.py<br>ETLDimHospitais"]
-        P_LT["4. etl_dim_ons_linhas_transmissao.py<br>ETLDimLinhasTransmissao"]
-        P_SUB["5. etl_dim_ons_subestacoes.py<br>ETLDimSubestacoes"]
-        P_SIS["6. etl_dim_ons_sistemas_isolados.py<br>ETLDimSistemasIsolados"]
-        P_ROD["7. etl_dim_rodovias_federais.py<br>ETLDimRodoviasFederais"]
+        P_MUN["1. dim_municipalities.py<br>ETLDimMunicipios"]
+        P_TI["2. dim_indigenous_lands.py<br>ETLDimTerrasIndigenas"]
+        P_HOSP["3. dim_hospitals.py<br>ETLDimHospitais"]
+        P_LT["4. dim_transmission_lines.py<br>ETLDimLinhasTransmissao"]
+        P_SUB["5. dim_substations.py<br>ETLDimSubestacoes"]
+        P_SIS["6. dim_isolated_systems.py<br>ETLDimSistemasIsolados"]
+        P_ROD["7. dim_federal_highways.py<br>ETLDimRodoviasFederais"]
     end
 
     RUN --> P_MUN
@@ -55,9 +55,9 @@ flowchart TB
 
 ## 2. Detalhamento Técnico por Pipeline de Dimensão
 
-### 2.1 Dimensão de Municípios (`ETLDimMunicipios` — [`etl_dim_municipios.py`](etl_dim_municipios.py))
-* **Entrada:** `src/bronze/data/ibge/municipios_br.geojson` (5.564 polígonos).
-* **Saída:** `src/silver/data/dimensions/dim_municipios_coordenadas.csv` (10 colunas).
+### 2.1 Dimensão de Municípios (`ETLDimMunicipios` — [`dim_municipalities.py`](dim_municipalities.py))
+* **Entrada:** `data/bronze/ibge/municipios_br.geojson` (5.564 polígonos).
+* **Saída:** `data/silver/dimensions/dim_municipios_coordenadas.csv` (10 colunas).
 
 #### Fluxo de Transformação e Regras de Limpeza
 1. **Extração de Códigos IBGE (`_validar_codigo_ibge`)**:
@@ -76,13 +76,13 @@ flowchart TB
 
 ---
 
-### 2.2 Dimensão de Hospitais e Unidades de Saúde (`ETLDimHospitais` — [`etl_dim_hospitais.py`](etl_dim_hospitais.py))
+### 2.2 Dimensão de Hospitais e Unidades de Saúde (`ETLDimHospitais` — [`dim_hospitals.py`](dim_hospitals.py))
 * **Entradas:**
-  - `src/bronze/data/datasus/cnes_aux/tbEstabelecimento202603.csv`
-  - `src/bronze/data/datasus/cnes_aux/tbMunicipio202603.csv`
-  - `src/bronze/data/datasus/cnes_aux/tbTipoUnidade202603.csv`
+  - `data/bronze/datasus/cnes_aux/tbEstabelecimento202603.csv`
+  - `data/bronze/datasus/cnes_aux/tbMunicipio202603.csv`
+  - `data/bronze/datasus/cnes_aux/tbTipoUnidade202603.csv`
   - Malhas de referência: `municipios_br.geojson` (IBGE) e `mapa_terras_indigenas.geojson` (FUNAI).
-* **Saída:** `src/silver/data/dimensions/dim_hospitais_cnes.csv` (550.882 registros, 15 colunas).
+* **Saída:** `data/silver/dimensions/dim_hospitais_cnes.csv` (550.882 registros, 15 colunas).
 
 ```mermaid
 flowchart TD
@@ -96,7 +96,7 @@ flowchart TD
     SJoinTI --> OutCSV["Deduplicação por codigo_cnes e escrita CSV"]
 ```
 
-#### Funções Puras de Classificação Assistencial (`etl_dim_hospitais.py`)
+#### Funções Puras de Classificação Assistencial (`dim_hospitals.py`)
 
 | Função | Assinatura | Regras e Domínio de Saída |
 |:---|:---|:---|
@@ -108,9 +108,9 @@ flowchart TD
 
 ---
 
-### 2.3 Dimensão de Terras Indígenas (`ETLDimTerrasIndigenas` — [`etl_dim_terras_indigenas.py`](etl_dim_terras_indigenas.py))
+### 2.3 Dimensão de Terras Indígenas (`ETLDimTerrasIndigenas` — [`dim_indigenous_lands.py`](dim_indigenous_lands.py))
 * **Entradas:** `mapa_terras_indigenas.geojson`, `tis_poligonais.csv` e `municipios_br.geojson`.
-* **Saída:** `src/silver/data/dimensions/dim_terras_indigenas.csv` (650 registros, 18 colunas).
+* **Saída:** `data/silver/dimensions/dim_terras_indigenas.csv` (650 registros, 18 colunas).
 
 ```mermaid
 flowchart TD
@@ -132,9 +132,9 @@ flowchart TD
 
 ---
 
-### 2.4 Dimensão de Linhas de Transmissão ONS (`ETLDimLinhasTransmissao` — [`etl_dim_ons_linhas_transmissao.py`](etl_dim_ons_linhas_transmissao.py))
-* **Entrada:** `src/bronze/data/aneel/linhas_transmissao_ons.geojson` (1.817 feições).
-* **Saída:** `src/silver/data/dimensions/dim_ons_linhas_transmissao.csv` (1.817 registros, 11 colunas).
+### 2.4 Dimensão de Linhas de Transmissão ONS (`ETLDimLinhasTransmissao` — [`dim_transmission_lines.py`](dim_transmission_lines.py))
+* **Entrada:** `data/bronze/aneel/linhas_transmissao_ons.geojson` (1.817 feições).
+* **Saída:** `data/silver/dimensions/dim_ons_linhas_transmissao.csv` (1.817 registros, 11 colunas).
 
 #### Funções de Extração e Classificação de `ETLDimLinhasTransmissao`
 - **`_extrair_numero_texto(texto)`**: Converte notação ANEEL `"13P8"` em `"13.8"` via `re.sub(r"(\d+)P(\d+)", r"\1.\2", t)` e extrai o primeiro float via regex `r"(\d+(?:\.\d+)?)"`.
@@ -149,9 +149,9 @@ flowchart TD
 
 ---
 
-### 2.5 Dimensão de Subestações ONS (`ETLDimSubestacoes` — [`etl_dim_ons_subestacoes.py`](etl_dim_ons_subestacoes.py))
-* **Entrada:** `src/bronze/data/aneel/subestacoes_ons.geojson` (627 feições `Point`).
-* **Saída:** `src/silver/data/dimensions/dim_ons_subestacoes.csv` (627 registros, 10 colunas base + 3 colunas enriquecidas pelo modelo de grafos NetworkX na Camada Gold).
+### 2.5 Dimensão de Subestações ONS (`ETLDimSubestacoes` — [`dim_substations.py`](dim_substations.py))
+* **Entrada:** `data/bronze/aneel/subestacoes_ons.geojson` (627 feições `Point`).
+* **Saída:** `data/silver/dimensions/dim_ons_subestacoes.csv` (627 registros, 10 colunas base + 3 colunas enriquecidas pelo modelo de grafos NetworkX na Camada Gold).
 
 #### Funções e Regras de Transformação
 - **`_normalizar_nome(row)`**: Extrai `"Nome"` do `PopupInfo` e prefixa com `"SUBESTACAO "`, fazendo fallback para o campo `Name`.
@@ -164,9 +164,9 @@ flowchart TD
 
 ---
 
-### 2.6 Dimensão de Sistemas Isolados ONS (`ETLDimSistemasIsolados` — [`etl_dim_ons_sistemas_isolados.py`](etl_dim_ons_sistemas_isolados.py))
-* **Entrada:** `src/bronze/data/aneel/sistemas_isolados_ons.geojson` (120 feições `Point`).
-* **Saída:** `src/silver/data/dimensions/dim_ons_sistemas_isolados.csv` (120 registros, 9 colunas).
+### 2.6 Dimensão de Sistemas Isolados ONS (`ETLDimSistemasIsolados` — [`dim_isolated_systems.py`](dim_isolated_systems.py))
+* **Entrada:** `data/bronze/aneel/sistemas_isolados_ons.geojson` (120 feições `Point`).
+* **Saída:** `data/silver/dimensions/dim_ons_sistemas_isolados.csv` (120 registros, 9 colunas).
 
 #### Funções e Regras de Transformação
 - **`_extrair_nome_sistema(row)`**: Higieniza `Name` ou extrai o prefixo antes do hífen em `PopupInfo` (`"Afuá - PA"` $\rightarrow$ `"AFUA"`).
@@ -177,9 +177,9 @@ flowchart TD
 
 ---
 
-### 2.7 Dimensão de Rodovias Federais DNIT (`ETLDimRodoviasFederais` — [`etl_dim_rodovias_federais.py`](etl_dim_rodovias_federais.py))
-* **Entrada:** `src/bronze/data/dnit/mapa_rodovias_federais.geojson` (14.255 feições `LineString`).
-* **Saída:** `src/silver/data/dimensions/dim_rodovias_federais.csv` (14.255 registros, 11 colunas).
+### 2.7 Dimensão de Rodovias Federais DNIT (`ETLDimRodoviasFederais` — [`dim_federal_highways.py`](dim_federal_highways.py))
+* **Entrada:** `data/bronze/dnit/mapa_rodovias_federais.geojson` (14.255 feições `LineString`).
+* **Saída:** `data/silver/dimensions/dim_rodovias_federais.csv` (14.255 registros, 11 colunas).
 
 #### Funções e Regras de Transformação
 - **Geração de Chave Primária Determinística (`_gerar_id_trecho_unico`)**:

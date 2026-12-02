@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 02 — Contextualização | TCC 1 UNIFEI</title>
+    <link rel="stylesheet" href="assets/presentation.css">
+</head>
+<body data-prev="slide_01.html" data-next="slide_03.html" data-index="index.html">
+    <div class="deck-viewport">
+        <div class="deck-stage">
+            <section class="slide active slide-bg-grid">
+                <div class="top-stripe"></div>
+                <div class="slide-shell">
+                    <header class="slide-header anim d1">
+                        <div>
+                            <div class="eyebrow">01 • Contextualização do Problema</div>
+                            <h2 class="slide-title">Coordenadas Isoladas Não Geram Consciência Situacional</h2>
+                            <p class="slide-subtitle">Secas severas mantêm queimadas críticas no Brasil, exigindo resposta imediata sobre o que está ameaçado</p>
+                        </div>
+                        <div class="header-meta">SIRDA 1.0 → 2.0</div>
+                    </header>
+
+                    <div class="slide-body">
+                        <div class="grid-3 anim d2">
+                            <div class="card card-accent-ember">
+                                <span class="badge badge-ember" style="margin-bottom: 14px;">Impacto Socioambiental</span>
+                                <h3>Terras Indígenas e Comunidades</h3>
+                                <p>Mais de <strong>160 Terras Indígenas</strong> registraram focos de calor, incluindo o incêndio que destruiu <strong>38 moradias na Aldeia Canoanã</strong> (Ilha do Bananal, TO).</p>
+                            </div>
+                            <div class="card card-accent-navy">
+                                <span class="badge badge-navy" style="margin-bottom: 14px;">Saúde &amp; Logística</span>
+                                <h3>Hospitais (SUS) e Rodovias</h3>
+                                <p>Fumaça densa eleva atendimentos respiratórios na rede pública de saúde e provoca interdições críticas em corredores rodoviários federais.</p>
+                            </div>
+                            <div class="card card-accent-amber">
+                                <span class="badge badge-ember" style="margin-bottom: 14px;">Setor Elétrico (SIN)</span>
+                                <h3>Risco de Curto-Circuito (Flashover)</h3>
+                                <p>Calor e fuligem sob linhas de transmissão reduzem o isolamento dielétrico do ar, provocando desligamentos forçados e risco de blecaute em cascata.</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-soft-navy anim d3" style="flex-direction: row; align-items: center; justify-content: space-between; gap: 36px;">
+                            <div style="flex: 1;">
+                                <h3 style="margin-bottom: 8px;">O Gargalo Técnico Original</h3>
+                                <p>Os dados abertos do INPE trazem apenas pontos isolados (latitude e longitude). Cruzar <strong>milhões de detecções</strong> contra malhas vetoriais dispersas (ONS, FUNAI, CNES, DNIT, IBGE) em consultas SQL relacionais gera lentidão incompatível com emergências.</p>
+                            </div>
+                            <div style="min-width: 340px; text-align: right; font-family: var(--font-mono); font-size: 22px; color: var(--navy); font-weight: 700;">
+                                INPE + 6 Órgãos Públicos<br>
+                                <span style="color: var(--ember);">→ Resposta em Sub-Segundo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-footer">
+                        <span>Motivação Inicial • Consciência Situacional (Endsley, 1995)</span>
+                        <span>Slide 02 / 15</span>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="notes-drawer">
+        <h4>Notas de Apresentação (Tecla N)</h4>
+        <p>Explique que um ponto vermelho no BDQueimadas não responde à pergunta operacional: "há um hospital, uma aldeia ou um linhão de 500 kV a poucos quilômetros desse fogo?". Além disso, os dados governamentais vivem em órgãos diferentes, e fazer spatial join em banco relacional na hora da consulta é lento demais.</p>
+    </div>
+
+    <nav class="deck-controls">
+        <a href="index.html">Índice</a>
+        <a href="slide_01.html">← Anterior</a>
+        <span class="counter">02 / 15</span>
+        <a href="slide_03.html">Próximo →</a>
+        <button type="button" data-action="toggle-notes">Notas (N)</button>
+        <button type="button" data-action="fullscreen">Tela Cheia (F)</button>
+    </nav>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

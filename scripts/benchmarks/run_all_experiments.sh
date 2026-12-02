@@ -14,7 +14,7 @@ export UV_CACHE_DIR=/tmp/uv-cache
 echo "🚀 INICIANDO BATERIA CIENTÍFICA COMPLETA DE TESTES..."
 echo "1. Validando integridade dos Dados e Contratos (Pytest)..."
 cd "$PROJECT_ROOT"
-uv run pytest infrastructure/tests/integration/test_data_integrity.py
+uv run pytest infra/tests/integration/test_data_integrity.py
 
 echo "========================================================================"
 echo "2. Executando Matriz de Capacidade de Estresse (Docker + Druid)"

@@ -1,11 +1,11 @@
-{
+﻿{
   "type": "index_parallel",
   "spec": {
     "ioConfig": {
       "type": "index_parallel",
       "inputSource": {
         "type": "local",
-        "baseDir": "/opt/src/silver/data/dimensions",
+        "baseDir": "/opt/data/silver/dimensions",
         "filter": "dim_hospitais_cnes.csv"
       },
       "inputFormat": {

@@ -8,26 +8,21 @@ from __future__ import annotations
 
 import os
 import subprocess
-import sys
 import time
 from pathlib import Path
 from typing import Any, Sequence
 
-_ROOT = str(Path(__file__).resolve().parents[3])
-if _ROOT not in sys.path:
-    sys.path.insert(0, _ROOT)
-
 from src.core.contracts.contracts import DataValidatorBase, ExecutablePipelineStep, ValidationReport
-from src.bronze.extractors.ingestao_aneel import AneelArcGisExtractor
-from src.silver.etl.etl_dim_hospitais import ETLDimHospitais
-from src.silver.etl.etl_dim_municipios import ETLDimMunicipios
-from src.silver.etl.etl_dim_ons_linhas_transmissao import ETLDimLinhasTransmissao
-from src.silver.etl.etl_dim_ons_sistemas_isolados import ETLDimSistemasIsolados
-from src.silver.etl.etl_dim_ons_subestacoes import ETLDimSubestacoes
-from src.silver.etl.etl_dim_rodovias_federais import ETLDimRodoviasFederais
-from src.silver.etl.etl_dim_terras_indigenas import ETLDimTerrasIndigenas
-from src.silver.validators.dimensao_integridade_validator import DimensionIntegrityValidator
-from src.silver.validators.valida_joins_municipios_hospital import HospitalMunicipioJoinValidator
+from src.bronze.extractors.ingestion_aneel import AneelArcGisExtractor
+from src.silver.etl.dim_hospitals import ETLDimHospitais
+from src.silver.etl.dim_municipalities import ETLDimMunicipios
+from src.silver.etl.dim_transmission_lines import ETLDimLinhasTransmissao
+from src.silver.etl.dim_isolated_systems import ETLDimSistemasIsolados
+from src.silver.etl.dim_substations import ETLDimSubestacoes
+from src.silver.etl.dim_federal_highways import ETLDimRodoviasFederais
+from src.silver.etl.dim_indigenous_lands import ETLDimTerrasIndigenas
+from src.silver.validators.dimension_integrity import DimensionIntegrityValidator
+from src.silver.validators.hospital_municipality_joins import HospitalMunicipioJoinValidator
 
 CURRENT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -36,18 +31,18 @@ VALIDATORS_DIR = CURRENT_DIR.parent / "validators"
 
 # Mantido para retrocompatibilidade com scripts externos que inspecionam a ordem batch
 SCRIPTS_PIPELINE = [
-    ("etl_dim_municipios.py", CURRENT_DIR / "etl_dim_municipios.py"),
-    ("etl_dim_hospitais.py", CURRENT_DIR / "etl_dim_hospitais.py"),
-    ("etl_dim_terras_indigenas.py", CURRENT_DIR / "etl_dim_terras_indigenas.py"),
-    ("etl_dim_rodovias_federais.py", CURRENT_DIR / "etl_dim_rodovias_federais.py"),
-    ("ingestao_aneel.py", BRONZE_SRC / "ingestao_aneel.py"),
-    ("etl_dim_ons_linhas_transmissao.py", CURRENT_DIR / "etl_dim_ons_linhas_transmissao.py"),
-    ("etl_dim_ons_subestacoes.py", CURRENT_DIR / "etl_dim_ons_subestacoes.py"),
-    ("etl_dim_ons_sistemas_isolados.py", CURRENT_DIR / "etl_dim_ons_sistemas_isolados.py"),
+    ("dim_municipalities.py", CURRENT_DIR / "dim_municipalities.py"),
+    ("dim_hospitals.py", CURRENT_DIR / "dim_hospitals.py"),
+    ("dim_indigenous_lands.py", CURRENT_DIR / "dim_indigenous_lands.py"),
+    ("dim_federal_highways.py", CURRENT_DIR / "dim_federal_highways.py"),
+    ("ingestion_aneel.py", BRONZE_SRC / "ingestion_aneel.py"),
+    ("dim_transmission_lines.py", CURRENT_DIR / "dim_transmission_lines.py"),
+    ("dim_substations.py", CURRENT_DIR / "dim_substations.py"),
+    ("dim_isolated_systems.py", CURRENT_DIR / "dim_isolated_systems.py"),
 ]
 
 SCRIPTS_VALIDACAO = [
-    ("valida_joins_municipios_hospital.py", VALIDATORS_DIR / "valida_joins_municipios_hospital.py"),
+    ("hospital_municipality_joins.py", VALIDATORS_DIR / "hospital_municipality_joins.py"),
 ]
 
 

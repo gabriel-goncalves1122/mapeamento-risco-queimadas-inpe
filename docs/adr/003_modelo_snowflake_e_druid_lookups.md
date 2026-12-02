@@ -22,13 +22,13 @@ Em cenários de incêndios florestais massivos (com picos de milhares de focos o
 Adotamos a **Modelagem Snowflake Estrita** associada ao mecanismo de **Lookups em Memória RAM (`cachedNamespace`)** no Apache Druid:
 
 1. **Veto a Strings Decorativas no Payload da Tabela Fato**:
-   - Os contratos [`FocoFatoPayload`](../../src/core/domain/foco_fato_payload.py) e [`EventoFatoPayload`](../../src/core/domain/evento_fato_payload.py) contêm **exclusivamente**:
+   - Os contratos [`FocoFatoPayload`](../../src/core/domain/fire_focus_payload.py) e [`EventoFatoPayload`](../../src/core/domain/fire_event_payload.py) contêm **exclusivamente**:
      - Chaves Temporais e Primárias (`data_hora`, `id_foco_orbital`, `fire_event_id`).
      - Chaves Estrangeiras (`fk_municipio_ibge`, `fk_linha_transmissao`, `fk_subestacao`, `fk_terra_indigena`, etc.).
      - Métricas Físicas e Analíticas (`frp`, `risco_fogo`, `precipitacao_mm`, `distancia_*_km`, `area_mancha_km2`).
      - Geometrias compactas `path_json`.
 2. **Carga das Dimensões via URI Lookups**:
-   - As 7 tabelas de dimensão geradas pela Camada Silver são carregadas via protocolo local `file:///opt/src/silver/data/dimensions/*.csv`.
+   - As 7 tabelas de dimensão geradas pela Camada Silver são carregadas via protocolo local `file:///opt/data/silver/dimensions/*.csv`.
    - O serviço [`DruidLookupRegistrar`](../../src/silver/lookups/druid_lookup_registrar.py) publica a configuração no Coordinator, que mantém tabelas hash em memória RAM em todos os nós Broker e Historical.
 3. **Resolução Dinâmica em Consultas SQL**:
    - Consultas SQL no Superset utilizam a função nativa `LOOKUP(fk, 'mapa_nome')`, resolvendo strings textuais em $O(1)$ no momento da exibição dos dashboards.

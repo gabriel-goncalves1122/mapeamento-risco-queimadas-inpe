@@ -37,9 +37,9 @@ erDiagram
 
 ## 2. Tabela Fato Observacional: `FATO_FOCOS_INCENDIO`
 
-- **Contrato Pydantic**: [`FocoFatoPayload`](../core/domain/foco_fato_payload.py#L14-L65)
-- **Produtor de Streaming**: [`ProdutorFocosStreaming`](streaming/produtor_focos.py#L41-L162) e ramo atômico do [`ProdutorEventosStreaming`](streaming/produtor_eventos.py#L159-L166)
-- **Função de Transformação**: [`transformar_foco`](../silver/streaming_processing/processador.py#L36-L108)
+- **Contrato Pydantic**: [`FocoFatoPayload`](../core/domain/fire_focus_payload.py#L14-L65)
+- **Produtor de Streaming**: [`ProdutorFocosStreaming`](streaming/producer_focus.py#L41-L162) e ramo atômico do [`ProdutorEventosStreaming`](streaming/producer_events.py#L159-L166)
+- **Função de Transformação**: [`transformar_foco`](../silver/streaming_processing/focus_processor.py#L36-L108)
 - **Tópico Kafka Padrão**: `streaming_focos_incendio` (`DEFAULT_KAFKA_TOPIC_FOCOS`)
 - **Datasource Apache Druid**: `fato_focos_incendio`
 - **Granularidade**: 1 registro por detecção térmica orbital de satélite (`29` campos).
@@ -80,10 +80,10 @@ erDiagram
 
 ## 3. Tabela Fato Agregada: `FATO_EVENTOS_INCENDIO`
 
-- **Contrato Pydantic**: [`EventoFatoPayload`](../core/domain/evento_fato_payload.py#L14-L129)
-- **Validador de Integridade Numérica**: [`EventoFatoPayload.rejeitar_nan_inf`](../core/domain/evento_fato_payload.py#L87-L128) (rejeita `NaN`, `+Inf` e `-Inf` nas 31 métricas float).
-- **Motor Científico**: [`EventizadorIncendios`](science/dbscan/eventizador.py#L48-L405) + [`EventGeometryBuilder`](science/dbscan/event_geometry_builder.py#L20-L72)
-- **Produtor de Streaming**: [`ProdutorEventosStreaming`](streaming/produtor_eventos.py#L72-L230)
+- **Contrato Pydantic**: [`EventoFatoPayload`](../core/domain/fire_event_payload.py#L14-L129)
+- **Validador de Integridade Numérica**: [`EventoFatoPayload.rejeitar_nan_inf`](../core/domain/fire_event_payload.py#L87-L128) (rejeita `NaN`, `+Inf` e `-Inf` nas 31 métricas float).
+- **Motor Científico**: [`EventizadorIncendios`](science/dbscan/eventizer.py#L48-L405) + [`EventGeometryBuilder`](science/dbscan/event_geometry_builder.py#L20-L72)
+- **Produtor de Streaming**: [`ProdutorEventosStreaming`](streaming/producer_events.py#L72-L230)
 - **Tópico Kafka Padrão**: `streaming_eventos_incendio` (`DEFAULT_KAFKA_TOPIC_EVENTOS`)
 - **Datasource Apache Druid**: `fato_eventos_incendio`
 - **Granularidade**: 1 registro por cluster espaço-temporal ST-DBSCAN consolidado (`49` campos).

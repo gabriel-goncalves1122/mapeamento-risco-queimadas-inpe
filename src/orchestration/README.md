@@ -93,17 +93,17 @@ flowchart TD
 
 | Asset Dagster | `group_name` | `compute_kind` | Dependências (`deps`) | Classe Executada (`ExecutablePipelineStep`) | Artefato / Efeito Produzido |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`inpe_queimadas_data`](dagster/repo.py#L71-L74) | `bronze_ingestion` | `python` | Nenhuma | [`InpeQueimadasExtractor`](../bronze/extractors/inpe_queimadas_extractor.py) | Baixa e descompacta CSVs anuais/diários do INPE em `src/bronze/data/inpe_bdqueimadas/`. |
-| [`aneel_ons_data`](dagster/repo.py#L77-L80) | `infra_ons` | `python` | Nenhuma | [`AneelArcGisExtractor`](../bronze/extractors/ingestao_aneel.py) | Extrai GeoJSON paginado de linhas, subestações e sistemas isolados em `src/bronze/data/geosampa_aneel/`. |
-| [`dim_municipios`](dagster/repo.py#L47-L50) | `dimensions` | `python` | Nenhuma | [`ETLDimMunicipios`](../silver/etl/etl_dim_municipios.py) | Gera `src/silver/data/dimensions/dim_municipios_coordenadas.csv`. |
-| [`dim_hospitais`](dagster/repo.py#L53-L56) | `dimensions` | `python` | Nenhuma | [`ETLDimHospitais`](../silver/etl/etl_dim_hospitais.py) | Gera `src/silver/data/dimensions/dim_hospitais_cnes.csv`. |
-| [`dim_terras_indigenas`](dagster/repo.py#L59-L62) | `dimensions` | `python` | Nenhuma | [`ETLDimTerrasIndigenas`](../silver/etl/etl_dim_terras_indigenas.py) | Gera `src/silver/data/dimensions/dim_terras_indigenas.csv`. |
-| [`dim_rodovias_federais`](dagster/repo.py#L65-L68) | `dimensions` | `python` | Nenhuma | [`ETLDimRodoviasFederais`](../silver/etl/etl_dim_rodovias_federais.py) | Gera `src/silver/data/dimensions/dim_rodovias_federais.csv`. |
-| [`dim_linhas_transmissao`](dagster/repo.py#L83-L86) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimLinhasTransmissao`](../silver/etl/etl_dim_ons_linhas_transmissao.py) | Gera `src/silver/data/dimensions/dim_ons_linhas_transmissao.csv`. |
-| [`dim_subestacoes`](dagster/repo.py#L89-L92) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimSubestacoes`](../silver/etl/etl_dim_ons_subestacoes.py) | Gera `src/silver/data/dimensions/dim_ons_subestacoes.csv`. |
-| [`dim_sistemas_isolados`](dagster/repo.py#L95-L98) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimSistemasIsolados`](../silver/etl/etl_dim_ons_sistemas_isolados.py) | Gera `src/silver/data/dimensions/dim_ons_sistemas_isolados.csv`. |
+| [`inpe_queimadas_data`](dagster/repo.py#L71-L74) | `bronze_ingestion` | `python` | Nenhuma | [`InpeQueimadasExtractor`](../bronze/extractors/ingestion_inpe.py) | Baixa e descompacta CSVs anuais/diários do INPE em `data/bronze/inpe_bdqueimadas/`. |
+| [`aneel_ons_data`](dagster/repo.py#L77-L80) | `infra_ons` | `python` | Nenhuma | [`AneelArcGisExtractor`](../bronze/extractors/ingestion_aneel.py) | Extrai GeoJSON paginado de linhas, subestações e sistemas isolados em `data/bronze/geosampa_aneel/`. |
+| [`dim_municipios`](dagster/repo.py#L47-L50) | `dimensions` | `python` | Nenhuma | [`ETLDimMunicipios`](../silver/etl/dim_municipalities.py) | Gera `data/silver/dimensions/dim_municipios_coordenadas.csv`. |
+| [`dim_hospitais`](dagster/repo.py#L53-L56) | `dimensions` | `python` | Nenhuma | [`ETLDimHospitais`](../silver/etl/dim_hospitals.py) | Gera `data/silver/dimensions/dim_hospitais_cnes.csv`. |
+| [`dim_terras_indigenas`](dagster/repo.py#L59-L62) | `dimensions` | `python` | Nenhuma | [`ETLDimTerrasIndigenas`](../silver/etl/dim_indigenous_lands.py) | Gera `data/silver/dimensions/dim_terras_indigenas.csv`. |
+| [`dim_rodovias_federais`](dagster/repo.py#L65-L68) | `dimensions` | `python` | Nenhuma | [`ETLDimRodoviasFederais`](../silver/etl/dim_federal_highways.py) | Gera `data/silver/dimensions/dim_rodovias_federais.csv`. |
+| [`dim_linhas_transmissao`](dagster/repo.py#L83-L86) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimLinhasTransmissao`](../silver/etl/dim_transmission_lines.py) | Gera `data/silver/dimensions/dim_ons_linhas_transmissao.csv`. |
+| [`dim_subestacoes`](dagster/repo.py#L89-L92) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimSubestacoes`](../silver/etl/dim_substations.py) | Gera `data/silver/dimensions/dim_ons_subestacoes.csv`. |
+| [`dim_sistemas_isolados`](dagster/repo.py#L95-L98) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimSistemasIsolados`](../silver/etl/dim_isolated_systems.py) | Gera `data/silver/dimensions/dim_ons_sistemas_isolados.csv`. |
 | [`network_centrality_model`](dagster/repo.py#L101-L104) | `science_models` | `networkx` | `dim_linhas_transmissao`, `dim_subestacoes` | [`SINNetworkCentralityModel`](../gold/science/networkx/network_builder.py) | Calcula `betweenness_score_norm` e `risco_cascata` e atualiza `dim_ons_subestacoes.csv`. |
-| [`st_dbscan_fire_events`](dagster/repo.py#L107-L110) | `science_models` | `scikit-learn` | Nenhuma | [`EventizadorIncendios`](../gold/science/dbscan/eventizador.py) | Executa clusterização ST-DBSCAN em lote de amostra (`nrows=5000`). |
+| [`st_dbscan_fire_events`](dagster/repo.py#L107-L110) | `science_models` | `scikit-learn` | Nenhuma | [`EventizadorIncendios`](../gold/science/dbscan/eventizer.py) | Executa clusterização ST-DBSCAN em lote de amostra (`nrows=5000`). |
 | [`druid_lookups`](dagster/repo.py#L113-L128) | `druid_sync` | `apache_druid` | Todas as 7 `dim_*` | [`DruidLookupRegistrar`](../silver/lookups/druid_lookup_registrar.py) | Publica os 23 mapas de lookup `cachedNamespace` no Apache Druid Coordinator. |
 
 ---

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 10 — Metodologia: Webhooks, FastMCP e Validação | TCC 1 UNIFEI</title>
+    <link rel="stylesheet" href="assets/presentation.css">
+</head>
+<body data-prev="slide_09.html" data-next="slide_11.html" data-index="index.html">
+    <div class="deck-viewport">
+        <div class="deck-stage">
+            <section class="slide active slide-bg-grid">
+                <div class="top-stripe"></div>
+                <div class="slide-shell">
+                    <header class="slide-header anim d1">
+                        <div>
+                            <div class="eyebrow eyebrow-navy">05 • Metodologia — Automação, LLM &amp; Protocolo de Testes</div>
+                            <h2 class="slide-title">Webhooks Proativos, Servidor FastMCP + RAG e Validação</h2>
+                            <p class="slide-subtitle">Inteligência ativa sem alucinação numérica, ancorada em ferramentas determinísticas e gabarito</p>
+                        </div>
+                        <div class="header-meta">Avaliação Experimental</div>
+                    </header>
+
+                    <div class="slide-body">
+                        <div class="grid-3 anim d2">
+                            <div class="card card-accent-ember">
+                                <span class="badge badge-ember" style="margin-bottom: 12px;">Automação Push</span>
+                                <h3>Webhooks &amp; SitRep PDF</h3>
+                                <ul class="clean-list">
+                                    <li>Monitora limiares críticos em eventos ST-DBSCAN / H3.</li>
+                                    <li>Regra de <strong>cooldown</strong> configurável evita notificações repetidas.</li>
+                                    <li>Compila boletim padrão <strong>ICS-209 (PDF)</strong> e dispara para Telegram / REST.</li>
+                                </ul>
+                            </div>
+
+                            <div class="card card-accent-navy">
+                                <span class="badge badge-navy" style="margin-bottom: 12px;">Interface Conversacional</span>
+                                <h3>FastMCP + DuckDB VSS (RAG)</h3>
+                                <ul class="clean-list navy">
+                                    <li>Indexa relatórios técnicos do ONS e manuais em vetores no <strong>DuckDB</strong>.</li>
+                                    <li>Expõe ferramentas tipadas (<em>read-only</em>) no servidor <strong>FastMCP</strong> para consultar tabelas e grafos NetworkX.</li>
+                                    <li>LLM traduz intenção em chamada determinística, sem inventar números.</li>
+                                </ul>
+                            </div>
+
+                            <div class="card card-accent-teal">
+                                <span class="badge badge-teal" style="margin-bottom: 12px;">Protocolo de Avaliação</span>
+                                <h3>Benchmarks &amp; Ground Truth</h3>
+                                <ul class="clean-list teal">
+                                    <li><strong>Espacial:</strong> Latência de junção R-Tree vs. Uber H3 no DuckDB.</li>
+                                    <li><strong>Física:</strong> Sensibilidade das elipses frente a apagões reais do ONS.</li>
+                                    <li><strong>Agente LLM:</strong> <strong>30 perguntas operacionais</strong> com gabarito medindo <em>Execution Accuracy</em> e fidelidade dos PDFs.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card card-soft-teal anim d3" style="padding: 20px 30px;">
+                            <p style="font-size: 24px; color: var(--navy);"><strong>Garantia Anti-Alucinação:</strong> O modelo de linguagem nunca estima coordenadas ou potências MW de memória — todos os dados quantitativos vêm exclusivamente das queries executadas pelo servidor FastMCP sobre o DuckDB e Apache Druid.</p>
+                        </div>
+                    </div>
+
+                    <footer class="slide-footer">
+                        <span>Protocolo Experimental • FastMCP, DuckDB VSS, Telegram/REST API</span>
+                        <span>Slide 10 / 15</span>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="notes-drawer">
+        <h4>Notas de Apresentação (Tecla N)</h4>
+        <p>Destaque para a banca de Engenharia de Computação que não vamos "plugar um chatbot genérico": o FastMCP impõe ferramentas determinísticas read-only, o RAG no DuckDB VSS recupera procedimentos do ONS, e vamos avaliar rigorosamente com um conjunto de 30 perguntas operacionais com gabarito (ground truth).</p>
+    </div>
+
+    <nav class="deck-controls">
+        <a href="index.html">Índice</a>
+        <a href="slide_09.html">← Anterior</a>
+        <span class="counter">10 / 15</span>
+        <a href="slide_11.html">Próximo →</a>
+        <button type="button" data-action="toggle-notes">Notas (N)</button>
+        <button type="button" data-action="fullscreen">Tela Cheia (F)</button>
+    </nav>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

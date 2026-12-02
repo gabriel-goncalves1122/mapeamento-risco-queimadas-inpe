@@ -275,7 +275,7 @@ run_producer() {
     return
   fi
   if [[ "$DRY_RUN" -eq 1 ]]; then
-    echo "+ uv run python -m src.gold.streaming.produtor_eventos --progress-jsonl ... --progress-csv ..."
+    echo "+ uv run python -m src.gold.streaming.producer_events --progress-jsonl ... --progress-csv ..."
     return
   fi
 
@@ -287,7 +287,7 @@ run_producer() {
     EVENTOS_MAX_DURATION_DAYS="$EVENTOS_MAX_DURATION_DAYS" \
     KAFKA_BROKER="$KAFKA_BOOTSTRAP_HOST" \
     TOPICO_KAFKA_EVENTOS="$TOPIC" \
-    uv run python -m src.gold.streaming.produtor_eventos \
+    uv run python -m src.gold.streaming.producer_events \
       --progress-jsonl "$OUT_DIR/progress.jsonl" \
       --progress-csv "$OUT_DIR/progress.csv" \
       2>&1 | tee "$OUT_DIR/produtor_eventos.log"

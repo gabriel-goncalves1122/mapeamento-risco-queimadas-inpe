@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 04 — O que Foi Feito na IC (Streaming e OLAP) | TCC 1 UNIFEI</title>
+    <link rel="stylesheet" href="assets/presentation.css">
+</head>
+<body data-prev="slide_03.html" data-next="slide_05.html" data-index="index.html">
+    <div class="deck-viewport">
+        <div class="deck-stage">
+            <section class="slide active slide-bg-grid">
+                <div class="top-stripe"></div>
+                <div class="slide-shell">
+                    <header class="slide-header anim d1">
+                        <div>
+                            <div class="eyebrow eyebrow-teal">02 • O que Foi Feito na Iniciação Científica (SIRDA 1.0)</div>
+                            <h2 class="slide-title">Streaming Desacoplado e Armazenamento Colunar Snowflake</h2>
+                            <p class="slide-subtitle">Do Apache Kafka ao Apache Druid e Apache Superset em menos de 1 GB</p>
+                        </div>
+                        <div class="header-meta">Camada Streaming &amp; OLAP</div>
+                    </header>
+
+                    <div class="slide-body">
+                        <div class="grid-asymmetric-wide-left anim d2" style="flex: 1; min-height: 0;">
+                            <div class="figure-frame" style="height: 100%;">
+                                <img src="assets/fig_druid_superset.png" alt="Arquitetura Apache Kafka, Apache Druid e Superset" style="max-height: 540px;">
+                                <div class="figure-caption">Fluxo dual-branch no Kafka, ingestão colunar no Druid (Snowflake) e consumo visual no Superset.</div>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 24px; justify-content: center;">
+                                <div class="card card-accent-navy">
+                                    <h3>Bifurcação Dual-Branch no Kafka</h3>
+                                    <p>Eventos atômicos (<span class="mono">focos-incendio</span>) e polígonos agregados (<span class="mono">eventos-incendio</span>) trafegam validados via contratos <strong>Pydantic</strong> estritos.</p>
+                                </div>
+                                <div class="card card-accent-teal">
+                                    <h3>Snowflake + 23 Lookups em Memória</h3>
+                                    <p>As tabelas fato armazenam apenas chaves estrangeiras e métricas numéricas, reduzindo os <strong>4,05M de registros</strong> a apenas <strong>~850 MB</strong> (compressão LZ4) no Apache Druid.</p>
+                                </div>
+                                <div class="card card-accent-ember">
+                                    <h3>Painéis Setoriais no Superset</h3>
+                                    <p>Visões dedicadas para Defesa Civil, Saúde (SUS), Terras Indígenas (FUNAI) e Energia Elétrica (ONS).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-footer">
+                        <span>SIRDA 1.0 • Apache Kafka, Apache Druid 34.0, Apache Superset</span>
+                        <span>Slide 04 / 15</span>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="notes-drawer">
+        <h4>Notas de Apresentação (Tecla N)</h4>
+        <p>Reforce que a modelagem Snowflake tirou textos repetidos das tabelas fato, colocando-os em 23 Lookups URI carregados em RAM no Apache Druid. Por isso, um ano inteiro do Brasil (4 milhões de registros) coube em 850 MB, respondendo dashboards em sub-segundos.</p>
+    </div>
+
+    <nav class="deck-controls">
+        <a href="index.html">Índice</a>
+        <a href="slide_03.html">← Anterior</a>
+        <span class="counter">04 / 15</span>
+        <a href="slide_05.html">Próximo →</a>
+        <button type="button" data-action="toggle-notes">Notas (N)</button>
+        <button type="button" data-action="fullscreen">Tela Cheia (F)</button>
+    </nav>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

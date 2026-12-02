@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 03 — O que Foi Feito na IC (Pipeline) | TCC 1 UNIFEI</title>
+    <link rel="stylesheet" href="assets/presentation.css">
+</head>
+<body data-prev="slide_02.html" data-next="slide_04.html" data-index="index.html">
+    <div class="deck-viewport">
+        <div class="deck-stage">
+            <section class="slide active slide-bg-grid">
+                <div class="top-stripe"></div>
+                <div class="slide-shell">
+                    <header class="slide-header anim d1">
+                        <div>
+                            <div class="eyebrow eyebrow-teal">02 • O que Foi Feito na Iniciação Científica (SIRDA 1.0)</div>
+                            <h2 class="slide-title">Arquitetura Medallion, Padrão FCIS e Pré-Computação Espacial</h2>
+                            <p class="slide-subtitle">Resolvendo o cruzamento geográfico em memória antes da persistência analítica</p>
+                        </div>
+                        <div class="header-meta">Base Consolidada (IC)</div>
+                    </header>
+
+                    <div class="slide-body">
+                        <div class="grid-4 anim d2">
+                            <div class="kpi-card">
+                                <div class="kpi-value">7</div>
+                                <div class="kpi-label">Bases Governamentais</div>
+                                <div class="kpi-detail">INPE, ONS, ANEEL, FUNAI, CNES, DNIT e IBGE</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value ember">4,05M</div>
+                                <div class="kpi-label">Registros Integrados</div>
+                                <div class="kpi-detail">3,33M focos brutos processados (2025)</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value teal">147,5k</div>
+                                <div class="kpi-label">Eventos ST-DBSCAN</div>
+                                <div class="kpi-detail">Perímetros espaço-temporais delimitados</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">&lt; 2 ms</div>
+                                <div class="kpi-label">Consulta Espacial RAM</div>
+                                <div class="kpi-detail">Árvore STRtree em projeção EPSG:5880</div>
+                            </div>
+                        </div>
+
+                        <div class="grid-asymmetric-wide-right anim d3" style="flex: 1; min-height: 0;">
+                            <div class="card card-accent-navy" style="justify-content: center;">
+                                <h3>Decisões de Engenharia na IC</h3>
+                                <ul class="clean-list navy">
+                                    <li><strong>Padrão FCIS:</strong> Transformações puras separadas da casca de rede/I/O, orquestradas no <strong>Apache Dagster</strong>.</li>
+                                    <li><strong>Motor Espacial (R-Tree):</strong> Calcula distâncias métricas (<span class="mono">EPSG:5880</span>) em memória na ingestão, eliminando joins caros no banco.</li>
+                                    <li><strong>ST-DBSCAN + NetworkX:</strong> Agrupa focos em incêndios reais e mede a centralidade (<em>betweenness</em>) das subestações do SIN.</li>
+                                </ul>
+                            </div>
+
+                            <div class="figure-frame" style="height: 100%;">
+                                <img src="assets/fig_pipeline_camadas.png" alt="Pipeline Medallion Bronze, Silver e Gold" style="max-height: 410px;">
+                                <div class="figure-caption">Pipeline Medallion: extração Bronze, dimensões e Motor Espacial Silver, ciência e Kafka Gold.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-footer">
+                        <span>SIRDA 1.0 • Python 3.12, Shapely, GeoPandas, Scikit-Learn, NetworkX</span>
+                        <span>Slide 03 / 15</span>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="notes-drawer">
+        <h4>Notas de Apresentação (Tecla N)</h4>
+        <p>Mostre rapidamente o que já está pronto e validado da Iniciação Científica. O grande pulo do gato da IC foi antecipar as distâncias em memória usando árvores espaciais STRtree no Motor Espacial, reduzindo 3,33 milhões de pontos para 147,5 mil polígonos de evento com ST-DBSCAN e calculando risco de cascata no SIN via NetworkX.</p>
+    </div>
+
+    <nav class="deck-controls">
+        <a href="index.html">Índice</a>
+        <a href="slide_02.html">← Anterior</a>
+        <span class="counter">03 / 15</span>
+        <a href="slide_04.html">Próximo →</a>
+        <button type="button" data-action="toggle-notes">Notas (N)</button>
+        <button type="button" data-action="fullscreen">Tela Cheia (F)</button>
+    </nav>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 01 — Capa | TCC 1 UNIFEI</title>
+    <link rel="stylesheet" href="assets/presentation.css">
+    <style>
+        .cover-layout {
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 56px;
+            align-items: center;
+        }
+        .cover-title {
+            font-family: var(--font-display);
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--navy);
+            margin: 18px 0 24px 0;
+            letter-spacing: -0.025em;
+        }
+        .cover-subtitle {
+            font-size: 30px;
+            line-height: 1.4;
+            color: var(--text-muted);
+            margin: 0 0 42px 0;
+            max-width: 960px;
+        }
+        .cover-meta {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            padding-top: 32px;
+            border-top: 2px solid var(--border);
+        }
+        .cover-meta-label {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--ember);
+            margin-bottom: 6px;
+        }
+        .cover-meta-value {
+            font-size: 27px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+        .cover-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 44px 36px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 28px;
+        }
+        .cover-panel img {
+            width: 280px;
+            height: auto;
+        }
+        .cover-inst {
+            font-size: 23px;
+            line-height: 1.45;
+            color: var(--text);
+            font-weight: 600;
+        }
+        .cover-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body data-prev="" data-next="slide_02.html" data-index="index.html">
+    <div class="deck-viewport">
+        <div class="deck-stage">
+            <section class="slide active slide-bg-grid">
+                <div class="top-stripe"></div>
+                <div class="slide-shell">
+                    <div class="slide-body">
+                        <div class="cover-layout">
+                            <div class="anim d1">
+                                <div class="badge badge-ember">PLANO DE TRABALHO DE TCC 01 • ENGENHARIA DE COMPUTAÇÃO</div>
+                                <h1 class="cover-title">Integração de Modelos de Linguagem e Automação de Fluxos para Apoio à Tomada de Decisão Baseada em Dados</h1>
+                                <p class="cover-subtitle">Evolução da plataforma geoespacial <strong>SIRDA 1.0 → SIRDA 2.0</strong> com indexação hexagonal H3, modelagem anisotrópica pelo vento, Webhooks proativos e servidor FastMCP com RAG.</p>
+
+                                <div class="cover-meta">
+                                    <div>
+                                        <div class="cover-meta-label">Discente</div>
+                                        <div class="cover-meta-value">Gabriel Gonçalves Sampaio</div>
+                                    </div>
+                                    <div>
+                                        <div class="cover-meta-label">Orientação</div>
+                                        <div class="cover-meta-value">Profa. Dra. Barbara Pimenta Caetano</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <aside class="cover-panel anim d2">
+                                <img src="assets/unifei_logo_color.png" alt="Logo UNIFEI">
+                                <div class="cover-inst">
+                                    Universidade Federal de Itajubá (UNIFEI)<br>
+                                    <span style="color: var(--text-muted); font-weight: 400;">Instituto de Engenharia de Sistemas e Tecnologia da Informação (IESTI)</span>
+                                </div>
+                                <div class="cover-pill-row">
+                                    <span class="badge badge-navy">DataOps</span>
+                                    <span class="badge badge-teal">GeoAI &amp; H3</span>
+                                    <span class="badge badge-ember">FastMCP &amp; RAG</span>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+
+                    <footer class="slide-footer">
+                        <span>UNIFEI • Itajubá — MG</span>
+                        <span>Slide 01 / 15</span>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="notes-drawer">
+        <h4>Notas de Apresentação (Tecla N)</h4>
+        <p>Cumprimente a banca e apresente o título formal do TCC01. Destaque em uma frase a ponte do trabalho: na Iniciação Científica construímos o SIRDA 1.0 para integrar dados de queimadas em tempo real; no TCC01 propomos evoluí-lo para o SIRDA 2.0, unindo modelagem física direcional, indexação hexagonal H3 e inteligência ativa com FastMCP, RAG e Webhooks.</p>
+    </div>
+
+    <nav class="deck-controls" aria-label="Navegação dos slides">
+        <a href="index.html" title="Índice (Home)">Índice</a>
+        <a class="disabled" href="#">← Anterior</a>
+        <span class="counter">01 / 15</span>
+        <a href="slide_02.html">Próximo →</a>
+        <button type="button" data-action="toggle-notes">Notas (N)</button>
+        <button type="button" data-action="fullscreen">Tela Cheia (F)</button>
+    </nav>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

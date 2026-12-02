@@ -15,10 +15,13 @@ __pycache__/
 # ==========================================
 # 2. DADOS MASSIVOS E GEOGRÁFICOS (CRÍTICO)
 # ==========================================
-# Ignora todo o conteúdo das subpastas de dados (Medallion)
-src/bronze/data/*
-src/silver/data/*
-src/gold/data/*
+# Ignora todo o conteúdo das subpastas de dados (Medallion fora de src/)
+data/bronze/*
+data/silver/*
+data/gold/*
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
 
 # Ignora extensões de arquivos de dados pesados e lixos em qualquer lugar
 *.csv
@@ -66,11 +69,11 @@ Thumbs.db
 .env
 /backups/
 
-# Backups/exports antigos do Superset devem ir para archive/legacy.
-infrastructure/superset/backups/
-infrastructure/superset/exports/*
-!infrastructure/superset/exports/superset_dashboards_export_20260518_231338.zip
-!infrastructure/superset/exports/superset_datasources_export_20260518_231344.yaml
+# Backups/exports antigos do Superset
+infra/superset/backups/
+infra/superset/exports/*
+!infra/superset/exports/superset_dashboards_export_20260518_231338.zip
+!infra/superset/exports/superset_datasources_export_20260518_231344.yaml
 
 test_query.json
 

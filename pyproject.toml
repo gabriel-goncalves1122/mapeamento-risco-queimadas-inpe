@@ -1,7 +1,7 @@
 [project]
 name = "ic-dataops"
 version = "0.1.0"
-description = "Add your description here"
+description = "CCO DataOps / SIRDA - Pipeline Medallion geoespacial em streaming para monitoramento de risco de queimadas"
 requires-python = ">=3.12"
 dependencies = [
     "dagster>=1.13.9",
@@ -25,6 +25,7 @@ dependencies = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = [
+    "src/core/tests",
     "src/bronze/tests",
     "src/silver/tests",
     "src/gold/tests",

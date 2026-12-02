@@ -21,11 +21,11 @@ flowchart TB
     end
 
     subgraph BronzeCode ["Módulos de Extração (src/bronze/extractors/)"]
-        EXT_ANEEL["ingestao_aneel.py<br>AneelArcGisExtractor(ExecutablePipelineStep)"]
-        EXT_INPE["inpe_queimadas_extractor.py<br>InpeQueimadasExtractor(ExecutablePipelineStep)"]
+        EXT_ANEEL["ingestion_aneel.py<br>AneelArcGisExtractor(ExecutablePipelineStep)"]
+        EXT_INPE["ingestion_inpe.py<br>InpeQueimadasExtractor(ExecutablePipelineStep)"]
     end
 
-    subgraph BronzeStorage ["Persistência Física (src/bronze/data/)"]
+    subgraph BronzeStorage ["Persistência Física (data/bronze/)"]
         DIR_ANEEL["aneel/<br>linhas_transmissao_ons.geojson<br>subestacoes_ons.geojson<br>sistemas_isolados_ons.geojson"]
         DIR_INPE["inpe/<br>focos_incendio_brutos.csv<br>focos_diario_br_*.csv"]
         DIR_STATIC["funai/ | ibge/ | dnit/ | datasus/cnes_aux/"]
@@ -40,9 +40,9 @@ flowchart TB
 
 ---
 
-## 2. Extrator Geoespacial ANEEL/ONS ([`ingestao_aneel.py`](extractors/ingestao_aneel.py))
+## 2. Extrator Geoespacial ANEEL/ONS ([`ingestion_aneel.py`](extractors/ingestion_aneel.py))
 
-O módulo `ingestao_aneel.py` implementa a classe `AneelArcGisExtractor`, responsável por extrair as feições geográficas do Sistema Interligado Nacional (SIN) a partir do servidor Esri ArcGIS REST do SIGEL/ANEEL.
+O módulo `ingestion_aneel.py` implementa a classe `AneelArcGisExtractor`, responsável por extrair as feições geográficas do Sistema Interligado Nacional (SIN) a partir do servidor Esri ArcGIS REST do SIGEL/ANEEL.
 
 ### 2.1 Fluxo de Paginação e Controle de Taxa
 
@@ -55,7 +55,7 @@ sequenceDiagram
     participant Extractor as AneelArcGisExtractor
     participant HTTP as requests (HTTP Client)
     participant Server as SIGEL ANEEL MapServer
-    participant Disk as Disco (src/bronze/data/aneel/)
+    participant Disk as Disco (data/bronze/aneel/)
 
     Caller->>Extractor: execute()
     Extractor->>Extractor: _run() -> baixar_toda_infraestrutura()
@@ -75,7 +75,7 @@ sequenceDiagram
     Extractor-->>Caller: dict[str, Path] (arquivos gerados)
 ```
 
-### 2.2 Catálogo de Classes, Métodos e Funções de `ingestao_aneel.py`
+### 2.2 Catálogo de Classes, Métodos e Funções de `ingestion_aneel.py`
 
 | Símbolo | Assinatura | Especificação Técnica |
 |:---|:---|:---|
@@ -84,13 +84,13 @@ sequenceDiagram
 | `AneelArcGisExtractor.__init__` | `(self, output_dir: str \| Path = ANEEL_DIR, camadas: Mapping[str, int] \| None = None, url_base: str = URL_BASE, page_size: int = 1000, rate_limit_s: float = 1.0, http_client: Any \| None = None) -> None` | Inicializa o extrator permitindo injeção do cliente HTTP (`http_client`) e do diretório de saída para testes unitários isolados de rede. |
 | `AneelArcGisExtractor.extrair_camada` | `(self, nome_arquivo: str, layer_id: int) -> Path \| None` | Executa a paginação completa de uma camada ArcGIS, consolida a lista `features` em um único objeto `{"type": "FeatureCollection", "features": todas_as_features}` e persiste o arquivo `{nome_arquivo}_ons.geojson`. Retorna `None` se a resposta HTTP for diferente de `200` ou se a camada não retornar feições. |
 | `AneelArcGisExtractor.baixar_toda_infraestrutura` | `(self) -> dict[str, Path]` | Itera sobre todas as entradas de `self.camadas`, invoca `extrair_camada` e retorna o dicionário com os caminhos absolutos dos arquivos GeoJSON gravados. |
-| `extrair_camada` / `baixar_toda_infraestrutura` | Funções de módulo | Wrappers procedurais de compatibilidade para execução direta via linha de comando (`uv run python src/bronze/extractors/ingestao_aneel.py`). |
+| `extrair_camada` / `baixar_toda_infraestrutura` | Funções de módulo | Wrappers procedurais de compatibilidade para execução direta via linha de comando (`uv run python src/bronze/extractors/ingestion_aneel.py`). |
 
 ---
 
-## 3. Extrator de Focos de Queimada do INPE ([`inpe_queimadas_extractor.py`](extractors/inpe_queimadas_extractor.py))
+## 3. Extrator de Focos de Queimada do INPE ([`ingestion_inpe.py`](extractors/ingestion_inpe.py))
 
-O módulo `inpe_queimadas_extractor.py` implementa a classe `InpeQueimadasExtractor`, projetada para realizar o download de arquivos CSV de detecções termais do servidor de dados abertos COIDS/INPE com consumo constante de memória RAM e garantia de atomicidade em disco.
+O módulo `ingestion_inpe.py` implementa a classe `InpeQueimadasExtractor`, projetada para realizar o download de arquivos CSV de detecções termais do servidor de dados abertos COIDS/INPE com consumo constante de memória RAM e garantia de atomicidade em disco.
 
 ### 3.1 Fluxo de Download em Streaming e Escrita Atômica
 
@@ -103,7 +103,7 @@ sequenceDiagram
     participant Extractor as InpeQueimadasExtractor
     participant HTTP as requests (stream=True)
     participant Server as Dataserver COIDS / INPE
-    participant Disk as Disco (src/bronze/data/inpe/)
+    participant Disk as Disco (data/bronze/inpe/)
 
     Caller->>Extractor: execute()
     Extractor->>Extractor: construir_url() -> resolver_nome_arquivo()
@@ -131,10 +131,10 @@ sequenceDiagram
 
 ---
 
-## 4. Organização Física do Diretório de Dados (`src/bronze/data/`)
+## 4. Organização Física do Diretório de Dados (`data/bronze/`)
 
 ```text
-src/bronze/data/
+data/bronze/
 ├── aneel/
 │   ├── linhas_transmissao_ons.geojson   # 1.817 feições LineString (Layer 1)
 │   ├── subestacoes_ons.geojson          # 627 feições Point (Layer 3)

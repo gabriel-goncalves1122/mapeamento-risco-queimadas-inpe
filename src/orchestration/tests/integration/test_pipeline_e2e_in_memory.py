@@ -18,17 +18,17 @@ import geopandas as gpd
 import pandas as pd
 from shapely.geometry import LineString, Point, Polygon
 
-from src.bronze.extractors.inpe_queimadas_extractor import InpeQueimadasExtractor
+from src.bronze.extractors.ingestion_inpe import InpeQueimadasExtractor
 from src.core.contracts.contracts import StreamPublisherBase
-from src.core.domain.evento_fato_payload import EventoFatoPayload
-from src.core.domain.foco_fato_payload import FocoFatoPayload
-from src.gold.science.dbscan.eventizador import EventizadorIncendios
-from src.gold.science.dbscan.evento_config import EventoConfig
-from src.silver.etl.etl_dim_municipios import ETLDimMunicipios
+from src.core.domain.fire_event_payload import EventoFatoPayload
+from src.core.domain.fire_focus_payload import FocoFatoPayload
+from src.gold.science.dbscan.eventizer import EventizadorIncendios
+from src.gold.science.dbscan.event_config import EventoConfig
+from src.silver.etl.dim_municipalities import ETLDimMunicipios
 from src.silver.spatial import DistanceClassifier, MotorEspacial, SpatialLayer, SpatialLayerLoader, SpatialLayerSpec
-from src.silver.streaming_processing.processador import ProcessadorFocos
+from src.silver.streaming_processing.focus_processor import ProcessadorFocos
 from src.silver.utils.path_json_codec import PathJsonCodec
-from src.silver.validators.dimensao_integridade_validator import DimensionIntegrityValidator
+from src.silver.validators.dimension_integrity import DimensionIntegrityValidator
 
 
 class _InMemoryStreamPublisher(StreamPublisherBase):

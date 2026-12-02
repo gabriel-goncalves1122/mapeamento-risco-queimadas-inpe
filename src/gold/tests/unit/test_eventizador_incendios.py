@@ -3,7 +3,7 @@ import json
 import pandas as pd
 
 from src.core.config.constants import NOT_INFORMED
-from src.gold.science.dbscan.eventizador import EventoConfig, EventizadorIncendios
+from src.gold.science.dbscan.eventizer import EventoConfig, EventizadorIncendios
 
 
 class MotorFakeEventos:

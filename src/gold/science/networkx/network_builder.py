@@ -8,15 +8,11 @@ NetworkX e classifica o Risco de Queda em Cascata para enriquecer `dim_ons_subes
 from __future__ import annotations
 
 import os
-import sys
 from pathlib import Path
 from typing import Any
 
-_ROOT = str(Path(__file__).resolve().parents[4])
-if _ROOT not in sys.path:
-    sys.path.insert(0, _ROOT)
-
 import networkx as nx
+import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
 
@@ -76,7 +72,7 @@ class SINNetworkCentralityModel(ExecutablePipelineStep):
         tree = cKDTree(sub_coords)
 
         G = nx.Graph()
-        for _, row in df_sub.iterrows():
+        for row in df_sub.to_dict("records"):
             G.add_node(
                 row[col_id_sub],
                 nome=row.get("nome_subestacao", ""),
@@ -87,7 +83,7 @@ class SINNetworkCentralityModel(ExecutablePipelineStep):
         df_lin_copia = df_lin.copy()
         extensoes: list[float] = []
 
-        for idx, row in df_lin.iterrows():
+        for row in df_lin.to_dict("records"):
             geom = path_json_para_linhas(row.get("path_json"))
             if geom and not geom.is_empty:
                 extensoes.append(float(row.get("extensao_km", 1.0) or 1.0))
@@ -134,19 +130,13 @@ class SINNetworkCentralityModel(ExecutablePipelineStep):
         else:
             df_res["betweenness_score_norm"] = 0.0
 
-        # Regra de classificação de risco sistêmico de queda em cascata
-        def classificar_risco(score: float) -> str:
-            if score >= 80:
-                return "EXTREMO"
-            if score >= 50:
-                return "ALTO"
-            if score >= 20:
-                return "MEDIO"
-            if score > 0:
-                return "BAIXO"
-            return "ISOLADO"
-
-        df_res["risco_cascata"] = df_res["betweenness_score_norm"].apply(classificar_risco)
+        # Regra vetorizada de classificação de risco sistêmico de queda em cascata
+        scores = df_res["betweenness_score_norm"].to_numpy(dtype=float)
+        df_res["risco_cascata"] = np.select(
+            [scores >= 80, scores >= 50, scores >= 20, scores > 0],
+            ["EXTREMO", "ALTO", "MEDIO", "BAIXO"],
+            default="ISOLADO",
+        )
         return df_res
 
     def salvar_resultados(self, df_sub_enriquecido: pd.DataFrame) -> Path:

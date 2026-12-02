@@ -29,8 +29,8 @@ flowchart TB
         end
 
         subgraph Domain ["src/core/domain/"]
-            FOCO["foco_fato_payload.py<br>(FocoFatoPayload)"]
-            EVENTO["evento_fato_payload.py<br>(EventoFatoPayload)"]
+            FOCO["fire_focus_payload.py<br>(FocoFatoPayload)"]
+            EVENTO["fire_event_payload.py<br>(EventoFatoPayload)"]
         end
     end
 
@@ -49,9 +49,9 @@ Concentra referências de diretórios físicos, projeções cartográficas, valo
 | Constante | Tipo | Valor Padrão | Especificação Técnica e Uso |
 |:---|:---|:---|:---|
 | `PROJECT_ROOT` | `Path` | Raiz do repositório | Resolvido dinamicamente via `Path(__file__).resolve().parents[3]`. |
-| `BRONZE_DIR` | `Path` | `src/bronze/data` | Diretório base das extrações brutas (`ANEEL_DIR`, `INPE_DIR`, `FUNAI_DIR`, `DNIT_DIR`, `IBGE_DIR`, `DATASUS_DIR`). |
-| `DIMENSIONS_DIR` | `Path` | `src/silver/data/dimensions` | Diretório de persistência das 7 dimensões conformadas em CSV. |
-| `GOLD_FACTS_DIR` | `Path` | `src/gold/data/fatos` | Diretório de persistência local das tabelas fato processadas. |
+| `BRONZE_DIR` | `Path` | `data/bronze` | Diretório base das extrações brutas (`ANEEL_DIR`, `INPE_DIR`, `FUNAI_DIR`, `DNIT_DIR`, `IBGE_DIR`, `DATASUS_DIR`). |
+| `DIMENSIONS_DIR` | `Path` | `data/silver/dimensions` | Diretório de persistência das 7 dimensões conformadas em CSV. |
+| `GOLD_FACTS_DIR` | `Path` | `data/gold/fatos` | Diretório de persistência local das tabelas fato processadas. |
 | `NOT_INFORMED` | `str` | `"NAO INFORMADO"` | Valor sentinela padrão para chaves estrangeiras ausentes ou atributos textuais nulos. |
 | `UNKNOWN_UF` | `str` | `"NI"` | Valor sentinela para siglas de Unidades Federativas não identificadas. |
 | `DEFAULT_EPOCH` | `str` | `"1970-01-01 00:00:00"` | Timestamp de fallback caso a data de detecção do satélite esteja corrompida. |
@@ -168,7 +168,7 @@ classDiagram
 
 Os contratos Pydantic implementam a governança do esquema **Snowflake** na borda de saída para o Apache Kafka e Apache Druid. Ambos os modelos utilizam `ConfigDict(frozen=True, extra="forbid")`, impedindo mutação pós-instanciação e rejeitando campos não declarados (como strings descritivas de municípios ou nomes de hospitais).
 
-### 4.1 Contrato `FocoFatoPayload` ([`foco_fato_payload.py`](domain/foco_fato_payload.py))
+### 4.1 Contrato `FocoFatoPayload` ([`fire_focus_payload.py`](domain/fire_focus_payload.py))
 
 Representa um registro unitário da tabela fato `fato_focos_incendio` (29 atributos).
 
@@ -183,7 +183,7 @@ Representa um registro unitário da tabela fato `fato_focos_incendio` (29 atribu
 
 ---
 
-### 4.2 Contrato `EventoFatoPayload` ([`evento_fato_payload.py`](domain/evento_fato_payload.py))
+### 4.2 Contrato `EventoFatoPayload` ([`fire_event_payload.py`](domain/fire_event_payload.py))
 
 Representa um evento de incêndio consolidado por clusterização espaço-temporal ST-DBSCAN para a tabela fato `fato_eventos_incendio` (45 atributos).
 

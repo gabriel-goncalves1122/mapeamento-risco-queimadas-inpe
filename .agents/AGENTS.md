@@ -14,12 +14,12 @@ Bem-vindo ao diretório raiz `src/`. Este documento orienta Agentes de IA sobre 
 O projeto baseia-se num sistema de ingestão de dados em Streaming (Kafka -> Apache Druid -> Apache Superset) utilizando uma arquitetura analítica do tipo **Snowflake**, dividida pelas camadas Medallion sob o diretório `src/`. 
 
 1. **Camada de Orquestração (`src/orchestration/`)**: Define o grafo de assets do Dagster. **Nenhum script roda solto/órfão.**
-2. **Camada Bronze (`src/bronze/`)**: Extração de dados brutos (APIs do INPE, ONS, FUNAI). Persiste em `src/bronze/data/`.
-3. **Camada Silver (`src/silver/`)**: Processa as Dimensões estáticas (Hospitais, Rodovias, Municípios). Cruza geometrias usando `shapely` e `geopandas`. Persiste em `src/silver/data/dimensions`.
-4. **Camada Gold (`src/gold/`)**: Scripts de Ciência de Dados e Produção Kafka. A Tabela Fato `FATO_FOCOS_INCENDIO` é estruturada aqui. O payload **NÃO** deve conter strings redundantes (como nomes de municípios ou classes de vulnerabilidade), exceto FKs (identificadores) e Métricas. Persiste em `src/gold/data/`.
+2. **Camada Bronze (`src/bronze/`)**: Extração de dados brutos (APIs do INPE, ONS, FUNAI). Persiste em `data/bronze/`.
+3. **Camada Silver (`src/silver/`)**: Processa as Dimensões estáticas (Hospitais, Rodovias, Municípios). Cruza geometrias usando `shapely` e `geopandas`. Persiste em `data/silver/dimensions/`.
+4. **Camada Gold (`src/gold/`)**: Scripts de Ciência de Dados e Produção Kafka. A Tabela Fato `FATO_FOCOS_INCENDIO` é estruturada aqui. O payload **NÃO** deve conter strings redundantes (como nomes de municípios ou classes de vulnerabilidade), exceto FKs (identificadores) e Métricas. Persiste em `data/gold/`.
 5. **Núcleo Compartilhado (`src/core/`)**: Contratos abstratos (`src/core/contracts/`), contratos Pydantic (`src/core/domain/`) e constantes/configurações (`src/core/config/`).
 6. **Infraestrutura e Scripts (`infra/` e `scripts/`)**: Configurações de Docker, Druid e Superset em `infra/`. Scripts operacionais em `scripts/run/`, `scripts/maintenance/`, `scripts/benchmarks/` e `scripts/setup/`.
-7. **Legado e Análises (`legacy/analytics/`)**: Centraliza relatórios gráficos offline.
+7. **Dados Desacoplados (`data/`)**: Armazenamento físico Medalhão (`data/bronze/`, `data/silver/`, `data/gold/`) fora de `src/`, montado nos contêineres em `/opt/data/{silver,gold}`.
 
 ## 🛡️ Regras Globais para Agentes (Padrão FCIS — `arquitetura-dados-pragmatica`)
 1. **Núcleo Funcional para Dados (Functional Core)**:
@@ -68,3 +68,10 @@ A estruturação visual deste projeto exige clareza absoluta, sem conectores sob
    - **Tópicos e Mensageria (Kafka/Filas)**: `queue/.style={chamfered rectangle, draw=blue!50, fill=cyan!5}`.
    - **Processamento e APIs**: `process/.style={rectangle, rounded corners=4pt}` e `source/.style={tape}`.
    - **Payloads**: `payload/.style={ellipse}`.
+
+
+## 🧭 Regras Especializadas Consolidadas (Espacial, Druid/Kafka, Superset SQL e Benchmarks)
+- **CRS Geográfico vs Métrico**: Entradas/saídas e Deck.gl usam `EPSG:4326`; cálculos contínuos de distância no Brasil projetam temporariamente para `EPSG:5880` (`SIRGAS 2000 / Brazil Polyconic`). O `MotorEspacial` cacheia camadas via `.sindex` (`STRtree`) e retorna apenas FKs + métricas numéricas.
+- **Segurança Operacional Druid/Kafka (`scripts/maintenance/druid_reload/`)**: Scripts destrutivos exigem `--dry-run`, `--yes` e confirmação; scripts da fato `fato_eventos_incendio` não podem apagar nem reingerir dimensões; sempre termine e resete offsets do supervisor antes de recriar tópico Kafka; valide `lag = 0`, `COUNT(*)` e `SUM(total_focos)`.
+- **Superset SQL (`infra/superset/queries/`)**: Use apenas `SELECT` / `WITH ... SELECT` sobre `fato_eventos_incendio` e dimensões ativas (nunca datasources legados `fogo_eventos_stdbscan` ou `dim_rel_*`); para saúde, agregue por `fk_hospital` antes de fazer lookup em `dim_hospitais_cnes`.
+- **Benchmarks (`scripts/benchmarks/`)**: Leia sempre metadados de `scripts/benchmarks/capacity_metadata.py`, preserve erros/timeouts/saturação como evidência científica e salve saídas timestampadas em `data/results/performance/`.

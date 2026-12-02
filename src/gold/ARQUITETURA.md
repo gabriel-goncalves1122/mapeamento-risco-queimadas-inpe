@@ -4,7 +4,7 @@
 
 Este documento especifica a arquitetura, a formulação matemática e o catálogo de classes e métodos do subpacote [`src/gold/science/`](science/). O pacote implementa dois modelos analíticos independentes que operam sobre os dados enriquecidos da camada Silver:
 
-1. **Agrupamento Espaço-Temporal de Incêndios (`ST-DBSCAN`)**: consolidado nos módulos [`evento_config.py`](science/dbscan/evento_config.py), [`event_geometry_builder.py`](science/dbscan/event_geometry_builder.py) e [`eventizador.py`](science/dbscan/eventizador.py), responsável por agregar detecções orbitais pontuais em polígonos de eventos contínuos de queimada (`FATO_EVENTOS_INCENDIO`).
+1. **Agrupamento Espaço-Temporal de Incêndios (`ST-DBSCAN`)**: consolidado nos módulos [`event_config.py`](science/dbscan/event_config.py), [`event_geometry_builder.py`](science/dbscan/event_geometry_builder.py) e [`eventizer.py`](science/dbscan/eventizer.py), responsável por agregar detecções orbitais pontuais em polígonos de eventos contínuos de queimada (`FATO_EVENTOS_INCENDIO`).
 2. **Modelagem Topológica e Centralidade do SIN (`NetworkX`)**: implementado em [`network_builder.py`](science/networkx/network_builder.py), responsável por construir o grafo não direcionado da malha de transmissão elétrica nacional, calcular a centralidade de intermediação (*Betweenness Centrality*) ponderada por extensão física e retroalimentar a dimensão [`dim_ons_subestacoes.csv`](../silver/data/dimensions/dim_ons_subestacoes.csv).
 
 ---
@@ -98,7 +98,7 @@ flowchart TD
 
 ### 2.2 Formulação Matemática do Escalonamento 3D (ST-DBSCAN)
 
-Para agrupar detecções simultaneamente no espaço geográfico e no tempo usando uma métrica euclidiana isotrópica no algoritmo `sklearn.cluster.DBSCAN`, o método [`EventizadorIncendios._clusterizar_janela`](science/dbscan/eventizador.py#L148-L176) executa a transformação espaço-temporal em três etapas:
+Para agrupar detecções simultaneamente no espaço geográfico e no tempo usando uma métrica euclidiana isotrópica no algoritmo `sklearn.cluster.DBSCAN`, o método [`EventizadorIncendios._clusterizar_janela`](science/dbscan/eventizer.py#L148-L176) executa a transformação espaço-temporal em três etapas:
 
 1. **Particionamento em Janelas Temporais Fechadas (`janela_evento`)**:
    Dado o menor timestamp do lote $t_{\min} = \min(\text{datahora\_dt})$ e a duração máxima configurada $D_{\max} = \max(\text{max\_duration\_days}, 0.1)$, cada foco $i$ recebe o índice inteiro de janela:
@@ -120,7 +120,7 @@ Para agrupar detecções simultaneamente no espaço geográfico e no tempo usand
 
 ### 2.3 Catálogo de Classes e Métodos (`src/gold/science/dbscan/`)
 
-#### Classe [`EventoConfig`](science/dbscan/evento_config.py#L16-L52)
+#### Classe [`EventoConfig`](science/dbscan/event_config.py#L16-L52)
 Dataclass imutável (`@dataclass(frozen=True)`) que encapsula os hiperparâmetros do ST-DBSCAN.
 
 | Atributo / Método | Tipo / Assinatura | Default | Descrição Técnica |
@@ -130,7 +130,7 @@ Dataclass imutável (`@dataclass(frozen=True)`) que encapsula os hiperparâmetro
 | `min_samples` | `int` | `3` | Quantidade mínima de focos válidos para formar um núcleo denso (*core point*). Variável de ambiente: `EVENTOS_MIN_SAMPLES`. |
 | `max_duration_days` | `float` | `7.0` | Duração máxima em dias de uma janela temporal fechada (`janela_evento`). Variável de ambiente: `EVENTOS_MAX_DURATION_DAYS`. |
 | `area_buffer_km` | `float` | `0.5` | Raio de buffer métrico (em km) aplicado a clusters colineares ou degenerados. Variável de ambiente: `EVENTOS_AREA_BUFFER_KM`. |
-| [`from_settings`](science/dbscan/evento_config.py#L26-L51) | `(cls, cfg: Any = settings) -> EventoConfig` | — | Constrói `EventoConfig` inspecionando atributos minúsculos (`PipelineSettings`) ou maiúsculos (`src.core.config.settings`). |
+| [`from_settings`](science/dbscan/event_config.py#L26-L51) | `(cls, cfg: Any = settings) -> EventoConfig` | — | Constrói `EventoConfig` inspecionando atributos minúsculos (`PipelineSettings`) ou maiúsculos (`src.core.config.settings`). |
 
 #### Classe [`EventGeometryBuilder`](science/dbscan/event_geometry_builder.py#L20-L72)
 Construtor geométrico responsável por converter a nuvem de pontos de um cluster em polígono fechado e calcular sua área real em $\text{km}^2$.
@@ -142,19 +142,19 @@ Construtor geométrico responsável por converter a nuvem de pontos de um cluste
 | [`construir_geometria`](science/dbscan/event_geometry_builder.py#L41-L66) | `(self, grupo: pd.DataFrame)` | `tuple[Any, float, float, float]` | Instancia um `MultiPoint` em `EPSG:5880` e extrai o envoltório convexo (`convex_hull`). Se o resultado for `Point`, `LineString` ou tiver área $< 1.0\text{ m}^2$ (focos colineares), aplica `multiponto.buffer(self.area_buffer_km * 1000.0)`. Extrai o centroide métrico, reprojeta o polígono e o centroide de volta para `EPSG:4326`, calcula `area_km2 = round(geom_metric.area / 1_000_000.0, 6)` e retorna `(geom_gps, centroide_lat, centroide_lon, area_km2)`. |
 | [`serializar_path_json`](science/dbscan/event_geometry_builder.py#L68-L71) | `(geom_gps: Any)` | `str` | Delega a serialização do polígono `EPSG:4326` para [`PathJsonCodec.geometry_para_path_json`](../silver/utils/path_json_codec.py#L84-L103), produzindo JSON de anéis `[[[lon, lat], ...]]` compatível com o Deck.gl no Apache Superset. |
 
-#### Classe [`EventizadorIncendios`](science/dbscan/eventizador.py#L48-L405)
+#### Classe [`EventizadorIncendios`](science/dbscan/eventizer.py#L48-L405)
 Subclasse de [`ExecutablePipelineStep`](../core/contracts/contracts.py#L68-L90) que executa o pipeline ST-DBSCAN em lote ou em micro-batches de streaming.
 
 | Método | Assinatura | Retorno | Descrição e Regras de Domínio |
 | :--- | :--- | :--- | :--- |
-| [`__init__`](science/dbscan/eventizador.py#L64-L74) | `(self, motor_espacial: SpatialEngineProtocol \| Any \| None = None, config: EventoConfig \| None = None, geometry_builder: EventGeometryBuilder \| None = None)` | `None` | Inicializa o eventizador com injeção de dependência do motor espacial, configuração ST-DBSCAN e construtor geométrico. |
-| [`preparar_focos`](science/dbscan/eventizador.py#L76-L125) | `(self, df: pd.DataFrame)` | `pd.DataFrame` | Sanitiza as colunas brutas do INPE: valida coordenadas (`limpar_coordenadas`), converte `data_pas` para `datahora_dt` (`UTC`) e `data_hora` (`ISO-8601`), limpa `numero_dias_sem_chuva`, `precipitacao`, `risco_fogo` e `frp`. **Regra de filtragem**: mantém exclusivamente linhas onde `coordenada_valida == 1`, `datahora_dt.notna()` e `frp > 0.0` (descarta detecções sem potência radiativa mensurável). Calcula vetorizadamente `indice_condicao_ambiental`, `indice_queimada_evento` e `janela_evento`, ordenando por `datahora_dt`. |
-| [`eventizar_focos`](science/dbscan/eventizador.py#L127-L146) | `(self, df: pd.DataFrame)` | `list[dict[str, Any]]` | Aceita um DataFrame bruto ou já preparado (detectado pela presença de `janela_evento`), executa `_clusterizar_janela` para cada janela fechada e constrói a lista de dicionários validados por `EventoFatoPayload`. |
-| [`_clusterizar_janela`](science/dbscan/eventizador.py#L148-L176) | `(self, df_janela: pd.DataFrame)` | `pd.DataFrame` | Aplica a projeção métrica `EPSG:5880` e o escalonamento temporal 3D, executa `DBSCAN(eps=eps_km, min_samples=min_samples, n_jobs=1)` e anexa a coluna `cluster_id`. Se `len(df_janela) < min_samples`, atribui `cluster_id = -1` sem invocar o Scikit-Learn. |
-| [`_construir_evento`](science/dbscan/eventizador.py#L181-L270) | `(self, grupo: pd.DataFrame, cluster_id: int)` | `dict[str, Any]` | Constrói a geometria do cluster, calcula a duração em horas e dias, consulta `_analise_espacial_evento`, computa os 6 índices de ameaça via [`calcular_indices_ameaca`](../silver/streaming_processing/processors/calculators.py) e `indice_pressao_maxima`, instancia [`EventoFatoPayload`](../core/domain/evento_fato_payload.py#L14-L129) e retorna `payload.model_dump(mode="json")`. |
-| [`_analise_espacial_evento`](science/dbscan/eventizador.py#L272-L313) | `(self, grupo: pd.DataFrame, lat: float, lon: float)` | `dict[str, Any]` | Executa `self.motor.analisar_todas_ameacas(lat, lon)` no centroide do evento para obter as FKs e distâncias às infraestruturas próximas. Adicionalmente, verifica a interseção exata de todos os pontos únicos do cluster contra `camada_municipios` e `camada_funai` (`_intersecoes_por_ponto`), elegendo o código mais frequente (`_mais_frequente`) como `fk_municipio_principal` e `fk_terra_indigena` e listando todos os territórios atingidos em `codigos_ibge_interceptados` e `codigos_ti_interceptadas`. |
-| [`_gerar_event_id`](science/dbscan/eventizador.py#L382-L388) | `(grupo: pd.DataFrame, cluster_id: int, lat: float, lon: float)` | `str` | Gera identificador determinístico e idempotente concatenando `f"{inicio}\|{fim}\|{cluster_id}\|{round(lat, 5)}\|{round(lon, 5)}\|{len(grupo)}"`, extraindo os 10 primeiros caracteres do hash `SHA-1` hexadecimal no formato `EVT_<YYYYMMDDHHMMSS>_<sha1_10>`. |
-| [`_run`](science/dbscan/eventizador.py#L390-L404) | `(self, raw_focos_path: str \| None = None, nrows: int = 5000)` | `list[dict[str, Any]]` | Lê uma amostra de `nrows` registros de `settings.RAW_FOCOS` e executa `self.eventizar_focos(df_amostra)` quando acionado pelo Dagster (`st_dbscan_fire_events`) ou CLI (`executar()`). |
+| [`__init__`](science/dbscan/eventizer.py#L64-L74) | `(self, motor_espacial: SpatialEngineProtocol \| Any \| None = None, config: EventoConfig \| None = None, geometry_builder: EventGeometryBuilder \| None = None)` | `None` | Inicializa o eventizador com injeção de dependência do motor espacial, configuração ST-DBSCAN e construtor geométrico. |
+| [`preparar_focos`](science/dbscan/eventizer.py#L76-L125) | `(self, df: pd.DataFrame)` | `pd.DataFrame` | Sanitiza as colunas brutas do INPE: valida coordenadas (`limpar_coordenadas`), converte `data_pas` para `datahora_dt` (`UTC`) e `data_hora` (`ISO-8601`), limpa `numero_dias_sem_chuva`, `precipitacao`, `risco_fogo` e `frp`. **Regra de filtragem**: mantém exclusivamente linhas onde `coordenada_valida == 1`, `datahora_dt.notna()` e `frp > 0.0` (descarta detecções sem potência radiativa mensurável). Calcula vetorizadamente `indice_condicao_ambiental`, `indice_queimada_evento` e `janela_evento`, ordenando por `datahora_dt`. |
+| [`eventizar_focos`](science/dbscan/eventizer.py#L127-L146) | `(self, df: pd.DataFrame)` | `list[dict[str, Any]]` | Aceita um DataFrame bruto ou já preparado (detectado pela presença de `janela_evento`), executa `_clusterizar_janela` para cada janela fechada e constrói a lista de dicionários validados por `EventoFatoPayload`. |
+| [`_clusterizar_janela`](science/dbscan/eventizer.py#L148-L176) | `(self, df_janela: pd.DataFrame)` | `pd.DataFrame` | Aplica a projeção métrica `EPSG:5880` e o escalonamento temporal 3D, executa `DBSCAN(eps=eps_km, min_samples=min_samples, n_jobs=1)` e anexa a coluna `cluster_id`. Se `len(df_janela) < min_samples`, atribui `cluster_id = -1` sem invocar o Scikit-Learn. |
+| [`_construir_evento`](science/dbscan/eventizer.py#L181-L270) | `(self, grupo: pd.DataFrame, cluster_id: int)` | `dict[str, Any]` | Constrói a geometria do cluster, calcula a duração em horas e dias, consulta `_analise_espacial_evento`, computa os 6 índices de ameaça via [`calcular_indices_ameaca`](../silver/streaming_processing/processors/calculators.py) e `indice_pressao_maxima`, instancia [`EventoFatoPayload`](../core/domain/fire_event_payload.py#L14-L129) e retorna `payload.model_dump(mode="json")`. |
+| [`_analise_espacial_evento`](science/dbscan/eventizer.py#L272-L313) | `(self, grupo: pd.DataFrame, lat: float, lon: float)` | `dict[str, Any]` | Executa `self.motor.analisar_todas_ameacas(lat, lon)` no centroide do evento para obter as FKs e distâncias às infraestruturas próximas. Adicionalmente, verifica a interseção exata de todos os pontos únicos do cluster contra `camada_municipios` e `camada_funai` (`_intersecoes_por_ponto`), elegendo o código mais frequente (`_mais_frequente`) como `fk_municipio_principal` e `fk_terra_indigena` e listando todos os territórios atingidos em `codigos_ibge_interceptados` e `codigos_ti_interceptadas`. |
+| [`_gerar_event_id`](science/dbscan/eventizer.py#L382-L388) | `(grupo: pd.DataFrame, cluster_id: int, lat: float, lon: float)` | `str` | Gera identificador determinístico e idempotente concatenando `f"{inicio}\|{fim}\|{cluster_id}\|{round(lat, 5)}\|{round(lon, 5)}\|{len(grupo)}"`, extraindo os 10 primeiros caracteres do hash `SHA-1` hexadecimal no formato `EVT_<YYYYMMDDHHMMSS>_<sha1_10>`. |
+| [`_run`](science/dbscan/eventizer.py#L390-L404) | `(self, raw_focos_path: str \| None = None, nrows: int = 5000)` | `list[dict[str, Any]]` | Lê uma amostra de `nrows` registros de `settings.RAW_FOCOS` e executa `self.eventizar_focos(df_amostra)` quando acionado pelo Dagster (`st_dbscan_fire_events`) ou CLI (`executar()`). |
 
 ---
 

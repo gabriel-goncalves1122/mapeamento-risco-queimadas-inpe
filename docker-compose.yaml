@@ -1,4 +1,4 @@
-volumes:
+﻿volumes:
   metadata_data: {}
   middle_var: {}
   historical_var: {}
@@ -84,10 +84,8 @@ services:
     volumes:
     - druid_shared:/opt/shared
     - coordinator_var:/opt/druid/var
-    - ./src/silver/data:/opt/src/silver/data
-    - ./src/silver/data:/opt/pipelines/silver/data
-    - ./src/gold/data:/opt/src/gold/data
-    - ./src/gold/data:/opt/pipelines/gold/data
+    - ./data/silver:/opt/data/silver
+    - ./data/gold:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -114,10 +112,8 @@ services:
     volumes:
     - broker_var:/opt/druid/var
     - druid_shared:/opt/shared
-    - ./src/silver/data:/opt/src/silver/data
-    - ./src/silver/data:/opt/pipelines/silver/data
-    - ./src/gold/data:/opt/src/gold/data
-    - ./src/gold/data:/opt/pipelines/gold/data
+    - ./data/silver:/opt/data/silver
+    - ./data/gold:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -155,10 +151,8 @@ services:
     volumes:
     - druid_shared:/opt/shared
     - historical_var:/opt/druid/var
-    - ./src/silver/data:/opt/src/silver/data
-    - ./src/silver/data:/opt/pipelines/silver/data
-    - ./src/gold/data:/opt/src/gold/data
-    - ./src/gold/data:/opt/pipelines/gold/data
+    - ./data/silver:/opt/data/silver
+    - ./data/gold:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -195,10 +189,8 @@ services:
     volumes:
     - druid_shared:/opt/shared
     - middle_var:/opt/druid/var
-    - ./src/silver/data:/opt/src/silver/data
-    - ./src/silver/data:/opt/pipelines/silver/data
-    - ./src/gold/data:/opt/src/gold/data
-    - ./src/gold/data:/opt/pipelines/gold/data
+    - ./data/silver:/opt/data/silver
+    - ./data/gold:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -232,10 +224,8 @@ services:
     volumes:
     - router_var:/opt/druid/var
     - druid_shared:/opt/shared
-    - ./src/silver/data:/opt/src/silver/data
-    - ./src/silver/data:/opt/pipelines/silver/data
-    - ./src/gold/data:/opt/src/gold/data
-    - ./src/gold/data:/opt/pipelines/gold/data
+    - ./data/silver:/opt/data/silver
+    - ./data/gold:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -260,7 +250,7 @@ services:
           memory: 384M
   superset:
     build:
-      context: ./infrastructure/superset
+      context: ./infra/superset
     image: custom-superset:v4
     container_name: superset
     ports:
@@ -284,17 +274,15 @@ services:
   dagster:
     build:
       context: .
-      dockerfile: infrastructure/dagster/Dockerfile
+      dockerfile: infra/dagster/Dockerfile
     image: ic-dataops-dagster:local
     container_name: dagster
     ports:
     - 3000:3000
     volumes:
-    - ./pipelines:/opt/dagster/app/pipelines
-    - ./config:/opt/dagster/app/config
+    - ./src:/opt/dagster/app/src
     - dagster_data:/opt/dagster/dagster_home
-    - ./src/silver/data:/opt/dagster/app/src/silver/data
-    - ./src/gold/data:/opt/dagster/app/src/gold/data
+    - ./data:/opt/dagster/app/data
     environment:
       DAGSTER_HOME: /opt/dagster/dagster_home
       TZ: America/Sao_Paulo
@@ -310,7 +298,7 @@ services:
     - -p
     - '3000'
     - -m
-    - pipelines.orchestration.repo
+    - src.orchestration.dagster.repo
     networks:
     - druid-net
     deploy:

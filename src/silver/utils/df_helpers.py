@@ -38,14 +38,16 @@ def coordenada_valida(lat: Any, lon: Any) -> bool:
 
 
 def salvar_csv(df: pd.DataFrame, caminho: str | Path) -> Path:
-    """Persiste DataFrame em UTF-8 com quoting mínimo e quebra de linha padronizada."""
+    """Persiste DataFrame em UTF-8 via escrita atômica (.tmp -> replace) para leitura segura pelo Druid."""
     destino = Path(caminho)
     destino.parent.mkdir(parents=True, exist_ok=True)
+    destino_tmp = destino.with_suffix(".csv.tmp")
     df.to_csv(
-        destino,
+        destino_tmp,
         index=False,
         encoding="utf-8",
         quoting=csv.QUOTE_MINIMAL,
         lineterminator="\n",
     )
+    destino_tmp.replace(destino)
     return destino

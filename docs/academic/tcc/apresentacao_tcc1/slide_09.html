@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 09 — Metodologia: H3 e Elipses Anisotrópicas | TCC 1 UNIFEI</title>
+    <link rel="stylesheet" href="assets/presentation.css">
+</head>
+<body data-prev="slide_08.html" data-next="slide_10.html" data-index="index.html">
+    <div class="deck-viewport">
+        <div class="deck-stage">
+            <section class="slide active slide-bg-grid">
+                <div class="top-stripe"></div>
+                <div class="slide-shell">
+                    <header class="slide-header anim d1">
+                        <div>
+                            <div class="eyebrow eyebrow-teal">05 • Metodologia — Modelagem Espacial e Física</div>
+                            <h2 class="slide-title">Indexação Hexagonal Uber H3 &amp; Elipses Orientadas pelo Vento</h2>
+                            <p class="slide-subtitle">Substituindo geometrias pesadas e raios circulares por células discretas O(1) e física direcional</p>
+                        </div>
+                        <div class="header-meta">Frentes Geoespaciais</div>
+                    </header>
+
+                    <div class="slide-body">
+                        <div class="grid-2 anim d2" style="flex: 1; min-height: 0;">
+                            <div class="card card-accent-teal">
+                                <span class="badge badge-teal" style="margin-bottom: 12px;">1. Discretização Espacial (Uber H3)</span>
+                                <h3>Hash Joins O(1) no DuckDB &amp; Druid</h3>
+                                <div style="display: flex; justify-content: center; margin: 12px 0;">
+                                    <svg width="520" height="230" viewBox="0 0 520 230" role="img" aria-label="Grade hexagonal H3">
+                                        <g fill="#CCFBF1" stroke="#0F766E" stroke-width="2.5">
+                                            <polygon points="110,40 155,66 155,118 110,144 65,118 65,66"/>
+                                            <polygon points="200,40 245,66 245,118 200,144 155,118 155,66" fill="#FFEDD5" stroke="#D94E1F"/>
+                                            <polygon points="155,118 200,144 200,196 155,222 110,196 110,144" fill="#FEE2E2" stroke="#D94E1F" stroke-width="3.5"/>
+                                            <polygon points="245,118 290,144 290,196 245,222 200,196 200,144"/>
+                                        </g>
+                                        <circle cx="155" cy="170" r="9" fill="#D94E1F"/>
+                                        <text x="320" y="75" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#0F294A">Resolução 7 (~5,16 km²)</text>
+                                        <text x="320" y="102" font-family="IBM Plex Sans, sans-serif" font-size="17" fill="#475569">Visão regional / painéis</text>
+                                        <text x="320" y="150" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#0F766E">Resolução 9 (~0,10 km²)</text>
+                                        <text x="320" y="177" font-family="IBM Plex Sans, sans-serif" font-size="17" fill="#475569">Cruzamento fino com LTs/TIs</text>
+                                    </svg>
+                                </div>
+                                <ul class="clean-list teal">
+                                    <li>Ativos estáticos pré-indexados em inteiros <span class="mono">uint64</span>.</li>
+                                    <li>Troca interseções geométricas complexas por igualdade de chaves inteiras em <strong>O(1)</strong> no DuckDB e Superset.</li>
+                                </ul>
+                            </div>
+
+                            <div class="card card-accent-ember">
+                                <span class="badge badge-ember" style="margin-bottom: 12px;">2. Modelagem Anisotrópica pelo Vento</span>
+                                <h3>Círculo Isotrópico vs. Elipse Direcional</h3>
+                                <div style="display: flex; justify-content: center; margin: 12px 0;">
+                                    <svg width="540" height="230" viewBox="0 0 540 230" role="img" aria-label="Buffer circular vs elipse orientada pelo vento">
+                                        <!-- Circular isotropic -->
+                                        <circle cx="135" cy="120" r="82" fill="rgba(148,163,184,0.18)" stroke="#64748B" stroke-width="2.5" stroke-dasharray="7 5"/>
+                                        <circle cx="135" cy="120" r="8" fill="#D94E1F"/>
+                                        <text x="135" y="218" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="17" fill="#475569">Buffer Circular (SIRDA 1.0)</text>
+
+                                        <!-- Elliptical anisotropic -->
+                                        <ellipse cx="385" cy="120" rx="115" ry="52" transform="rotate(-18 385 120)" fill="rgba(217,78,31,0.16)" stroke="#D94E1F" stroke-width="3.5"/>
+                                        <circle cx="348" cy="132" r="8" fill="#D94E1F"/>
+                                        <line x1="348" y1="132" x2="465" y2="94" stroke="#0F294A" stroke-width="4"/>
+                                        <polygon points="472,92 456,90 462,104" fill="#0F294A"/>
+                                        <text x="415" y="80" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#0F294A">Vetor Vento W</text>
+                                        <line x1="482" y1="30" x2="482" y2="195" stroke="#0F766E" stroke-width="5"/>
+                                        <text x="492" y="185" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#0F766E">LT SIN</text>
+                                        <text x="385" y="218" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="600" fill="#D94E1F">Elipse Direcional (SIRDA 2.0)</text>
+                                    </svg>
+                                </div>
+                                <ul class="clean-list">
+                                    <li>O semieixo maior cresce na direção do vento (<span class="mono">a = R₀·(1 + 0,25·‖W‖)</span>) e contrai a barlavento.</li>
+                                    <li>Reduz falsos alarmes atrás do fogo e prioriza ativos exatamente na trajetória da pluma.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-footer">
+                        <span>Modelagem Espacial e Física • DuckDB (h3, spatial) + ERA5/MapBiomas</span>
+                        <span>Slide 09 / 15</span>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="notes-drawer">
+        <h4>Notas de Apresentação (Tecla N)</h4>
+        <p>À esquerda, mostre como o Uber H3 transforma polígonos pesados de terras indígenas e linhas de transmissão em códigos inteiros uint64 (resoluções 7 e 9), acelerando joins no DuckDB. À direita, aponte a diferença visual entre o buffer circular e a elipse alongada pelo vetor vento na direção da linha de transmissão.</p>
+    </div>
+
+    <nav class="deck-controls">
+        <a href="index.html">Índice</a>
+        <a href="slide_08.html">← Anterior</a>
+        <span class="counter">09 / 15</span>
+        <a href="slide_10.html">Próximo →</a>
+        <button type="button" data-action="toggle-notes">Notas (N)</button>
+        <button type="button" data-action="fullscreen">Tela Cheia (F)</button>
+    </nav>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

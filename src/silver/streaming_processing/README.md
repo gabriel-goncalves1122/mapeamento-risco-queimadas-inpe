@@ -2,7 +2,7 @@
 
 > **Trilha Modular — Etapa 11 de 18 (Ciclo 3.2 — Enriquecimento e Índices Matemáticos (`src/silver/streaming_processing/`))**: [Anterior: Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`)](../spatial/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 4 — Hub da Camada Gold (`src/gold/`)](../../gold/README.md)
 
-O pacote `src/silver/streaming_processing/` implementa o núcleo de transformação e cálculo matemático de índices de severidade e ameaça territorial para leituras satelitais de focos de calor. Estruturado no padrão *Functional Core / Imperative Shell*, converte registros brutos do INPE em dicionários JSON estritamente validados pelo contrato [`FocoFatoPayload`](../../core/domain/foco_fato_payload.py) e fornece as equações de pressão utilizadas pelo agregador ST-DBSCAN na Camada Gold.
+O pacote `src/silver/streaming_processing/` implementa o núcleo de transformação e cálculo matemático de índices de severidade e ameaça territorial para leituras satelitais de focos de calor. Estruturado no padrão *Functional Core / Imperative Shell*, converte registros brutos do INPE em dicionários JSON estritamente validados pelo contrato [`FocoFatoPayload`](../../core/domain/fire_focus_payload.py) e fornece as equações de pressão utilizadas pelo agregador ST-DBSCAN na Camada Gold.
 
 ---
 
@@ -12,7 +12,7 @@ O pacote `src/silver/streaming_processing/` implementa o núcleo de transformaç
 flowchart TB
     subgraph CoreContracts ["Contratos do Núcleo (src/core/)"]
         PROTO["SpatialEngineProtocol<br>(contracts.py)"]
-        PAYLOAD["FocoFatoPayload<br>(foco_fato_payload.py)"]
+        PAYLOAD["FocoFatoPayload<br>(fire_focus_payload.py)"]
     end
 
     subgraph StreamingProc ["Pacote src/silver/streaming_processing/"]
@@ -21,7 +21,7 @@ flowchart TB
             CALC["calculators.py<br>• safe_div()<br>• indice_condicao_ambiental()<br>• indice_queimada_evento()<br>• calcular_indices_ameaca()"]
         end
 
-        MAIN["processador.py<br>• transformar_foco() (Função Pura)<br>• ProcessadorFocos (Adaptador OO)"]
+        MAIN["focus_processor.py<br>• transformar_foco() (Função Pura)<br>• ProcessadorFocos (Adaptador OO)"]
     end
 
     EXT --> MAIN
@@ -107,9 +107,9 @@ Definindo o termo de intensidade térmica ajustada pelo risco climático como $E
 
 ---
 
-## 5. Adaptador Orientado a Objetos (`ProcessadorFocos` — [`processador.py`](processador.py))
+## 5. Adaptador Orientado a Objetos (`ProcessadorFocos` — [`focus_processor.py`](focus_processor.py))
 
-A classe `ProcessadorFocos` encapsula a instância de `SpatialEngineProtocol` e permite a injeção de funções customizadas no construtor (`text_cleaner`, `fn_extrair_data`, `fn_extrair_coordenadas`, `fn_foco_point`, `fn_limpar_num_nullable`, `fn_condicao_ambiental`, `fn_queimada_evento`), expondo o método `processar_linha(linha_bruta: Mapping[str, Any]) -> dict[str, Any]` utilizado pelo produtor de streaming [`ProdutorFocosGold`](../../gold/streaming/produtor_focos.py).
+A classe `ProcessadorFocos` encapsula a instância de `SpatialEngineProtocol` e permite a injeção de funções customizadas no construtor (`text_cleaner`, `fn_extrair_data`, `fn_extrair_coordenadas`, `fn_foco_point`, `fn_limpar_num_nullable`, `fn_condicao_ambiental`, `fn_queimada_evento`), expondo o método `processar_linha(linha_bruta: Mapping[str, Any]) -> dict[str, Any]` utilizado pelo produtor de streaming [`ProdutorFocosGold`](../../gold/streaming/producer_focus.py).
 
 ---
 

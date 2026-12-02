@@ -9,15 +9,10 @@ import argparse
 import csv
 import json
 import re
-import sys
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-
-PROJECT_ROOT_PATH = Path(__file__).resolve().parents[2]
-if str(PROJECT_ROOT_PATH) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT_PATH))
 
 from src.core.config.constants import PROJECT_ROOT
 

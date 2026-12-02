@@ -23,7 +23,7 @@ flowchart TD
 
     subgraph SILVER ["Ciclos 2 e 3 — Camada Silver: Dimensões e Motor Espacial (src/silver/)"]
         etl_dims["7 Classes ETLDim* (BaseETL)<br>Reprojeção EPSG:5880 + path_json"]
-        csv_dims[("7 CSVs de Dimensão<br>(src/silver/data/dimensions/)")]
+        csv_dims[("7 CSVs de Dimensão<br>(data/silver/dimensions/)")]
         motor["MotorEspacial<br>(7 SpatialLayers STRtree em memória)"]
         proc["ProcessadorFocos.transformar()<br>(transformar_foco + calculators)"]
         lookups_reg["DruidLookupRegistrar<br>(23 Lookups cachedNamespace)"]
@@ -111,7 +111,7 @@ erDiagram
 A base de código separa rigorosamente transformações funcionais puras do gerenciamento de estado e infraestrutura:
 
 ### 3.1 Núcleo Funcional (*Functional Core*)
-- Funções de limpeza textual/numérica ([`cleaners.py`](../../src/silver/utils/cleaners.py), [`string_helpers.py`](../../src/silver/utils/string_helpers.py)), geração de chaves ([`keys.py`](../../src/silver/utils/keys.py)), extração de atributos ([`extractor.py`](../../src/silver/streaming_processing/processors/extractor.py)), equações matemáticas ([`calculators.py`](../../src/silver/streaming_processing/processors/calculators.py)) e transformação de focos ([`transformar_foco`](../../src/silver/streaming_processing/processador.py)) são implementadas como **funções puras e sem estado** (`Data In -> Data Out`).
+- Funções de limpeza textual/numérica ([`cleaners.py`](../../src/silver/utils/cleaners.py), [`string_helpers.py`](../../src/silver/utils/string_helpers.py)), geração de chaves ([`keys.py`](../../src/silver/utils/keys.py)), extração de atributos ([`extractor.py`](../../src/silver/streaming_processing/processors/extractor.py)), equações matemáticas ([`calculators.py`](../../src/silver/streaming_processing/processors/calculators.py)) e transformação de focos ([`transformar_foco`](../../src/silver/streaming_processing/focus_processor.py)) são implementadas como **funções puras e sem estado** (`Data In -> Data Out`).
 - Não há instanciação de classes utilitárias artificiais para simples transformações de dados, preservando a vetorização sobre séries Pandas/GeoPandas.
 
 ### 3.2 Casca Orientada a Objetos (*OO Shell*) e Contratos (`src/core/contracts/`)

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação TCC 1 — Índice dos Slides | UNIFEI</title>
+    <link rel="stylesheet" href="assets/presentation.css">
+    <style>
+        html, body {
+            overflow-y: auto;
+            background: #F1F5F9;
+        }
+        .index-wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 42px 28px 64px 28px;
+        }
+        .hero {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-top: 8px solid var(--navy);
+            border-radius: 20px;
+            padding: 32px 38px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 34px;
+            margin: 10px 0 8px 0;
+            color: var(--navy);
+        }
+        .hero p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 17px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--ember);
+            color: #fff;
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 18px;
+            padding: 14px 26px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(217, 78, 31, 0.25);
+        }
+        .btn-primary:hover {
+            background: #C2410C;
+        }
+        .shortcut-bar {
+            margin: 20px 0 28px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .shortcut-bar span {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+        .slide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 18px;
+        }
+        .slide-link {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 22px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .slide-link:hover {
+            transform: translateY(-2px);
+            border-color: var(--ember);
+        }
+        .slide-num {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ember);
+        }
+        .slide-link h2 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            margin: 0;
+            color: var(--navy);
+        }
+        .slide-link p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+    </style>
+</head>
+<body>
+    <main class="index-wrap">
+        <header class="hero">
+            <div style="flex: 1; min-width: 300px;">
+                <span class="badge badge-navy" style="font-size: 13px;">UNIFEI • IESTI • ENGENHARIA DE COMPUTAÇÃO</span>
+                <h1>Apresentação TCC 1 — SIRDA 2.0</h1>
+                <p>Integração de Modelos de Linguagem e Automação de Fluxos para Apoio à Tomada de Decisão Baseada em Dados</p>
+            </div>
+            <a class="btn-primary" href="slide_01.html">Iniciar Apresentação →</a>
+        </header>
+
+        <div class="shortcut-bar">
+            <span><strong>→ / Espaço</strong> Próximo slide</span>
+            <span><strong>←</strong> Slide anterior</span>
+            <span><strong>N</strong> Abrir/fechar notas de fala</span>
+            <span><strong>F</strong> Tela cheia</span>
+            <span><strong>Home</strong> Voltar ao índice</span>
+        </div>
+
+        <section class="slide-grid">
+            <a class="slide-link" href="slide_01.html"><span class="slide-num">SLIDE 01 • CAPA</span><h2>Título, Discente e Orientação</h2><p>Capa institucional UNIFEI/IESTI com o título do Plano de Trabalho de TCC01.</p></a>
+            <a class="slide-link" href="slide_02.html"><span class="slide-num">SLIDE 02 • CONTEXTO</span><h2>O Problema Operacional</h2><p>Por que alertas isolados do INPE não geram consciência situacional em TIs, SUS, DNIT e SIN.</p></a>
+            <a class="slide-link" href="slide_03.html"><span class="slide-num">SLIDE 03 • O QUE FOI FEITO (IC)</span><h2>SIRDA 1.0: Pipeline e Motor Espacial</h2><p>Arquitetura Medallion, FCIS, 4,05M registros, R-Tree em &lt; 2 ms, ST-DBSCAN e NetworkX.</p></a>
+            <a class="slide-link" href="slide_04.html"><span class="slide-num">SLIDE 04 • O QUE FOI FEITO (IC)</span><h2>Streaming Kafka, Druid e Superset</h2><p>Modelagem Snowflake em ~850 MB com 23 Lookups URI em memória e painéis setoriais.</p></a>
+            <a class="slide-link" href="slide_05.html"><span class="slide-num">SLIDE 05 • MOTIVAÇÃO (TCC 1)</span><h2>As 4 Lacunas do Sistema Atual</h2><p>Monitoramento passivo vs push, barreira SQL, física isotrópica e validação com apagões.</p></a>
+            <a class="slide-link" href="slide_06.html"><span class="slide-num">SLIDE 06 • MOTIVAÇÃO EMPÍRICA</span><h2>Evidências do ONS, ERA5 e MapBiomas</h2><p>8.395 interrupções (717,4 GW), rajadas até 74,5 km/h e 89,3% de queima em pastagem/savana.</p></a>
+            <a class="slide-link" href="slide_07.html"><span class="slide-num">SLIDE 07 • OBJETIVOS</span><h2>Objetivo Geral e 5 Específicos</h2><p>Escopo completo da evolução SIRDA 1.0 → SIRDA 2.0 no Plano de Trabalho TCC01.</p></a>
+            <a class="slide-link" href="slide_08.html"><span class="slide-num">SLIDE 08 • METODOLOGIA</span><h2>Arquitetura Alvo SIRDA 2.0</h2><p>Fluxo híbrido DuckDB (lote + VSS) e Apache Druid (streaming) sob padrão FCIS.</p></a>
+            <a class="slide-link" href="slide_09.html"><span class="slide-num">SLIDE 09 • METODOLOGIA</span><h2>Uber H3 e Elipses pelo Vento</h2><p>Discretização hexagonal O(1) (res. 7 e 9) e substituição de círculos por elipses direcionais.</p></a>
+            <a class="slide-link" href="slide_10.html"><span class="slide-num">SLIDE 10 • METODOLOGIA</span><h2>Webhooks, FastMCP, RAG e Avaliação</h2><p>Boletins SitRep ICS-209 com cooldown, ferramentas determinísticas e 30 perguntas gabarito.</p></a>
+            <a class="slide-link" href="slide_11.html"><span class="slide-num">SLIDE 11 • RESULTADOS (IC)</span><h2>Desempenho no Apache Druid</h2><p>~850 MB em disco, 2,0 QPS com 0% de erro (2 vCPUs), P95 &lt; 500 ms e ganho de 38,8×.</p></a>
+            <a class="slide-link" href="slide_12.html"><span class="slide-num">SLIDE 12 • RESULTADOS (IC)</span><h2>Território 2025 e Caso Araguaia</h2><p>TI Parque do Araguaia (32,2M), Aldeia Canoanã, 7.386 hospitais e 7.690 trechos rodoviários.</p></a>
+            <a class="slide-link" href="slide_13.html"><span class="slide-num">SLIDE 13 • RESULTADOS (ONS)</span><h2>Correlação com Apagões do ONS</h2><p>Pearson e Spearman significativos (p &lt; 0,05) e regimes sazonais de Agosto e Outubro.</p></a>
+            <a class="slide-link" href="slide_14.html"><span class="slide-num">SLIDE 14 • RESULTADOS ESPERADOS</span><h2>Metas Projetadas para o TCC 2</h2><p>Joins H3 em O(1), menos falsos alarmes a barlavento e SitRep PDF em &lt; 30 segundos.</p></a>
+            <a class="slide-link" href="slide_15.html"><span class="slide-num">SLIDE 15 • PRÓXIMOS PASSOS</span><h2>Cronograma Mar–Ago/2027 (F.1 a F.6)</h2><p>Fases sequenciais de execução do TCC02 e encerramento para arguição da banca.</p></a>
+        </section>
+    </main>
+</body>
+</html>

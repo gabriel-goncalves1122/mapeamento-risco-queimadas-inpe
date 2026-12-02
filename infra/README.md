@@ -43,7 +43,7 @@ A infraestrutura definida em [`docker-compose.yaml`](../docker-compose.yaml) sep
 flowchart TD
     subgraph STREAM_SOURCE ["Ingestão e Arquivos Dimensionais"]
         kafka(["Apache Kafka (9092)<br>Tópicos: streaming_focos_incendio / streaming_eventos_incendio"])
-        dims[("CSVs Silver Montados:<br>/opt/src/silver/data/dimensions/*.csv")]
+        dims[("CSVs Silver Montados:<br>/opt/data/silver/dimensions/*.csv")]
     end
 
     subgraph DRUID ["Cluster Apache Druid 34.0"]
@@ -110,7 +110,7 @@ Essa transformação permite que os mapas Deck.gl no Apache Superset apliquem do
 
 ### 3.2 Ingestão Batch de Dimensões (`index_parallel`)
 
-Os 7 arquivos `dim_*.json` em [`infra/druid/specs/`](druid/specs/) utilizam tasks do tipo `index_parallel` com `inputSource.type = "local"` apontando para `/opt/src/silver/data/dimensions/*.csv`. Como dimensões estáticas não possuem série temporal natural, aplicam um timestamp constante (`1970-01-01T00:00:00Z`) e `segmentGranularity: ALL`, consolidando cada dimensão em um único segmento compacto para consultas geoespaciais de polígonos `path_json` no Superset.
+Os 7 arquivos `dim_*.json` em [`infra/druid/specs/`](druid/specs/) utilizam tasks do tipo `index_parallel` com `inputSource.type = "local"` apontando para `/opt/data/silver/dimensions/*.csv`. Como dimensões estáticas não possuem série temporal natural, aplicam um timestamp constante (`1970-01-01T00:00:00Z`) e `segmentGranularity: ALL`, consolidando cada dimensão em um único segmento compacto para consultas geoespaciais de polígonos `path_json` no Superset.
 
 ---
 

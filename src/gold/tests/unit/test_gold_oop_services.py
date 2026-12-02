@@ -16,11 +16,11 @@ import pandas as pd
 from src.core.contracts.contracts import ExecutablePipelineStep, StreamPublisherBase
 from src.core.config.settings import PipelineSettings
 from src.gold.science.dbscan.event_geometry_builder import EventGeometryBuilder
-from src.gold.science.dbscan.evento_config import EventoConfig
+from src.gold.science.dbscan.event_config import EventoConfig
 from src.gold.science.networkx.network_builder import SINNetworkCentralityModel
 from src.gold.streaming.kafka_client import KafkaStreamClient
-from src.gold.streaming.produtor_eventos import ProdutorEventosStreaming
-from src.gold.streaming.produtor_focos import ProdutorFocosStreaming
+from src.gold.streaming.producer_events import ProdutorEventosStreaming
+from src.gold.streaming.producer_focus import ProdutorFocosStreaming
 from src.gold.streaming.streaming_audit_logger import StreamingAuditLogger
 from src.orchestration.dagster.repo import execute_pipeline_step
 

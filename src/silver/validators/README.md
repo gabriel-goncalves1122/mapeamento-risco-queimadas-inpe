@@ -14,7 +14,7 @@ No Apache Druid, a resolução de chaves estrangeiras em tempo de consulta (`LOO
 sequenceDiagram
     autonumber
     participant ETL as SilverETLOrchestrator (run_etl.py)
-    participant Dims as CSVs (src/silver/data/dimensions/)
+    participant Dims as CSVs (data/silver/dimensions/)
     participant ValDim as DimensionIntegrityValidator
     participant ValHosp as HospitalMunicipioJoinValidator
     participant Reg as DruidLookupRegistrar
@@ -37,7 +37,7 @@ sequenceDiagram
 
 Ambos os validadores herdam de [`DataValidatorBase`](../../core/contracts/contracts.py) (`ExecutablePipelineStep`) e retornam uma instância imutável de `ValidationReport`.
 
-### 2.1 `DimensionIntegrityValidator` ([`dimensao_integridade_validator.py`](dimensao_integridade_validator.py))
+### 2.1 `DimensionIntegrityValidator` ([`dimension_integrity.py`](dimension_integrity.py))
 
 Audita simultaneamente as 7 tabelas de dimensão definidas no atributo de classe `DIMENSION_SPECS`:
 
@@ -60,7 +60,7 @@ Audita simultaneamente as 7 tabelas de dimensão definidas no atributo de classe
 
 ---
 
-### 2.2 `HospitalMunicipioJoinValidator` ([`valida_joins_municipios_hospital.py`](valida_joins_municipios_hospital.py))
+### 2.2 `HospitalMunicipioJoinValidator` ([`hospital_municipality_joins.py`](hospital_municipality_joins.py))
 
 Validador especializado na auditoria do relacionamento 1:N entre `dim_hospitais_cnes.csv` (550.882 estabelecimentos) e `dim_municipios_coordenadas.csv` (5.564 municípios):
 - Executa `pd.merge(..., on="codigo_ibge", how="outer", indicator=True)`.
@@ -84,7 +84,7 @@ Para cada entrada `(filename, key_col, val_col)`, o método `make_uri_lookup` l�
     "type": "cachedNamespace",
     "extractionNamespace": {
       "type": "uri",
-      "uri": "file:///opt/src/silver/data/dimensions/dim_municipios_coordenadas.csv",
+      "uri": "file:///opt/data/silver/dimensions/dim_municipios_coordenadas.csv",
       "namespaceParseSpec": {
         "format": "csv",
         "columns": ["codigo_ibge", "codigo_ibge_7digitos", "chave_localidade", "..."],

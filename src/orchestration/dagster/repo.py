@@ -5,28 +5,22 @@ Orquestra as classes de domínio das camadas Bronze, Silver e Gold diretamente
 em memória sobre o contrato `ExecutablePipelineStep` (DIP / LSP), eliminando
 overhead de subprocessos e registrando telemetria nativa no `AssetExecutionContext`.
 """
-import sys
-from pathlib import Path
 from typing import Any, Optional
-
-_ROOT = str(Path(__file__).resolve().parents[3])
-if _ROOT not in sys.path:
-    sys.path.insert(0, _ROOT)
 
 from dagster import AssetExecutionContext, Definitions, asset
 
 from src.core.contracts.contracts import ExecutablePipelineStep
-from src.bronze.extractors.ingestao_aneel import AneelArcGisExtractor
-from src.bronze.extractors.inpe_queimadas_extractor import InpeQueimadasExtractor
-from src.gold.science.dbscan.eventizador import EventizadorIncendios
+from src.bronze.extractors.ingestion_aneel import AneelArcGisExtractor
+from src.bronze.extractors.ingestion_inpe import InpeQueimadasExtractor
+from src.gold.science.dbscan.eventizer import EventizadorIncendios
 from src.gold.science.networkx.network_builder import SINNetworkCentralityModel
-from src.silver.etl.etl_dim_hospitais import ETLDimHospitais
-from src.silver.etl.etl_dim_municipios import ETLDimMunicipios
-from src.silver.etl.etl_dim_ons_linhas_transmissao import ETLDimLinhasTransmissao
-from src.silver.etl.etl_dim_ons_sistemas_isolados import ETLDimSistemasIsolados
-from src.silver.etl.etl_dim_ons_subestacoes import ETLDimSubestacoes
-from src.silver.etl.etl_dim_rodovias_federais import ETLDimRodoviasFederais
-from src.silver.etl.etl_dim_terras_indigenas import ETLDimTerrasIndigenas
+from src.silver.etl.dim_hospitals import ETLDimHospitais
+from src.silver.etl.dim_municipalities import ETLDimMunicipios
+from src.silver.etl.dim_transmission_lines import ETLDimLinhasTransmissao
+from src.silver.etl.dim_isolated_systems import ETLDimSistemasIsolados
+from src.silver.etl.dim_substations import ETLDimSubestacoes
+from src.silver.etl.dim_federal_highways import ETLDimRodoviasFederais
+from src.silver.etl.dim_indigenous_lands import ETLDimTerrasIndigenas
 from src.silver.lookups.druid_lookup_registrar import DruidLookupRegistrar
 
 

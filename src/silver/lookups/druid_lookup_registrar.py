@@ -2,7 +2,7 @@
 Serviço de registro de Lookups URI em memória no Apache Druid (`DruidLookupRegistrar`).
 
 Constrói especificações `cachedNamespace` apontando para os CSVs dimensionais
-em `src/silver/data/dimensions` via protocolo local `file://`.
+em `data/silver/dimensions` via protocolo local `file://`.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ class DruidLookupRegistrar(ExecutablePipelineStep[bool]):
     """
     Constrói e publica os mapas de Lookup (`cachedNamespace` via `file://`) no Apache Druid.
 
-    Usar URI local (`file:///opt/src/silver/data/dimensions/...`) evita trafegar
+    Usar URI local (`file:///opt/data/silver/dimensions/...`) evita trafegar
     JSONs gigantes pelo Coordinator e permite que consultas SQL no Superset resolvam
     nomes de municípios, hospitais, TIs e ativos elétricos em $O(1)$ sem JOIN pesado.
     """
@@ -64,7 +64,7 @@ class DruidLookupRegistrar(ExecutablePipelineStep[bool]):
         self,
         dims_dir: str | Path = DIMS_DIR,
         druid_url: str = DRUID_URL,
-        container_dims_prefix: str = "file:///opt/src/silver/data/dimensions",
+        container_dims_prefix: str = "file:///opt/data/silver/dimensions",
         lookup_specs: Mapping[str, tuple[str, str, str]] | None = None,
         http_poster: Callable[[dict[str, Any]], tuple[bool, str | None]] | None = None,
     ) -> None:

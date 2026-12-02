@@ -6,7 +6,7 @@ O **Índice de Pressão sobre a Saúde** quantifica a ameaça que incêndios flo
 
 ## 2. Taxonomia e Classificação das Unidades de Saúde
 
-Os dados das unidades de saúde são pré-processados na Camada Silver ([etl_dim_hospitais.py](file:///home/gabriel/Documentos/UNIFEI/IC%20-%20DataOps/src/silver/etl/etl_dim_hospitais.py)) com uma taxonomia baseada nas categorias oficiais do CNES.
+Os dados das unidades de saúde são pré-processados na Camada Silver ([dim_hospitals.py](file:///home/gabriel/Documentos/UNIFEI/IC%20-%20DataOps/src/silver/etl/dim_hospitals.py)) com uma taxonomia baseada nas categorias oficiais do CNES.
 
 ### 2.1. Taxonomia de Unidades (CNES)
 

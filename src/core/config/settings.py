@@ -85,10 +85,21 @@ class PipelineSettings:
     def from_env(cls, env: Mapping[str, str] | None = None) -> PipelineSettings:
         """Constrói a configuração lendo overrides do ambiente (`os.environ` por padrão)."""
         source = env if env is not None else os.environ
-        inpe_dir = str(constants.INPE_DIR)
-        dim_dir = str(constants.DIMENSIONS_DIR)
+        data_dir = source.get("DATA_DIR", str(constants.DATA_DIR))
+        bronze_dir = source.get("BRONZE_DIR", os.path.join(data_dir, "bronze"))
+        silver_dir = source.get("SILVER_DIR", os.path.join(data_dir, "silver"))
+        gold_dir = source.get("GOLD_DIR", os.path.join(data_dir, "gold"))
+        inpe_dir = os.path.join(bronze_dir, "inpe")
+        ibge_dir = os.path.join(bronze_dir, "ibge")
+        dim_dir = os.path.join(silver_dir, "dimensions")
 
         return cls(
+            bronze_dir=bronze_dir,
+            silver_dir=silver_dir,
+            gold_dir=gold_dir,
+            inpe_dir=inpe_dir,
+            ibge_dir=ibge_dir,
+            dim_dir=dim_dir,
             raw_focos=source.get("RAW_FOCOS", os.path.join(inpe_dir, "focos_incendio_brutos.csv")),
             csv_encoding=source.get("CSV_ENCODING", "utf-8"),
             chunk_size_focos=int(source.get("CHUNK_SIZE_FOCOS", "10000")),

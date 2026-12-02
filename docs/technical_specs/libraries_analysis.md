@@ -22,7 +22,7 @@ Em conformidade com a regra de ouro do projeto:
 
 * **`pydantic` (v2.x) e `pydantic-settings`**:
   - Aplica validação estrita de tipos nas bordas do sistema (Camada Gold -> Kafka -> Apache Druid).
-  - Os contratos [`FocoFatoPayload`](file:///c:/Users/SEPLAN/Documents/UNIFEI/UNIVERSIDADE/mapeamento-risco-queimadas-inpe/src/core/domain/foco_fato_payload.py) e [`EventoFatoPayload`](file:///c:/Users/SEPLAN/Documents/UNIFEI/UNIVERSIDADE/mapeamento-risco-queimadas-inpe/src/core/domain/evento_fato_payload.py) utilizam `ConfigDict(frozen=True, extra="forbid")`, assegurando imutabilidade completa e veto sumário a valores `NaN` ou `Inf` que quebrariam o parser JSON do Druid.
+  - Os contratos [`FocoFatoPayload`](file:///c:/Users/SEPLAN/Documents/UNIFEI/UNIVERSIDADE/mapeamento-risco-queimadas-inpe/src/core/domain/fire_focus_payload.py) e [`EventoFatoPayload`](file:///c:/Users/SEPLAN/Documents/UNIFEI/UNIVERSIDADE/mapeamento-risco-queimadas-inpe/src/core/domain/fire_event_payload.py) utilizam `ConfigDict(frozen=True, extra="forbid")`, assegurando imutabilidade completa e veto sumário a valores `NaN` ou `Inf` que quebrariam o parser JSON do Druid.
 * **`dagster` (>= 1.13.9) e `dagster-webserver`**:
   - Orquestrador declarativo baseado em *Software-Defined Assets* (SDA).
   - Executa as etapas do pipeline diretamente em memória compartilhada via instâncias de [`ExecutablePipelineStep`](file:///c:/Users/SEPLAN/Documents/UNIFEI/UNIVERSIDADE/mapeamento-risco-queimadas-inpe/src/core/contracts/contracts.py), eliminando o custo de inicialização de subprocessos externos e oferecendo rastreabilidade de linhagem e telemetria nativa.

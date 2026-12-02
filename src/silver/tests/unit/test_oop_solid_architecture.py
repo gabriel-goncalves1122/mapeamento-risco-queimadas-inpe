@@ -16,13 +16,13 @@ import pandas as pd
 from shapely.geometry import Point, Polygon
 
 from src.core.contracts.contracts import DataValidatorBase, ExecutablePipelineStep, ValidationReport
-from src.core.domain.evento_fato_payload import EventoFatoPayload
-from src.core.domain.foco_fato_payload import FocoFatoPayload
+from src.core.domain.fire_event_payload import EventoFatoPayload
+from src.core.domain.fire_focus_payload import FocoFatoPayload
 from src.core.config.settings import PipelineSettings
-from src.bronze.extractors.ingestao_aneel import AneelArcGisExtractor
+from src.bronze.extractors.ingestion_aneel import AneelArcGisExtractor
 from src.orchestration.dagster.repo import build_druid_lookup_registrar
 from src.silver.lookups.druid_lookup_registrar import DruidLookupRegistrar
-from src.silver.etl.etl_dim_municipios import ETLDimMunicipios
+from src.silver.etl.dim_municipalities import ETLDimMunicipios
 from src.silver.etl.run_etl import DimensionETLOrchestrator
 from src.silver.spatial import (
     DistanceClassifier,
@@ -32,8 +32,8 @@ from src.silver.spatial import (
     SpatialLayerLoader,
     SpatialLayerSpec,
 )
-from src.silver.streaming_processing.processador import ProcessadorFocos
-from src.silver.validators.valida_joins_municipios_hospital import (
+from src.silver.streaming_processing.focus_processor import ProcessadorFocos
+from src.silver.validators.hospital_municipality_joins import (
     HospitalMunicipioJoinValidator,
 )
 from src.silver.utils import (

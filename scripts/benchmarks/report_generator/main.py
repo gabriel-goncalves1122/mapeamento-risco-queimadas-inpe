@@ -348,7 +348,7 @@ Base de dados analisada: `{matrix_dir.relative_to(PROJECT_ROOT)}`
 ```bash
 UV_CACHE_DIR=/tmp/uv-cache uv run python scripts/performance/generate_capacity_report_assets.py \\
   --matrix-dir {matrix_dir.relative_to(PROJECT_ROOT)} \\
-  --sql-dir infrastructure/superset/queries/performance
+  --sql-dir infra/superset/queries/performance
 scripts/performance/compile_capacity_reports.sh {report_ref}
 ```
 

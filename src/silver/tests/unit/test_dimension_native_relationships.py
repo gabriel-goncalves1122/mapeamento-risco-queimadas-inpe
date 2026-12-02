@@ -2,7 +2,8 @@ import geopandas as gpd
 from shapely.geometry import Point, Polygon
 
 from src.core.config.constants import NOT_INFORMED
-from src.silver.etl import etl_dim_hospitais, etl_dim_terras_indigenas
+from src.silver.etl import dim_hospitals as etl_dim_hospitais
+from src.silver.etl import dim_indigenous_lands as etl_dim_terras_indigenas
 from src.silver.utils.keys import (
     normalizar_codigo_cnes,
     normalizar_codigo_ibge,

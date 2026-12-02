@@ -34,7 +34,7 @@ def classe_frp(frp):
 ```
 
 ## Agregações no Cluster ST-DBSCAN
-Dentro do processo de clusterização, o FRP é agregado para cada evento de incêndio ([eventizador.py](file:///home/gabriel/Documentos/UNIFEI/IC%20-%20DataOps/src/gold/science/dbscan/eventizador.py), linhas 200-218):
+Dentro do processo de clusterização, o FRP é agregado para cada evento de incêndio ([eventizer.py](file:///home/gabriel/Documentos/UNIFEI/IC%20-%20DataOps/src/gold/science/dbscan/eventizer.py), linhas 200-218):
 - `soma_frp`: Energia acumulada de todo o cluster ($\sum FRP$). Serve como multiplicador principal de intensidade para todos os índices de ameaça do evento.
 - `media_frp`: Intensidade térmica média por pixel.
 - `max_frp`: Pico térmico dentro do cluster, usado como coluna de ordenação principal nas queries Druid (`ORDER BY max_frp DESC`).

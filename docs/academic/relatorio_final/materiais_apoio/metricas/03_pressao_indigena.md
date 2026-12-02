@@ -6,7 +6,7 @@ O **Índice de Pressão sobre Terras Indígenas** quantifica a ameaça térmica 
 
 ## 2. Classificação da Dimensão Terra Indígena
 
-As Terras Indígenas são categorizadas no momento da ingestão (Camada Silver) por área, estágio de regularização e prioridade de monitoramento para a FUNAI. A lógica de classificação encontra-se em [etl_dim_terras_indigenas.py](file:///home/gabriel/Documentos/UNIFEI/IC%20-%20DataOps/src/silver/etl/etl_dim_terras_indigenas.py).
+As Terras Indígenas são categorizadas no momento da ingestão (Camada Silver) por área, estágio de regularização e prioridade de monitoramento para a FUNAI. A lógica de classificação encontra-se em [dim_indigenous_lands.py](file:///home/gabriel/Documentos/UNIFEI/IC%20-%20DataOps/src/silver/etl/dim_indigenous_lands.py).
 
 ### 2.1. Classificação por Área
 

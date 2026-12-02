@@ -67,8 +67,8 @@ uv run python src/silver/etl/run_etl.py
 uv run python src/gold/science/networkx/network_builder.py
 
 # Validação de integridade primária e referencial das dimensões Silver
-uv run python src/silver/validators/dimension_Normalizer_validator.py
-uv run python src/silver/validators/valida_joins_municipios_hospital.py
+uv run python src/silver/validators/dimension_integrity.py
+uv run python src/silver/validators/hospital_municipality_joins.py
 ```
 
 ### 2.3 Execução Sequencial da Stack Completa (`scripts/run/`)

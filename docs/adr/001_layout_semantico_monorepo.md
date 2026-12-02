@@ -44,4 +44,4 @@ Adotamos a padronização **Semantic Root-Clean Layout** para o monorepo Python:
 * **Compatibilidade com Astral `uv`**: Resolução uniforme de pacotes tanto em desenvolvimento local quanto em contêineres Docker.
 
 ### Negativas / Trade-offs
-* Necessidade de ajustar caminhos montados em volumes do Docker Compose (`./src/silver/data` e `./src/gold/data`).
+* Necessidade de ajustar caminhos montados em volumes do Docker Compose (`./data/silver` e `./data/gold`).

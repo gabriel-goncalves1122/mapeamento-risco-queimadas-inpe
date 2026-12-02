@@ -11,7 +11,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from src.bronze.extractors.inpe_queimadas_extractor import InpeQueimadasExtractor
+from src.bronze.extractors.ingestion_inpe import InpeQueimadasExtractor
 from src.core.contracts.contracts import ExecutablePipelineStep
 
 

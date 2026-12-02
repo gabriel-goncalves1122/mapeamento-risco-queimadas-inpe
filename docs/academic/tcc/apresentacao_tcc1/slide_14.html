@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 14 — Resultados Esperados (TCC 2) | TCC 1 UNIFEI</title>
+    <link rel="stylesheet" href="assets/presentation.css">
+</head>
+<body data-prev="slide_13.html" data-next="slide_15.html" data-index="index.html">
+    <div class="deck-viewport">
+        <div class="deck-stage">
+            <section class="slide active slide-bg-grid">
+                <div class="top-stripe"></div>
+                <div class="slide-shell">
+                    <header class="slide-header anim d1">
+                        <div>
+                            <div class="eyebrow eyebrow-teal">07 • Resultados Esperados no TCC 2</div>
+                            <h2 class="slide-title">Metas Mensuráveis de Desempenho, Precisão Física e Ação</h2>
+                            <p class="slide-subtitle">O que será comprovado experimentalmente durante a execução completa do SIRDA 2.0</p>
+                        </div>
+                        <div class="header-meta">Metas Quantitativas</div>
+                    </header>
+
+                    <div class="slide-body">
+                        <div class="grid-3 anim d2">
+                            <div class="card card-accent-teal">
+                                <span class="badge badge-teal" style="margin-bottom: 14px;">Meta 01 • Desempenho Espacial</span>
+                                <div class="kpi-value teal" style="font-size: 52px; margin-bottom: 12px;">O(1) Hash</div>
+                                <h3>Junções Uber H3 no DuckDB + Druid</h3>
+                                <p>Acelerar o cruzamento espacial em lote via grade hexagonal Uber H3 no DuckDB (sobre GeoParquet), alimentando a simulação contínua no Apache Druid sem perda de vazão.</p>
+                            </div>
+
+                            <div class="card card-accent-ember">
+                                <span class="badge badge-ember" style="margin-bottom: 14px;">Meta 02 • Física Anisotrópica</span>
+                                <div class="kpi-value ember" style="font-size: 52px; margin-bottom: 12px;">− Falsos (+)</div>
+                                <h3>Redução de Alarmes a Barlavento</h3>
+                                <p>Substituir buffers circulares por elipses orientadas pelo vento (ERA5/INMET) e inflamabilidade (MapBiomas), reduzindo alertas falsos atrás do fogo e priorizando linhas a sotavento.</p>
+                            </div>
+
+                            <div class="card card-accent-navy">
+                                <span class="badge badge-navy" style="margin-bottom: 14px;">Meta 03 • Tempo de Resposta</span>
+                                <div class="kpi-value" style="font-size: 52px; margin-bottom: 12px;">&lt; 30 seg</div>
+                                <h3>SitRep PDF &amp; FastMCP Factual</h3>
+                                <p>Emitir alertas automáticos e boletins SitRep (ICS-209) em PDF em menos de 30 segundos, mantendo <strong>100% de fidelidade aos dados</strong> via FastMCP e RAG no benchmark de 30 perguntas.</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-soft-navy anim d3" style="padding: 22px 32px; flex-direction: row; align-items: center; justify-content: space-between;">
+                            <p style="font-size: 24px; color: var(--navy);"><strong>Impacto Operacional Projetado:</strong> Comprimir a triagem manual de crises (hoje de 30 a 90 minutos) para notificações acionáveis em segundos, mantendo auditabilidade completa em banco analítico.</p>
+                        </div>
+                    </div>
+
+                    <footer class="slide-footer">
+                        <span>Resultados Esperados • 06-resultados.tex (TCC01)</span>
+                        <span>Slide 14 / 15</span>
+                    </footer>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="notes-drawer">
+        <h4>Notas de Apresentação (Tecla N)</h4>
+        <p>Resuma as 3 promessas verificáveis que a banca poderá cobrar na defesa do TCC2: (1) ganho de velocidade com H3 no DuckDB e streaming no Druid; (2) redução de falsos positivos usando elipses orientadas pelo vento; (3) geração automática de alertas e boletins PDF em menos de 30 segundos com zero alucinação numérica.</p>
+    </div>
+
+    <nav class="deck-controls">
+        <a href="index.html">Índice</a>
+        <a href="slide_13.html">← Anterior</a>
+        <span class="counter">14 / 15</span>
+        <a href="slide_15.html">Próximo →</a>
+        <button type="button" data-action="toggle-notes">Notas (N)</button>
+        <button type="button" data-action="fullscreen">Tela Cheia (F)</button>
+    </nav>
+    <script src="assets/presentation.js"></script>
+</body>
+</html>

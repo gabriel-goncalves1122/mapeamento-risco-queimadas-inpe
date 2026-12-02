@@ -36,9 +36,9 @@ GET https://sigel.aneel.gov.br/arcgis/rest/services/PORTAL/Transmiss%C3%A3o/MapS
 
 | `layer_id` | Nome da Camada no Servidor | Tipo Geométrico | Arquivo de Saída na Bronze | Volume de Referência |
 |:---:|:---|:---:|:---|:---:|
-| `1` | Linhas de Transmissão | `LineString` / `MultiLineString` | `src/bronze/data/aneel/linhas_transmissao_ons.geojson` | 1.817 feições |
-| `3` | Subestações de Energia | `Point` | `src/bronze/data/aneel/subestacoes_ons.geojson` | 627 feições |
-| `5` | Sistemas Isolados | `Point` | `src/bronze/data/aneel/sistemas_isolados_ons.geojson` | 120 feições |
+| `1` | Linhas de Transmissão | `LineString` / `MultiLineString` | `data/bronze/aneel/linhas_transmissao_ons.geojson` | 1.817 feições |
+| `3` | Subestações de Energia | `Point` | `data/bronze/aneel/subestacoes_ons.geojson` | 627 feições |
+| `5` | Sistemas Isolados | `Point` | `data/bronze/aneel/sistemas_isolados_ons.geojson` | 120 feições |
 
 ### 2.2 Parâmetros de Query String (`params`)
 
@@ -76,7 +76,7 @@ Base URL: https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv
 Fornece os limites territoriais e o estágio administrativo das áreas indígenas demarcadas no Brasil.
 
 * **URL de Referência:** `https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas`
-* **Artefatos na Camada Bronze (`src/bronze/data/funai/`):**
+* **Artefatos na Camada Bronze (`data/bronze/funai/`):**
   1. `mapa_terras_indigenas.geojson`: Malha poligonal contendo 650 feições georreferenciadas.
   2. `tis_poligonais.csv`: Catálogo estendido com 20 atributos administrativos e geometria em formato WKT (`the_geom`).
 
@@ -87,7 +87,7 @@ Fornece os limites territoriais e o estágio administrativo das áreas indígena
 Base cartográfica oficial dos 5.564 municípios brasileiros utilizada para geocodificação reversa e agregação regional.
 
 * **URL de Referência:** `https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/` e repositório derivado `geodata-br`.
-* **Artefato na Camada Bronze:** `src/bronze/data/ibge/municipios_br.geojson` (5.564 feições `Polygon`/`MultiPolygon`).
+* **Artefato na Camada Bronze:** `data/bronze/ibge/municipios_br.geojson` (5.564 feições `Polygon`/`MultiPolygon`).
 
 ---
 
@@ -96,7 +96,7 @@ Base cartográfica oficial dos 5.564 municípios brasileiros utilizada para geoc
 Fornece o traçado linear das rodovias federais brasileiras para avaliação de risco de interdição viária por fumaça ou fogo na faixa de domínio.
 
 * **URL de Referência:** `https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas`
-* **Artefato na Camada Bronze:** `src/bronze/data/dnit/mapa_rodovias_federais.geojson` (14.255 feições `LineString`).
+* **Artefato na Camada Bronze:** `data/bronze/dnit/mapa_rodovias_federais.geojson` (14.255 feições `LineString`).
 
 ---
 
@@ -105,7 +105,7 @@ Fornece o traçado linear das rodovias federais brasileiras para avaliação de 
 Base relacional oficial do Ministério da Saúde contendo o cadastro, endereço, localização geográfica e tipologia de todas as unidades de saúde do território nacional.
 
 * **URL de Referência:** `https://cnes.datasus.gov.br/` e `ftp://ftp.datasus.gov.br/cnes/`
-* **Artefatos na Camada Bronze (`src/bronze/data/datasus/cnes_aux/`):**
+* **Artefatos na Camada Bronze (`data/bronze/datasus/cnes_aux/`):**
   1. `tbEstabelecimento202603.csv` (~288 MB, 55 colunas).
   2. `tbMunicipio202603.csv` (13 colunas).
   3. `tbTipoUnidade202603.csv` (2 colunas).

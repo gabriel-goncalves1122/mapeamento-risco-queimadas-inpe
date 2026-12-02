@@ -14,7 +14,7 @@ Cada ciclo interno da Camada Silver possui um documento de especificação técn
 |:---|:---|:---|
 | **`src/silver/utils/`** | Funções puras de limpeza (`cleaners.py`, `keys.py`, `string_helpers.py`), geometria (`GeometryService`), codec `PathJsonCodec` e classe base `BaseETL`. | [**Especificação de Utilitários e Funções de Limpeza (`utils/README.md`)**](utils/README.md) |
 | **`src/silver/etl/`** | Pipelines ETL das 7 dimensões (`ETLDimMunicipios`, `ETLDimHospitais`, `ETLDimTerrasIndigenas`, `ETLDimLinhasTransmissao`, `ETLDimSubestacoes`, `ETLDimSistemasIsolados`, `ETLDimRodoviasFederais`). | [**Especificação dos 7 Pipelines ETL (`etl/README.md`)**](etl/README.md) |
-| **`src/silver/data/dimensions/`** | Esquemas físicos, tipos, contagens de linhas e relacionamentos das 7 tabelas CSV geradas. | [**Dicionário de Dados Dimensional (`DICIONARIO_DADOS.md`)**](DICIONARIO_DADOS.md) |
+| **`data/silver/dimensions/`** | Esquemas físicos, tipos, contagens de linhas e relacionamentos das 7 tabelas CSV geradas. | [**Dicionário de Dados Dimensional (`DICIONARIO_DADOS.md`)**](DICIONARIO_DADOS.md) |
 | **`src/silver/validators/` & `lookups/`** | Auditoria de unicidade de PK e integridade de FK (`DimensionIntegrityValidator`, `HospitalMunicipioJoinValidator`) e publicação dos 23 Lookups URI no Apache Druid (`DruidLookupRegistrar`). | [**Especificação de Validadores e Lookups Druid (`validators/README.md`)**](validators/README.md) |
 | **`src/silver/spatial/`** | Indexação espacial R-Tree (`STRtree`), reprojeção métrica SIRGAS 2000 (`EPSG:5880`) e cálculo de distâncias euclidianas (`MotorEspacial`). | [**Especificação do Motor Espacial (`spatial/README.md`)**](spatial/README.md) |
 | **`src/silver/streaming_processing/`** | Transformação unitária de focos (`transformar_foco`), extração de timestamps/coordenadas e equações matemáticas de índices de ameaça (`calculators.py`). | [**Especificação de Processamento e Índices (`streaming_processing/README.md`)**](streaming_processing/README.md) |
@@ -25,7 +25,7 @@ Cada ciclo interno da Camada Silver possui um documento de especificação técn
 
 ```mermaid
 flowchart TB
-    subgraph Bronze ["Entrada: Camada Bronze (src/bronze/data/)"]
+    subgraph Bronze ["Entrada: Camada Bronze (data/bronze/)"]
         B_FILES["GeoJSONs (IBGE, FUNAI, ANEEL, DNIT)<br>& CSVs (CNES/DATASUS, FUNAI, INPE)"]
     end
 
@@ -36,7 +36,7 @@ flowchart TB
 
     subgraph SilverBatch ["Ciclo Batch Dimensional (src/silver/etl/)"]
         ETL["7 Classes BaseETL<br>(run_etl.py)"]
-        DIMS["7 Dimensões CSV Conformadas<br>(src/silver/data/dimensions/)"]
+        DIMS["7 Dimensões CSV Conformadas<br>(data/silver/dimensions/)"]
         QA["Validadores de Integridade<br>(DimensionIntegrityValidator)"]
         LOOKUPS["DruidLookupRegistrar<br>(23 Lookups cachedNamespace)"]
     end
@@ -79,13 +79,13 @@ src/silver/
 │   └── string_helpers.py      # Extração regex de HTML PopupInfo da ANEEL/ONS
 ├── etl/                       # Pipelines de conformação das 7 dimensões
 │   ├── README.md
-│   ├── etl_dim_municipios.py
-│   ├── etl_dim_hospitais.py
-│   ├── etl_dim_terras_indigenas.py
-│   ├── etl_dim_ons_linhas_transmissao.py
-│   ├── etl_dim_ons_subestacoes.py
-│   ├── etl_dim_ons_sistemas_isolados.py
-│   ├── etl_dim_rodovias_federais.py
+│   ├── dim_municipalities.py
+│   ├── dim_hospitals.py
+│   ├── dim_indigenous_lands.py
+│   ├── dim_transmission_lines.py
+│   ├── dim_substations.py
+│   ├── dim_isolated_systems.py
+│   ├── dim_federal_highways.py
 │   └── run_etl.py             # SilverETLOrchestrator
 ├── spatial/                   # Motor de indexação e consulta espacial em memória
 │   ├── README.md
@@ -94,9 +94,9 @@ src/silver/
 │   ├── spatial_layer_loader.py
 │   ├── distance_classifier.py
 │   ├── layers.py
-│   └── motor_espacial.py
+│   └── spatial_engine.py
 ├── streaming_processing/      # Enriquecimento linha a linha e cálculo de índices de ameaça
-│   ├── processador.py
+│   ├── focus_processor.py
 │   └── processors/
 │       ├── extractor.py
 │       └── calculators.py
@@ -104,8 +104,8 @@ src/silver/
 │   └── druid_lookup_registrar.py
 ├── validators/                # Auditoria de QA de chaves primárias e estrangeiras
 │   ├── README.md
-│   ├── dimensao_integridade_validator.py
-│   └── valida_joins_municipios_hospital.py
+│   ├── dimension_integrity.py
+│   └── hospital_municipality_joins.py
 └── tests/                     # Suíte de testes unitários e de integração da Camada Silver
 ```
 
@@ -120,7 +120,7 @@ Todos os comandos devem ser executados a partir da raiz do projeto via gerenciad
 uv run python src/silver/etl/run_etl.py
 
 # 2. Executar o validador de integridade Hospital x Município
-uv run python src/silver/validators/valida_joins_municipios_hospital.py
+uv run python src/silver/validators/hospital_municipality_joins.py
 
 # 3. Registrar os 23 Lookups URI no Apache Druid Coordinator
 uv run python src/silver/lookups/druid_lookup_registrar.py

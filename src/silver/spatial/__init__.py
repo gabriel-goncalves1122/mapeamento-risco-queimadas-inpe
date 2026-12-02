@@ -11,7 +11,7 @@ Cada módulo deste pacote segue a regra "1 Classe Principal por Arquivo" (SRP):
 """
 from src.silver.spatial.distance_classifier import DistanceClassifier
 from src.silver.spatial.layers import SpatialLayer
-from src.silver.spatial.motor_espacial import MotorEspacial
+from src.silver.spatial.spatial_engine import MotorEspacial
 from src.silver.spatial.spatial_layer_catalog import SpatialLayerCatalog
 from src.silver.spatial.spatial_layer_loader import SpatialLayerLoader
 from src.silver.spatial.spatial_layer_spec import SpatialLayerSpec

@@ -3,15 +3,8 @@
 !pyproject.toml
 !uv.lock
 !src/
+!src/**
 !infra/
-!scripts/
-!src/
-!infra/
-!scripts/**
-!config/
-!config/**
+!infra/**
 !scripts/
 !scripts/**
-!infrastructure/
-!infrastructure/dagster/
-!infrastructure/dagster/Dockerfile

@@ -1,12 +1,12 @@
-# Dicionário de Dados Estrutural: Camada Bronze (`src/bronze/data/`)
+# Dicionário de Dados Estrutural: Camada Bronze (`data/bronze/`)
 
 > **Trilha Modular — Etapa 04 de 18 (Ciclo 1.3 — Dicionário de Dados Brutos (`src/bronze/`))**: [Anterior: Ciclo 1.2 — Fontes Governamentais e APIs (`src/bronze/`)](FONTES_E_APIS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclos 2 e 3 — Hub da Camada Silver (`src/silver/`)](../silver/README.md)
 
-Este documento especifica os esquemas exatos de todos os arquivos brutos (GeoJSON, CSV e Parquet) armazenados ou consumidos pela Camada Bronze (`src/bronze/data/`). Todos os nomes de campos, tipos nativos e exemplos refletem literalmente a estrutura física retornada pelas APIs e dumps governamentais antes do processamento pela Camada Silver.
+Este documento especifica os esquemas exatos de todos os arquivos brutos (GeoJSON, CSV e Parquet) armazenados ou consumidos pela Camada Bronze (`data/bronze/`). Todos os nomes de campos, tipos nativos e exemplos refletem literalmente a estrutura física retornada pelas APIs e dumps governamentais antes do processamento pela Camada Silver.
 
 ---
 
-## 1. Infraestrutura Elétrica — ANEEL / ONS (`src/bronze/data/aneel/`)
+## 1. Infraestrutura Elétrica — ANEEL / ONS (`data/bronze/aneel/`)
 
 Os arquivos da ANEEL são objetos GeoJSON do tipo `FeatureCollection` extraídos do servidor ArcGIS REST MapServer (`outSR=4326`). Devido à origem KML/KMZ do banco do SIGEL, os atributos técnicos de engenharia encontram-se serializados em HTML dentro da propriedade `PopupInfo`.
 
@@ -52,7 +52,7 @@ Os arquivos da ANEEL são objetos GeoJSON do tipo `FeatureCollection` extraídos
 
 ---
 
-## 2. Detecções Orbitais de Queimadas — INPE (`src/bronze/data/inpe/`)
+## 2. Detecções Orbitais de Queimadas — INPE (`data/bronze/inpe/`)
 
 ### 2.1 `focos_incendio_brutos.csv` / `focos_diario_br_*.csv`
 * **Formato:** CSV delimitado por vírgula (`,`), codificação `UTF-8`.
@@ -75,7 +75,7 @@ Os arquivos da ANEEL são objetos GeoJSON do tipo `FeatureCollection` extraídos
 
 ---
 
-## 3. Terras Indígenas — FUNAI (`src/bronze/data/funai/`)
+## 3. Terras Indígenas — FUNAI (`data/bronze/funai/`)
 
 ### 3.1 `mapa_terras_indigenas.geojson` (650 feições)
 * **Tipo Geométrico (`geometry.type`):** `Polygon` / `MultiPolygon` (`EPSG:4326`).
@@ -113,7 +113,7 @@ Os arquivos da ANEEL são objetos GeoJSON do tipo `FeatureCollection` extraídos
 
 ---
 
-## 4. Malha Municipal Brasileira — IBGE (`src/bronze/data/ibge/`)
+## 4. Malha Municipal Brasileira — IBGE (`data/bronze/ibge/`)
 
 ### 4.1 `municipios_br.geojson` (5.564 feições)
 * **Tipo Geométrico (`geometry.type`):** `Polygon` / `MultiPolygon` (`EPSG:4674` / `EPSG:4326`).
@@ -126,7 +126,7 @@ Os arquivos da ANEEL são objetos GeoJSON do tipo `FeatureCollection` extraídos
 
 ---
 
-## 5. Malha Rodoviária Federal — DNIT (`src/bronze/data/dnit/`)
+## 5. Malha Rodoviária Federal — DNIT (`data/bronze/dnit/`)
 
 ### 5.1 `mapa_rodovias_federais.geojson` (14.255 feições)
 * **Tipo Geométrico (`geometry.type`):** `LineString` / `MultiLineString` (`EPSG:4326`).
@@ -144,7 +144,7 @@ Os arquivos da ANEEL são objetos GeoJSON do tipo `FeatureCollection` extraídos
 
 ---
 
-## 6. Estabelecimentos de Saúde — DATASUS / CNES (`src/bronze/data/datasus/cnes_aux/`)
+## 6. Estabelecimentos de Saúde — DATASUS / CNES (`data/bronze/datasus/cnes_aux/`)
 
 ### 6.1 `tbEstabelecimento202603.csv` (Tabela Principal — 55 colunas)
 

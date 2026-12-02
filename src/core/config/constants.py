@@ -7,9 +7,10 @@ divergências silenciosas entre ETL, streaming, motor espacial e specs.
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+DATA_DIR = PROJECT_ROOT / "data"
 
 # Bronze Data
-BRONZE_DIR = PROJECT_ROOT / "src" / "bronze" / "data"
+BRONZE_DIR = DATA_DIR / "bronze"
 ANEEL_DIR = BRONZE_DIR / "aneel"
 INPE_DIR = BRONZE_DIR / "inpe"
 FUNAI_DIR = BRONZE_DIR / "funai"
@@ -18,11 +19,11 @@ IBGE_DIR = BRONZE_DIR / "ibge"
 DATASUS_DIR = BRONZE_DIR / "datasus"
 
 # Silver Data
-SILVER_DIR = PROJECT_ROOT / "src" / "silver" / "data"
+SILVER_DIR = DATA_DIR / "silver"
 DIMENSIONS_DIR = SILVER_DIR / "dimensions"
 
 # Gold Data
-GOLD_DIR = PROJECT_ROOT / "src" / "gold" / "data"
+GOLD_DIR = DATA_DIR / "gold"
 RESULTS_DIR = GOLD_DIR / "results"
 GOLD_FACTS_DIR = GOLD_DIR / "fatos"
 NOT_INFORMED = "NAO INFORMADO"
