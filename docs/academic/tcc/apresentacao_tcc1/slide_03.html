@@ -5,47 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Slide 03 — O que Foi Feito na IC (Pipeline) | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
+    <style>
+        .compact-kpi-bar {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .compact-kpi {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--navy);
+            border-radius: 12px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+        .compact-kpi.ember { border-left-color: var(--ember); }
+        .compact-kpi.teal { border-left-color: var(--teal); }
+        .compact-kpi-val {
+            font-family: var(--font-display);
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+        .compact-kpi.ember .compact-kpi-val { color: var(--ember); }
+        .compact-kpi.teal .compact-kpi-val { color: var(--teal); }
+        .compact-kpi-lbl {
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.25;
+        }
+    </style>
 </head>
-<body data-prev="slide_02.html" data-next="slide_04.html" data-index="index.html">
+<body data-prev="slide_02.html" data-next="slide_04.html" data-index="slide_01.html">
     <div class="deck-viewport">
         <div class="deck-stage">
             <section class="slide active slide-bg-grid">
                 <div class="top-stripe"></div>
                 <div class="slide-shell">
                     <header class="slide-header anim d1">
-                        <div>
-                            <div class="eyebrow eyebrow-teal">02 • O que Foi Feito na Iniciação Científica (SIRDA 1.0)</div>
-                            <h2 class="slide-title">Arquitetura Medallion, Padrão FCIS e Pré-Computação Espacial</h2>
-                            <p class="slide-subtitle">Resolvendo o cruzamento geográfico em memória antes da persistência analítica</p>
+                        <div class="eco-header-left">
+                            <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
+                            <div>
+                                <div class="eyebrow eyebrow-teal">02 • O que Foi Feito na Iniciação Científica (SIRDA 1.0)</div>
+                                <h2 class="slide-title">Arquitetura Medallion, Padrão FCIS e Pré-Computação Espacial</h2>
+                                <p class="slide-subtitle">Resolvendo o cruzamento geográfico em memória antes da persistência analítica</p>
+                            </div>
                         </div>
-                        <div class="header-meta">Base Consolidada (IC)</div>
                     </header>
 
                     <div class="slide-body">
-                        <div class="grid-4 anim d2">
-                            <div class="kpi-card">
-                                <div class="kpi-value">7</div>
-                                <div class="kpi-label">Bases Governamentais</div>
-                                <div class="kpi-detail">INPE, ONS, ANEEL, FUNAI, CNES, DNIT e IBGE</div>
-                            </div>
-                            <div class="kpi-card">
-                                <div class="kpi-value ember">4,05M</div>
-                                <div class="kpi-label">Registros Integrados</div>
-                                <div class="kpi-detail">3,33M focos brutos processados (2025)</div>
-                            </div>
-                            <div class="kpi-card">
-                                <div class="kpi-value teal">147,5k</div>
-                                <div class="kpi-label">Eventos ST-DBSCAN</div>
-                                <div class="kpi-detail">Perímetros espaço-temporais delimitados</div>
-                            </div>
-                            <div class="kpi-card">
-                                <div class="kpi-value">&lt; 2 ms</div>
-                                <div class="kpi-label">Consulta Espacial RAM</div>
-                                <div class="kpi-detail">Árvore STRtree em projeção EPSG:5880</div>
-                            </div>
-                        </div>
-
-                        <div class="grid-asymmetric-wide-right anim d3" style="flex: 1; min-height: 0;">
+                        <div class="grid-asymmetric-wide-right anim d2" style="flex: 1; min-height: 0;">
                             <div class="card card-accent-navy" style="justify-content: center;">
                                 <h3>Decisões de Engenharia na IC</h3>
                                 <ul class="clean-list navy">
@@ -56,14 +70,33 @@
                             </div>
 
                             <div class="figure-frame" style="height: 100%;">
-                                <img src="assets/fig_pipeline_camadas.png" alt="Pipeline Medallion Bronze, Silver e Gold" style="max-height: 410px;">
+                                <img src="assets/fig_pipeline_camadas.png" alt="Pipeline Medallion Bronze, Silver e Gold" style="max-height: 510px;">
                                 <div class="figure-caption">Pipeline Medallion: extração Bronze, dimensões e Motor Espacial Silver, ciência e Kafka Gold.</div>
+                            </div>
+                        </div>
+
+                        <div class="compact-kpi-bar anim d3">
+                            <div class="compact-kpi">
+                                <span class="compact-kpi-val">7</span>
+                                <span class="compact-kpi-lbl">Bases governamentais integradas</span>
+                            </div>
+                            <div class="compact-kpi ember">
+                                <span class="compact-kpi-val">4,05M</span>
+                                <span class="compact-kpi-lbl">Registros processados (3,33M focos)</span>
+                            </div>
+                            <div class="compact-kpi teal">
+                                <span class="compact-kpi-val">147,5k</span>
+                                <span class="compact-kpi-lbl">Eventos agrupados (ST-DBSCAN)</span>
+                            </div>
+                            <div class="compact-kpi">
+                                <span class="compact-kpi-val">&lt; 2 ms</span>
+                                <span class="compact-kpi-lbl">Consulta STRtree em RAM</span>
                             </div>
                         </div>
                     </div>
 
                     <footer class="slide-footer">
-                        <span>SIRDA 1.0 • Python 3.12, Shapely, GeoPandas, Scikit-Learn, NetworkX</span>
+                        <span>Fontes: INPE BDQueimadas; ONS; ANEEL; FUNAI; CNES/DATASUS; DNIT; IBGE (2025)</span>
                         <span>Slide 03 / 15</span>
                     </footer>
                 </div>
@@ -77,7 +110,6 @@
     </div>
 
     <nav class="deck-controls">
-        <a href="index.html">Índice</a>
         <a href="slide_02.html">← Anterior</a>
         <span class="counter">03 / 15</span>
         <a href="slide_04.html">Próximo →</a>

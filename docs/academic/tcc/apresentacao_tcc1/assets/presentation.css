@@ -2,23 +2,23 @@
 
 :root {
     --stage-bg: #E2E8F0;
-    --slide-bg: #F8FAFC;
+    --slide-bg: #FFFFFF;
     --surface: #FFFFFF;
     --surface-muted: #F1F5F9;
-    --navy: #0F294A;
-    --navy-soft: #1E3A5F;
-    --ember: #D94E1F;
-    --ember-soft: #FFF1EB;
+    --navy: rgb(0, 58, 112);
+    --navy-soft: #1B548D;
+    --ember: #D92B2B;
+    --ember-soft: #FEF2F2;
     --teal: #0F766E;
     --teal-soft: #ECFDF5;
     --amber: #B45309;
     --amber-soft: #FEF3C7;
-    --text: #0F172A;
+    --text: #1E293B;
     --text-muted: #475569;
     --border: #CBD5E1;
     --border-light: #E2E8F0;
-    --shadow-sm: 0 4px 14px rgba(15, 41, 74, 0.06);
-    --shadow-md: 0 12px 32px rgba(15, 41, 74, 0.09);
+    --shadow-sm: 0 4px 14px rgba(0, 58, 112, 0.06);
+    --shadow-md: 0 12px 32px rgba(0, 58, 112, 0.10);
     --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
     --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', Consolas, monospace;
@@ -171,13 +171,35 @@ svg {
 }
 
 .slide-bg-grid {
-    background-color: var(--slide-bg);
+    background-color: #FFFFFF;
     background-image:
-        radial-gradient(circle at 92% 10%, rgba(217, 78, 31, 0.06) 0%, transparent 34%),
-        radial-gradient(circle at 8% 92%, rgba(15, 41, 74, 0.06) 0%, transparent 38%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        radial-gradient(circle at 92% 10%, rgba(0, 58, 112, 0.04) 0%, transparent 34%),
+        radial-gradient(circle at 8% 92%, rgba(217, 43, 43, 0.03) 0%, transparent 38%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.eco-cover-bg {
+    background-color: #FFFFFF;
+    background-image: url('eco_cover.png');
+    background-position: right bottom;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.eco-header-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.eco-header-logo {
+    width: 72px;
+    height: auto;
+    border-radius: 10px;
+    flex-shrink: 0;
+    margin-top: 4px;
 }
 
 .top-stripe {

@@ -1,0 +1,4 @@
+\beamer@sectionintoc {1}{Introduction}{3}{0}{1}
+\beamer@subsectionintoc {1}{1}{Test}{4}{0}{1}
+\beamer@sectionintoc {2}{Editing}{7}{0}{2}
+\beamer@sectionintoc {3}{Summary}{17}{0}{3}

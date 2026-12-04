@@ -3,126 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide 01 — Capa | TCC 1 UNIFEI</title>
+    <title>Capa | TCC 1 — UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
     <style>
-        .cover-layout {
-            height: 100%;
+        .cover-split {
+            position: relative;
+            width: 1920px;
+            height: 1080px;
             display: grid;
-            grid-template-columns: 1.35fr 0.65fr;
-            gap: 56px;
-            align-items: center;
+            grid-template-columns: 1340px 580px;
+            background: #FFFFFF;
+        }
+        .cover-left {
+            padding: 110px 96px 96px 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #FFFFFF;
+        }
+        .cover-kicker {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ember);
+            border-left: 6px solid var(--ember);
+            padding-left: 18px;
         }
         .cover-title {
             font-family: var(--font-display);
-            font-size: 64px;
+            font-size: 62px;
             font-weight: 800;
-            line-height: 1.1;
+            line-height: 1.14;
             color: var(--navy);
-            margin: 18px 0 24px 0;
+            margin: 28px 0 26px 0;
             letter-spacing: -0.025em;
         }
         .cover-subtitle {
-            font-size: 30px;
-            line-height: 1.4;
+            font-size: 29px;
+            line-height: 1.45;
             color: var(--text-muted);
-            margin: 0 0 42px 0;
-            max-width: 960px;
+            margin: 0;
+            max-width: 1060px;
         }
         .cover-meta {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
+            display: flex;
+            gap: 80px;
             padding-top: 32px;
-            border-top: 2px solid var(--border);
+            border-top: 2px solid var(--border-light);
         }
         .cover-meta-label {
             font-family: var(--font-mono);
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.08em;
             color: var(--ember);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
         .cover-meta-value {
-            font-size: 27px;
+            font-size: 28px;
             font-weight: 600;
             color: var(--navy);
         }
-        .cover-panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 44px 36px;
-            box-shadow: var(--shadow-md);
+        .cover-right {
+            background: var(--navy);
+            border-left: 8px solid var(--ember);
+            padding: 96px 56px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             text-align: center;
-            gap: 28px;
+            color: #FFFFFF;
+            gap: 36px;
         }
-        .cover-panel img {
-            width: 280px;
+        .cover-right img {
+            width: 240px;
             height: auto;
         }
-        .cover-inst {
-            font-size: 23px;
-            line-height: 1.45;
-            color: var(--text);
-            font-weight: 600;
+        .cover-inst-title {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #FFFFFF;
         }
-        .cover-pill-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
+        .cover-inst-sub {
+            font-size: 22px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.82);
+            margin-top: 10px;
+        }
+        .cover-city {
+            font-family: var(--font-mono);
+            font-size: 19px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
         }
     </style>
 </head>
-<body data-prev="" data-next="slide_02.html" data-index="index.html">
+<body data-prev="" data-next="slide_02.html" data-index="slide_01.html">
     <div class="deck-viewport">
         <div class="deck-stage">
-            <section class="slide active slide-bg-grid">
-                <div class="top-stripe"></div>
-                <div class="slide-shell">
-                    <div class="slide-body">
-                        <div class="cover-layout">
-                            <div class="anim d1">
-                                <div class="badge badge-ember">PLANO DE TRABALHO DE TCC 01 • ENGENHARIA DE COMPUTAÇÃO</div>
-                                <h1 class="cover-title">Integração de Modelos de Linguagem e Automação de Fluxos para Apoio à Tomada de Decisão Baseada em Dados</h1>
-                                <p class="cover-subtitle">Evolução da plataforma geoespacial <strong>SIRDA 1.0 → SIRDA 2.0</strong> com indexação hexagonal H3, modelagem anisotrópica pelo vento, Webhooks proativos e servidor FastMCP com RAG.</p>
+            <section class="slide active">
+                <div class="cover-split">
+                    <div class="cover-left anim d1">
+                        <div>
+                            <div class="cover-kicker">Plano de Trabalho de TCC 01</div>
+                            <h1 class="cover-title">Integração de Modelos de Linguagem e Automação de Fluxos para Apoio à Tomada de Decisão Baseada em Dados</h1>
+                            <p class="cover-subtitle">Evolução do sistema de monitoramento de queimadas (<strong>IC → TCC</strong>) com indexação hexagonal Uber H3, modelagem anisotrópica pelo vento, Webhooks proativos e servidor FastMCP com RAG.</p>
+                        </div>
 
-                                <div class="cover-meta">
-                                    <div>
-                                        <div class="cover-meta-label">Discente</div>
-                                        <div class="cover-meta-value">Gabriel Gonçalves Sampaio</div>
-                                    </div>
-                                    <div>
-                                        <div class="cover-meta-label">Orientação</div>
-                                        <div class="cover-meta-value">Profa. Dra. Barbara Pimenta Caetano</div>
-                                    </div>
-                                </div>
+                        <div class="cover-meta">
+                            <div>
+                                <div class="cover-meta-label">Discente</div>
+                                <div class="cover-meta-value">Gabriel Gonçalves Sampaio</div>
                             </div>
-
-                            <aside class="cover-panel anim d2">
-                                <img src="assets/unifei_logo_color.png" alt="Logo UNIFEI">
-                                <div class="cover-inst">
-                                    Universidade Federal de Itajubá (UNIFEI)<br>
-                                    <span style="color: var(--text-muted); font-weight: 400;">Instituto de Engenharia de Sistemas e Tecnologia da Informação (IESTI)</span>
-                                </div>
-                                <div class="cover-pill-row">
-                                    <span class="badge badge-navy">DataOps</span>
-                                    <span class="badge badge-teal">GeoAI &amp; H3</span>
-                                    <span class="badge badge-ember">FastMCP &amp; RAG</span>
-                                </div>
-                            </aside>
+                            <div>
+                                <div class="cover-meta-label">Orientação</div>
+                                <div class="cover-meta-value">Profa. Dra. Barbara Pimenta Caetano</div>
+                            </div>
                         </div>
                     </div>
 
-                    <footer class="slide-footer">
-                        <span>UNIFEI • Itajubá — MG</span>
-                        <span>Slide 01 / 15</span>
-                    </footer>
+                    <aside class="cover-right anim d2">
+                        <img src="assets/eco_green_logo.png" alt="Logo Engenharia de Computação UNIFEI">
+                        <div>
+                            <div class="cover-inst-title">Universidade Federal de Itajubá</div>
+                            <div class="cover-inst-sub">
+                                Instituto de Engenharia de Sistemas e Tecnologia da Informação (IESTI)<br>
+                                Engenharia de Computação
+                            </div>
+                        </div>
+                        <div class="cover-city">Itajubá • MG</div>
+                    </aside>
                 </div>
             </section>
         </div>
@@ -134,7 +155,6 @@
     </div>
 
     <nav class="deck-controls" aria-label="Navegação dos slides">
-        <a href="index.html" title="Índice (Home)">Índice</a>
         <a class="disabled" href="#">← Anterior</a>
         <span class="counter">01 / 15</span>
         <a href="slide_02.html">Próximo →</a>

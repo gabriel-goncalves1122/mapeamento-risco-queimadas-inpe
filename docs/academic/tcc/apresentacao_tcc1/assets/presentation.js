@@ -17,7 +17,7 @@
         const body = document.body;
         const prevUrl = body.dataset.prev || '';
         const nextUrl = body.dataset.next || '';
-        const indexUrl = body.dataset.index || 'index.html';
+        const indexUrl = body.dataset.index || 'slide_01.html';
         const drawer = document.querySelector('.notes-drawer');
         const notesBtn = document.querySelector('[data-action="toggle-notes"]');
         const fullBtn = document.querySelector('[data-action="fullscreen"]');
