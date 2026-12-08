@@ -3,66 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide 02 — Contextualização | TCC 1 UNIFEI</title>
+    <title>Slide 02 — O Problema Principal | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
-    <style>
-        .ctx-grid {
-            display: grid;
-            grid-template-columns: 0.95fr 1.05fr;
-            gap: 36px;
-            flex: 1;
-            min-height: 0;
-            align-items: stretch;
-        }
-        .ctx-right {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            justify-content: space-between;
-        }
-        .impact-tile {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px 24px;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-        .impact-icon {
-            width: 68px;
-            height: 68px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .impact-tile h3 {
-            font-family: var(--font-display);
-            font-size: 26px;
-            margin: 0 0 4px 0;
-            color: var(--navy);
-        }
-        .impact-tile p {
-            font-size: 21px;
-            margin: 0;
-            color: var(--text-muted);
-            line-height: 1.35;
-        }
-        .geo-banner {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-left: 8px solid var(--navy);
-            border-radius: 16px;
-            padding: 18px 26px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: var(--shadow-sm);
-        }
-    </style>
 </head>
 <body data-prev="slide_01.html" data-next="slide_03.html" data-index="slide_01.html">
     <div class="deck-viewport">
@@ -74,78 +16,35 @@
                         <div class="eco-header-left">
                             <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
                             <div>
-                                <div class="eyebrow">01 • Contextualização do Problema</div>
-                                <h2 class="slide-title">Coordenadas Isoladas Não Geram Consciência Situacional</h2>
-                                <p class="slide-subtitle">Um ponto no mapa não informa qual comunidade ou infraestrutura crítica corre risco imediato</p>
+                                <div class="eyebrow">01 • O Problema Principal</div>
+                                <h2 class="slide-title">Pontos Isolados Não Informam O Que Está em Risco</h2>
                             </div>
                         </div>
                     </header>
 
-                    <div class="slide-body">
-                        <div class="ctx-grid anim d2">
-                            <div class="figure-frame" style="height: 100%; padding: 18px;">
-                                <img src="assets/mapa_focos_isolados.png" alt="Focos de calor isolados no mapa" style="max-height: 540px; border: 1px solid var(--border-light);">
-                                <div class="figure-caption">Dados brutos do INPE: milhares de pontos (<em>Lat, Lon</em>) sem contexto territorial.</div>
+                    <div class="slide-body" style="gap: 28px;">
+                        <p class="lead-text anim d1">Incêndios no Brasil ameaçam terras indígenas, hospitais, rodovias e linhas de transmissão — mas o dado aberto de satélite entrega apenas uma coordenada isolada.</p>
+
+                        <div class="grid-asymmetric-wide-left anim d2" style="align-items: center; gap: 44px; flex: 1; min-height: 0;">
+                            <div class="plain-figure">
+                                <img src="assets/mapa_focos_isolados.png" alt="Focos de calor isolados no mapa" style="max-height: 500px; border: 1px solid var(--border-light); border-radius: 10px;">
+                                <div class="figure-caption">Registros brutos do INPE: apenas (<em>Lat, Lon</em>), sem indicar comunidades ou infraestruturas próximas.</div>
                             </div>
 
-                            <div class="ctx-right">
-                                <div class="impact-tile" style="border-left: 6px solid var(--ember);">
-                                    <div class="impact-icon" style="background: #FEF2F2;">
-                                        <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
-                                            <polygon points="20,4 36,34 4,34" stroke="#D92B2B" stroke-width="3" fill="rgba(217,43,43,0.14)"/>
-                                            <circle cx="20" cy="24" r="4" fill="#D92B2B"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3>Terras Indígenas e Comunidades</h3>
-                                        <p><strong>+160 TIs</strong> com focos de calor; <strong>38 casas</strong> destruídas na Aldeia Canoanã (TO).</p>
-                                    </div>
-                                </div>
+                            <div style="display: flex; flex-direction: column; gap: 28px;">
+                                <ul class="editorial-list ember" style="gap: 22px;">
+                                                                        <li><strong>Decisão sem contexto:</strong> na teoria da <strong>Consciência Situacional (Endsley, 1995)</strong>, o operador fica preso na detecção pontual, sem conseguir compreender nem antecipar o impacto antes da crise.</li>
 
-                                <div class="impact-tile" style="border-left: 6px solid var(--navy);">
-                                    <div class="impact-icon" style="background: #EFF6FF;">
-                                        <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
-                                            <rect x="6" y="6" width="28" height="28" rx="6" stroke="#003A70" stroke-width="3" fill="rgba(0,58,112,0.10)"/>
-                                            <path d="M20 12V28M12 20H28" stroke="#003A70" stroke-width="3.5" stroke-linecap="round"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3>Saúde (SUS) e Rodovias (DNIT)</h3>
-                                        <p>Fumaça densa eleva internações respiratórias e fecha corredores federais.</p>
-                                    </div>
-                                </div>
-
-                                <div class="impact-tile" style="border-left: 6px solid var(--teal);">
-                                    <div class="impact-icon" style="background: #ECFDF5;">
-                                        <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
-                                            <polygon points="22,4 10,22 20,22 17,36 30,17 20,17" stroke="#0F766E" stroke-width="2.5" fill="rgba(15,118,110,0.16)"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3>Setor Elétrico (SIN / ONS)</h3>
-                                        <p>Calor e fuligem causam <em>flashover</em> em linhões e cortes de carga.</p>
-                                    </div>
-                                </div>
-
-                                <div class="geo-banner">
-                                    <svg width="100%" height="58" viewBox="0 0 760 58" role="img" aria-label="Ponto isolado mais 7 bases gera consciência situacional">
-                                        <circle cx="34" cy="29" r="14" fill="#D92B2B"/>
-                                        <text x="58" y="35" font-family="JetBrains Mono, monospace" font-size="19" font-weight="700" fill="#003A70">(Lat, Lon)</text>
-                                        <text x="195" y="36" font-family="IBM Plex Sans, sans-serif" font-size="24" font-weight="700" fill="#D92B2B">+</text>
-                                        <rect x="228" y="9" width="210" height="40" rx="8" fill="#EFF6FF" stroke="#003A70" stroke-width="2"/>
-                                        <text x="333" y="35" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="700" fill="#003A70">7 Bases Dispersas</text>
-                                        <text x="458" y="36" font-family="IBM Plex Sans, sans-serif" font-size="24" font-weight="700" fill="#0F766E">→</text>
-                                        <rect x="492" y="9" width="256" height="40" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="2"/>
-                                        <text x="620" y="35" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="700" fill="#0F766E">Decisão em Sub-Segundo</text>
-                                    </svg>
-                                </div>
+                                    <li><strong>Bases dispersas:</strong> dados de fogo (INPE) e ativos críticos (FUNAI, SUS, DNIT, ONS) vivem em órgãos separados.</li>
+                                    <li><strong>Cruzamento lento:</strong> unir milhões de pontos a mapas vetoriais na hora da consulta trava bancos relacionais.</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
 
                     <footer class="slide-footer">
-                        <span style="font-size: 16px;">Fontes: Endsley (Human Factors, 1995) • INPE BDQueimadas (<a href="https://terrabrasilis.dpi.inpe.br/queimadas/bdqueimadas/" target="_blank" style="color: var(--navy);">terrabrasilis.dpi.inpe.br</a>, acesso nov. 2026) • G1 Tocantins (<a href="https://g1.globo.com/to/tocantins/" target="_blank" style="color: var(--navy);">g1.globo.com</a>, acesso set. 2026)</span>
-                        <span>Slide 02 / 15</span>
+                        <span style="font-size: 16px;">Fontes: INPE BDQueimadas (<a href="https://terrabrasilis.dpi.inpe.br/queimadas/bdqueimadas/" target="_blank" style="color: var(--navy);">terrabrasilis.dpi.inpe.br</a>, acesso nov. 2026) • Endsley, M. R. <em>Human Factors</em>, v. 37, n. 1, p. 32–64, 1995</span>
+                        <span>02 / 14</span>
                     </footer>
                 </div>
             </section>
@@ -154,12 +53,12 @@
 
     <div class="notes-drawer">
         <h4>Notas de Apresentação (Tecla N)</h4>
-        <p>Aponte para o mapa real à esquerda: são milhares de pontos laranja sem contexto. À direita, mostre os três alvos críticos afetados (Terras Indígenas como Canoanã, Hospitais/Rodovias e Linhões do SIN) e o fluxo geométrico abaixo: unir o ponto isolado às 7 bases dispersas para decidir em sub-segundo.</p>
+        <p>Comece direto pelo problema real: o fogo ameaça comunidades, hospitais, rodovias e o setor elétrico, mas o dado do INPE é só um ponto no mapa. As bases estão dispersas e o cruzamento em banco relacional é lento. É aí que entra Endsley (1995): sem integrar esses dados, o operador vê o foco mas não consegue compreender nem antecipar o impacto.</p>
     </div>
 
     <nav class="deck-controls">
         <a href="slide_01.html">← Anterior</a>
-        <span class="counter">02 / 15</span>
+        <span class="counter">02 / 14</span>
         <a href="slide_03.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>

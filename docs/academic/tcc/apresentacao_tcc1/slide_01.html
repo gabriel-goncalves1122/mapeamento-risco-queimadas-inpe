@@ -12,14 +12,14 @@
             height: 1080px;
             display: grid;
             grid-template-columns: 1340px 580px;
-            background: #FFFFFF;
+            background: var(--slide-bg);
         }
         .cover-left {
             padding: 110px 96px 96px 110px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background: #FFFFFF;
+            background: #ECEFF2;
         }
         .cover-kicker {
             font-family: var(--font-display);
@@ -68,8 +68,8 @@
             color: var(--navy);
         }
         .cover-right {
-            background: var(--navy);
-            border-left: 8px solid var(--ember);
+            background: linear-gradient(180deg, #08223C 0%, var(--navy) 100%);
+            border-left: 8px solid var(--bronze);
             padding: 96px 56px;
             display: flex;
             flex-direction: column;
@@ -80,8 +80,10 @@
             gap: 36px;
         }
         .cover-right img {
-            width: 240px;
+            width: 220px;
             height: auto;
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
         }
         .cover-inst-title {
             font-family: var(--font-display);
@@ -134,7 +136,7 @@
                     </div>
 
                     <aside class="cover-right anim d2">
-                        <img src="assets/eco_green_logo.png" alt="Logo Engenharia de Computação UNIFEI">
+                        <img src="assets/eco_white_logo.png" alt="Logo Engenharia de Computação UNIFEI">
                         <div>
                             <div class="cover-inst-title">Universidade Federal de Itajubá</div>
                             <div class="cover-inst-sub">
@@ -156,7 +158,7 @@
 
     <nav class="deck-controls" aria-label="Navegação dos slides">
         <a class="disabled" href="#">← Anterior</a>
-        <span class="counter">01 / 15</span>
+        <span class="counter">01 / 14</span>
         <a href="slide_02.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>

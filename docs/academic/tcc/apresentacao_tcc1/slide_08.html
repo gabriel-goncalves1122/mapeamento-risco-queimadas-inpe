@@ -6,53 +6,38 @@
     <title>Slide 08 — Metodologia: Arquitetura SIRDA 2.0 | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
     <style>
-        .arch-flow {
+        .flow-grid {
             display: grid;
-            grid-template-columns: 1fr 48px 1fr 48px 1fr 48px 1fr;
-            align-items: stretch;
-            gap: 8px;
+            grid-template-columns: 1fr 38px 1fr 38px 1fr 38px 1fr;
+            gap: 10px;
+            align-items: start;
         }
-        .arch-arrow {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 38px;
-            font-weight: 800;
+        .flow-step {
+            border-top: 5px solid var(--navy);
+            padding-top: 18px;
+        }
+        .flow-step.teal { border-top-color: var(--teal); }
+        .flow-step.ember { border-top-color: var(--ember); }
+        .flow-num {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 700;
             color: var(--ember);
+            text-transform: uppercase;
+            margin-bottom: 6px;
         }
-        .arch-col {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 24px;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-        .arch-col h3 {
+        .flow-step h3 {
             font-family: var(--font-display);
-            font-size: 27px;
-            margin: 0;
+            font-size: 28px;
             color: var(--navy);
+            margin: 0 0 16px 0;
         }
-        .arch-box {
-            background: var(--surface-muted);
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 14px 16px;
-        }
-        .arch-box strong {
-            display: block;
-            font-size: 21px;
-            color: var(--navy);
-            margin-bottom: 4px;
-        }
-        .arch-box span {
-            font-size: 19px;
-            color: var(--text-muted);
-            line-height: 1.35;
-            display: block;
+        .flow-arrow {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--border);
+            text-align: center;
+            padding-top: 38px;
         }
     </style>
 </head>
@@ -66,99 +51,67 @@
                         <div class="eco-header-left">
                             <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
                             <div>
-                            <div class="eyebrow eyebrow-navy">05 • Metodologia e Stack Tecnológica</div>
-                            <h2 class="slide-title">Arquitetura Alvo SIRDA 2.0 (Híbrida: Lote + Streaming + GeoAI)</h2>
-                            <p class="slide-subtitle">Preservando o padrão Functional Core, Imperative Shell (FCIS) em Python 3.12 via Astral uv</p>
-                        </div>
+                                <div class="eyebrow eyebrow-navy">Materiais e Métodos</div>
+                                <h2 class="slide-title">Arquitetura Alvo SIRDA 2.0 e Stack Tecnológica</h2>
+                            </div>
                         </div>
                     </header>
 
-                    <div class="slide-body">
-                        <div class="arch-flow anim d2">
-                            <div class="arch-col" style="border-top: 6px solid var(--amber);">
-                                <span class="badge badge-ember">1. Bronze &amp; Clima</span>
-                                <h3>Fontes Expandidas</h3>
-                                <div class="arch-box">
-                                    <strong>Focos &amp; Ativos</strong>
-                                    <span>INPE, ONS, ANEEL, FUNAI, CNES, DNIT</span>
-                                </div>
-                                <div class="arch-box">
-                                    <strong>Vento &amp; Combustível</strong>
-                                    <span>ERA5 / INMET (vento 10m, UR%) + MapBiomas Fogo</span>
-                                </div>
-                                <div class="arch-box">
-                                    <strong>Histórico SIN</strong>
-                                    <span>Perturbações e cortes de carga do ONS (2007–2026)</span>
-                                </div>
+                    <div class="slide-body" style="gap: 36px;">
+                        <p class="lead-text anim d1">O sistema mantém o padrão <strong>FCIS</strong> em Python 3.12 (<span class="mono">uv</span>), separando transformações puras e vetorizadas da camada de rede, e combina processamento em lote no <strong>DuckDB</strong> com ingestão contínua no <strong>Apache Druid</strong>.</p>
+
+                        <div class="flow-grid anim d2">
+                            <div class="flow-step">
+                                <div class="flow-num">Etapa 1</div>
+                                <h3>Bronze &amp; Clima</h3>
+                                <ul class="editorial-list" style="gap: 12px;">
+                                    <li style="font-size: 22px;">Focos INPE e 6 malhas governamentais.</li>
+                                    <li style="font-size: 22px;">Séries horárias de vento e umidade (ERA5 / INMET).</li>
+                                    <li style="font-size: 22px;">Combustível MapBiomas e apagões ONS.</li>
+                                </ul>
                             </div>
 
-                            <div class="arch-arrow">→</div>
+                            <div class="flow-arrow">→</div>
 
-                            <div class="arch-col" style="border-top: 6px solid var(--teal);">
-                                <span class="badge badge-teal">2. Functional Core</span>
-                                <h3>Processamento Puro</h3>
-                                <div class="arch-box">
-                                    <strong>Contratos Pydantic</strong>
-                                    <span>Validação estrita nas bordas de ingestão</span>
-                                </div>
-                                <div class="arch-box">
-                                    <strong>Uber H3 (Res. 7 e 9)</strong>
-                                    <span>Conversão vetorial para índices inteiros <span class="mono">uint64</span></span>
-                                </div>
-                                <div class="arch-box">
-                                    <strong>Elipses + Grafos</strong>
-                                    <span>Buffers orientados pelo vento + NetworkX SIN</span>
-                                </div>
+                            <div class="flow-step teal">
+                                <div class="flow-num" style="color: var(--teal);">Etapa 2</div>
+                                <h3>Core Funcional</h3>
+                                <ul class="editorial-list teal" style="gap: 12px;">
+                                    <li style="font-size: 22px;">Validação de borda com contratos Pydantic.</li>
+                                    <li style="font-size: 22px;">Indexação hexagonal Uber H3 (<span class="mono">uint64</span>).</li>
+                                    <li style="font-size: 22px;">Elipses de vento + grafo NetworkX do SIN.</li>
+                                </ul>
                             </div>
 
-                            <div class="arch-arrow">→</div>
+                            <div class="flow-arrow">→</div>
 
-                            <div class="arch-col" style="border-top: 6px solid var(--navy);">
-                                <span class="badge badge-navy">3. Armazenamento Híbrido</span>
-                                <h3>Batch + Tempo Real</h3>
-                                <div class="arch-box">
-                                    <strong>DuckDB Embedded</strong>
-                                    <span>Extensões <span class="mono">spatial</span>, <span class="mono">h3</span> e <span class="mono">vss</span> sobre GeoParquet</span>
-                                </div>
-                                <div class="arch-box">
-                                    <strong>Kafka → Apache Druid</strong>
-                                    <span>Simulação de streaming para ingestão colunar OLAP</span>
-                                </div>
-                                <div class="arch-box">
-                                    <strong>Orquestração</strong>
-                                    <span>Dagster (com avaliação comparativa de Airflow)</span>
-                                </div>
+                            <div class="flow-step">
+                                <div class="flow-num" style="color: var(--navy);">Etapa 3</div>
+                                <h3>Híbrido OLAP</h3>
+                                <ul class="editorial-list" style="gap: 12px;">
+                                    <li style="font-size: 22px;"><strong>DuckDB</strong> (<span class="mono">spatial</span>, <span class="mono">h3</span>, <span class="mono">vss</span>) em lote sobre GeoParquet.</li>
+                                    <li style="font-size: 22px;">Simulação de <em>streaming</em> via Kafka para o <strong>Apache Druid</strong>.</li>
+                                    <li style="font-size: 22px;">Orquestração Dagster (e avaliação de Airflow).</li>
+                                </ul>
                             </div>
 
-                            <div class="arch-arrow">→</div>
+                            <div class="flow-arrow">→</div>
 
-                            <div class="arch-col" style="border-top: 6px solid var(--ember);">
-                                <span class="badge badge-ember">4. Inteligência Ativa</span>
-                                <h3>Consumo &amp; Ação</h3>
-                                <div class="arch-box">
-                                    <strong>Apache Superset</strong>
-                                    <span>Dashboards táticos + camada hexagonal H3</span>
-                                </div>
-                                <div class="arch-box">
-                                    <strong>Webhooks + SitRep PDF</strong>
-                                    <span>Alertas com <em>cooldown</em> (Telegram / REST)</span>
-                                </div>
-                                <div class="arch-box">
-                                    <strong>Servidor FastMCP + RAG</strong>
-                                    <span>Consultas em português com grounding documental</span>
-                                </div>
+                            <div class="flow-step ember">
+                                <div class="flow-num">Etapa 4</div>
+                                <h3>Ação &amp; Assistente</h3>
+                                <ul class="editorial-list ember" style="gap: 12px;">
+                                    <li style="font-size: 22px;">Painéis no Apache Superset com camada H3.</li>
+                                    <li style="font-size: 22px;">Webhooks (Telegram / REST) com <em>cooldown</em> e PDF SitRep.</li>
+                                    <li style="font-size: 22px;">Servidor <strong>FastMCP</strong> + busca vetorial RAG.</li>
+                                </ul>
                             </div>
-                        </div>
-
-                        <div class="card card-soft-navy anim d3" style="padding: 18px 28px; flex-direction: row; justify-content: space-between; align-items: center;">
-                            <span style="font-size: 22px; color: var(--navy);"><strong>Princípio de Engenharia (FCIS):</strong> Regras matemáticas (H3, elipses, índices) são funções puras testáveis sem Docker; Kafka, DuckDB, Druid e Webhooks ficam isolados na casca OO.</span>
-                            <span class="badge badge-navy">Python 3.12 • uv</span>
                         </div>
                     </div>
 
                     <footer class="slide-footer">
-                        <span>Fonte: Raasveldt &amp; Mühleisen (DuckDB, ACM SIGMOD 2019)</span>
-                        <span>Slide 08 / 15</span>
+                        <span>Fontes: Raasveldt &amp; Mühleisen (DuckDB, ACM SIGMOD 2019) • Anthropic (MCP Specification, 2024)</span>
+                        <span>08 / 14</span>
                     </footer>
                 </div>
             </section>
@@ -167,12 +120,12 @@
 
     <div class="notes-drawer">
         <h4>Notas de Apresentação (Tecla N)</h4>
-        <p>Explique a arquitetura da esquerda para a direita: primeiro validamos as novas bases (vento, vegetação, apagões) em lote no DuckDB (que já possui extensões spatial, h3 e busca vetorial vss nativas); depois publicamos no Kafka para manter a simulação em tempo real no Druid; e no topo conectamos Webhooks e FastMCP.</p>
+        <p>Percorra as 4 etapas da esquerda para a direita: primeiro validamos as novas bases e o motor espacial em lote no DuckDB (que já reúne spatial, h3 e vss no mesmo binário); depois simulamos o fluxo contínuo no Kafka/Druid e expomos os dados ao Superset, Webhooks e FastMCP.</p>
     </div>
 
     <nav class="deck-controls">
         <a href="slide_07.html">← Anterior</a>
-        <span class="counter">08 / 15</span>
+        <span class="counter">08 / 14</span>
         <a href="slide_09.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>

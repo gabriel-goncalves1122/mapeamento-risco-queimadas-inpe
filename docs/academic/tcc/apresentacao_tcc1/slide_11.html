@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide 11 — Resultados IC: Desempenho Druid | TCC 1 UNIFEI</title>
+    <title>Slide 11 — Resultados IC: Desempenho no Druid | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
 </head>
 <body data-prev="slide_10.html" data-next="slide_12.html" data-index="slide_01.html">
@@ -16,52 +16,30 @@
                         <div class="eco-header-left">
                             <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
                             <div>
-                            <div class="eyebrow eyebrow-teal">06 • Resultados Consolidados (IC)</div>
-                            <h2 class="slide-title">Eficiência Computacional e Estresse no Apache Druid</h2>
-                            <p class="slide-subtitle">29 consultas SQL analíticas submetidas a 1–16 operadores concorrentes (1,0 / 1,5 / 2,0 vCPUs)</p>
-                        </div>
+                                <div class="eyebrow eyebrow-teal">Resultados Consolidados (IC)</div>
+                                <h2 class="slide-title">Eficiência Computacional sob Estresse no Apache Druid</h2>
+                            </div>
                         </div>
                     </header>
 
-                    <div class="slide-body">
-                        <div class="grid-4 anim d2">
-                            <div class="kpi-card">
-                                <div class="kpi-value">~850 MB</div>
-                                <div class="kpi-label">Disco no Apache Druid</div>
-                                <div class="kpi-detail">4,05M registros em LZ4 (695 segs.)</div>
-                            </div>
-                            <div class="kpi-card">
-                                <div class="kpi-value teal">2,0 QPS</div>
-                                <div class="kpi-label">Vazão Sustentada (2 vCPUs)</div>
-                                <div class="kpi-detail">0% de erro até 16 threads</div>
-                            </div>
-                            <div class="kpi-card">
-                                <div class="kpi-value">&lt; 500 ms</div>
-                                <div class="kpi-label">Latência P95 Interativa</div>
-                                <div class="kpi-detail">Cache do Broker + Lookup RAM</div>
-                            </div>
-                            <div class="kpi-card">
-                                <div class="kpi-value ember">38,8×</div>
-                                <div class="kpi-label">Ganho de Vazão</div>
-                                <div class="kpi-detail">Frente a alocações fragmentadas</div>
-                            </div>
-                        </div>
+                    <div class="slide-body" style="gap: 24px;">
+                        <p class="lead-text anim d1">Os 4,05 milhões de registros ocuparam <strong>~850 MB</strong> (LZ4). Sob 1 a 16 consultas simultâneas, o perfil de <strong>2 vCPUs</strong> sustentou <strong>~2,0 QPS com 0% de erro</strong>, <strong>P95 &lt; 500 ms</strong> e ganho de vazão de até <strong>38,8×</strong> frente a alocações fragmentadas.</p>
 
-                        <div class="grid-2 anim d3" style="flex: 1; min-height: 0;">
-                            <div class="figure-frame" style="height: 100%;">
-                                <img src="assets/fig_qps_saturation.png" alt="Vazão analítica QPS sob concorrência" style="max-height: 410px;">
-                                <div class="figure-caption">(a) Saturação de vazão (QPS): 1 vCPU satura em 0,89 QPS (42,7% falha); 2 vCPUs sustentam 0% erro.</div>
+                        <div class="grid-2 anim d2" style="flex: 1; min-height: 0; gap: 36px;">
+                            <div class="plain-figure">
+                                <img src="assets/fig_qps_saturation.png" alt="Vazão analítica QPS sob concorrência" style="max-height: 520px; border: 1px solid var(--border-light); border-radius: 10px;">
+                                <div class="figure-caption">(a) Vazão (QPS): 1 vCPU satura em 0,89 QPS (42,7% erro); 2 vCPUs sustentam 0% de falha.</div>
                             </div>
-                            <div class="figure-frame" style="height: 100%;">
-                                <img src="assets/fig_p95_latency.png" alt="Latência P95 por concorrência" style="max-height: 410px;">
-                                <div class="figure-caption">(b) Latência P95: resposta em sub-segundos no perfil Query Heavy (2 vCPUs).</div>
+                            <div class="plain-figure">
+                                <img src="assets/fig_p95_latency.png" alt="Latência P95 por concorrência" style="max-height: 520px; border: 1px solid var(--border-light); border-radius: 10px;">
+                                <div class="figure-caption">(b) Latência P95: resposta em sub-segundos no perfil de 2 vCPUs graças ao cache do Broker.</div>
                             </div>
                         </div>
                     </div>
 
                     <footer class="slide-footer">
-                        <span>Fonte: Ensaios experimentais locais (Apache Druid 34.0 / docker stats, 2026)</span>
-                        <span>Slide 11 / 15</span>
+                        <span>Fonte: Sampaio &amp; Caetano (Relatório Final IC — ensaios locais docker stats / Apache Druid 34.0, 2026)</span>
+                        <span>11 / 14</span>
                     </footer>
                 </div>
             </section>
@@ -70,12 +48,12 @@
 
     <div class="notes-drawer">
         <h4>Notas de Apresentação (Tecla N)</h4>
-        <p>Aponte os gráficos gerados nos ensaios de carga: com 1 vCPU o nó colapsa acima de 4 usuários simultâneos, mas com apenas 2 vCPUs o sistema mantém 2 QPS com zero erro até 16 usuários e P95 abaixo de 500 ms. Isso prova que a solução roda com baixo custo computacional.</p>
+        <p>Sem cards competindo no topo, a atenção da banca vai direto para os dois gráficos reais. Destaque o contraste entre 1 vCPU (saturação precoce) e 2 vCPUs (0% de erro até 16 threads e P95 abaixo de 500 ms).</p>
     </div>
 
     <nav class="deck-controls">
         <a href="slide_10.html">← Anterior</a>
-        <span class="counter">11 / 15</span>
+        <span class="counter">11 / 14</span>
         <a href="slide_12.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>

@@ -3,43 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide 03 — O que Foi Feito na IC (Pipeline) | TCC 1 UNIFEI</title>
+    <title>Slide 03 — Base Consolidada na IC (SIRDA 1.0) | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
-    <style>
-        .compact-kpi-bar {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 18px;
-        }
-        .compact-kpi {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-left: 5px solid var(--navy);
-            border-radius: 12px;
-            padding: 14px 20px;
-            display: flex;
-            align-items: baseline;
-            gap: 14px;
-            box-shadow: var(--shadow-sm);
-        }
-        .compact-kpi.ember { border-left-color: var(--ember); }
-        .compact-kpi.teal { border-left-color: var(--teal); }
-        .compact-kpi-val {
-            font-family: var(--font-display);
-            font-size: 34px;
-            font-weight: 800;
-            color: var(--navy);
-            white-space: nowrap;
-        }
-        .compact-kpi.ember .compact-kpi-val { color: var(--ember); }
-        .compact-kpi.teal .compact-kpi-val { color: var(--teal); }
-        .compact-kpi-lbl {
-            font-size: 19px;
-            font-weight: 600;
-            color: var(--text-muted);
-            line-height: 1.25;
-        }
-    </style>
 </head>
 <body data-prev="slide_02.html" data-next="slide_04.html" data-index="slide_01.html">
     <div class="deck-viewport">
@@ -51,53 +16,50 @@
                         <div class="eco-header-left">
                             <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
                             <div>
-                                <div class="eyebrow eyebrow-teal">02 • O que Foi Feito na Iniciação Científica (SIRDA 1.0)</div>
-                                <h2 class="slide-title">Arquitetura Medallion, Padrão FCIS e Pré-Computação Espacial</h2>
-                                <p class="slide-subtitle">Resolvendo o cruzamento geográfico em memória antes da persistência analítica</p>
+                                <div class="eyebrow eyebrow-teal">Base Consolidada • Iniciação Científica</div>
+                                <h2 class="slide-title">SIRDA 1.0: Arquitetura Medallion e Streaming OLAP</h2>
                             </div>
                         </div>
                     </header>
 
-                    <div class="slide-body">
-                        <div class="grid-asymmetric-wide-right anim d2" style="flex: 1; min-height: 0;">
-                            <div class="card card-accent-navy" style="justify-content: center;">
-                                <h3>Decisões de Engenharia na IC</h3>
-                                <ul class="clean-list navy">
-                                    <li><strong>Padrão FCIS:</strong> Transformações puras separadas da casca de rede/I/O, orquestradas no <strong>Apache Dagster</strong>.</li>
-                                    <li><strong>Motor Espacial (R-Tree):</strong> Calcula distâncias métricas (<span class="mono">EPSG:5880</span>) em memória na ingestão, eliminando joins caros no banco.</li>
-                                    <li><strong>ST-DBSCAN + NetworkX:</strong> Agrupa focos em incêndios reais e mede a centralidade (<em>betweenness</em>) das subestações do SIN.</li>
-                                </ul>
-                            </div>
+                    <div class="slide-body" style="justify-content: space-between;">
+                        <p class="lead-text anim d1">Na Iniciação Científica, construiu-se o pipeline de monitoramento em tempo quase real com consulta em sub-segundos.</p>
 
-                            <div class="figure-frame" style="height: 100%;">
-                                <img src="assets/fig_pipeline_camadas.png" alt="Pipeline Medallion Bronze, Silver e Gold" style="max-height: 510px;">
-                                <div class="figure-caption">Pipeline Medallion: extração Bronze, dimensões e Motor Espacial Silver, ciência e Kafka Gold.</div>
+                        <div class="grid-asymmetric-wide-right anim d2" style="align-items: center; gap: 40px; flex: 1; min-height: 0;">
+                            <ul class="editorial-list">
+                                <li><strong>Cruzamento em memória:</strong> índices <span class="mono">R-Tree / cKDTree</span> em projeção métrica (<span class="mono">EPSG:5880</span>) eliminam junções espaciais lentas na consulta.</li>
+                                <li><strong>Modelagem científica:</strong> ST-DBSCAN agrupa focos em perímetros de incêndio e grafos no NetworkX medem a centralidade das subestações do SIN.</li>
+                                <li><strong>Streaming e OLAP:</strong> Apache Kafka alimenta o Apache Druid (modelo Snowflake com 23 Lookups em RAM) e painéis no Apache Superset.</li>
+                            </ul>
+
+                            <div class="plain-figure">
+                                <img src="assets/fig_pipeline_camadas.png" alt="Pipeline Medallion SIRDA 1.0" style="max-height: 540px;">
                             </div>
                         </div>
 
-                        <div class="compact-kpi-bar anim d3">
-                            <div class="compact-kpi">
-                                <span class="compact-kpi-val">7</span>
-                                <span class="compact-kpi-lbl">Bases governamentais integradas</span>
+                        <div class="metric-inline anim d3">
+                            <div class="metric-item">
+                                <span class="metric-num">7 bases</span>
+                                <span class="metric-caption">INPE, ONS, ANEEL, FUNAI, CNES, DNIT e IBGE</span>
                             </div>
-                            <div class="compact-kpi ember">
-                                <span class="compact-kpi-val">4,05M</span>
-                                <span class="compact-kpi-lbl">Registros processados (3,33M focos)</span>
+                            <div class="metric-item">
+                                <span class="metric-num ember">4,05M</span>
+                                <span class="metric-caption">Registros integrados (3,33M focos em 2025)</span>
                             </div>
-                            <div class="compact-kpi teal">
-                                <span class="compact-kpi-val">147,5k</span>
-                                <span class="compact-kpi-lbl">Eventos agrupados (ST-DBSCAN)</span>
+                            <div class="metric-item">
+                                <span class="metric-num teal">147,5 mil</span>
+                                <span class="metric-caption">Eventos delimitados via ST-DBSCAN</span>
                             </div>
-                            <div class="compact-kpi">
-                                <span class="compact-kpi-val">&lt; 2 ms</span>
-                                <span class="compact-kpi-lbl">Consulta STRtree em RAM</span>
+                            <div class="metric-item">
+                                <span class="metric-num">~850 MB</span>
+                                <span class="metric-caption">Volume compactado (LZ4) no Apache Druid</span>
                             </div>
                         </div>
                     </div>
 
                     <footer class="slide-footer">
-                        <span>Fontes: INPE BDQueimadas; ONS; ANEEL; FUNAI; CNES/DATASUS; DNIT; IBGE (2025)</span>
-                        <span>Slide 03 / 15</span>
+                        <span>Fontes: Sampaio &amp; Caetano (Relatório Final IC, 2026) • Yang et al. (Apache Druid, ACM SIGMOD 2014)</span>
+                        <span>03 / 14</span>
                     </footer>
                 </div>
             </section>
@@ -106,12 +68,12 @@
 
     <div class="notes-drawer">
         <h4>Notas de Apresentação (Tecla N)</h4>
-        <p>Mostre rapidamente o que já está pronto e validado da Iniciação Científica. O grande pulo do gato da IC foi antecipar as distâncias em memória usando árvores espaciais STRtree no Motor Espacial, reduzindo 3,33 milhões de pontos para 147,5 mil polígonos de evento com ST-DBSCAN e calculando risco de cascata no SIN via NetworkX.</p>
+        <p>Apresente de forma direta o ponto de partida construído na IC: 7 bases públicas unificadas em 4,05 milhões de registros, pré-computação espacial em memória, ST-DBSCAN, NetworkX e persistência colunar no Druid em apenas ~850 MB.</p>
     </div>
 
     <nav class="deck-controls">
         <a href="slide_02.html">← Anterior</a>
-        <span class="counter">03 / 15</span>
+        <span class="counter">03 / 14</span>
         <a href="slide_04.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>

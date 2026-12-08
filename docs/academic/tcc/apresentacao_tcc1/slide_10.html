@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide 10 — Metodologia: Webhooks, FastMCP e Validação | TCC 1 UNIFEI</title>
+    <title>Slide 10 — Protocolo de Avaliação e Linhas de Base | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
 </head>
 <body data-prev="slide_09.html" data-next="slide_11.html" data-index="slide_01.html">
@@ -16,54 +16,48 @@
                         <div class="eco-header-left">
                             <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
                             <div>
-                            <div class="eyebrow eyebrow-navy">05 • Metodologia — Automação, LLM &amp; Protocolo de Testes</div>
-                            <h2 class="slide-title">Webhooks Proativos, Servidor FastMCP + RAG e Validação</h2>
-                            <p class="slide-subtitle">Inteligência ativa sem alucinação numérica, ancorada em ferramentas determinísticas e gabarito</p>
-                        </div>
+                                <div class="eyebrow eyebrow-navy">Materiais e Métodos • Validação Experimental</div>
+                                <h2 class="slide-title">Protocolo de Testes e Comparação com Linhas de Base</h2>
+                            </div>
                         </div>
                     </header>
 
-                    <div class="slide-body">
-                        <div class="grid-3 anim d2">
-                            <div class="card card-accent-ember">
-                                <span class="badge badge-ember" style="margin-bottom: 12px;">Automação Push</span>
-                                <h3>Webhooks &amp; SitRep PDF</h3>
-                                <ul class="clean-list">
-                                    <li>Monitora limiares críticos em eventos ST-DBSCAN / H3.</li>
-                                    <li>Regra de <strong>cooldown</strong> configurável evita notificações repetidas.</li>
-                                    <li>Compila boletim padrão <strong>ICS-209 (PDF)</strong> e dispara para Telegram / REST.</li>
-                                </ul>
-                            </div>
+                    <div class="slide-body" style="gap: 32px;">
+                        <p class="lead-text anim d1">Cada componente proposto será avaliado contra uma <strong>linha de base (<em>baseline</em>)</strong> explícita para comprovar objetivamente se houve ganho de desempenho ou precisão.</p>
 
-                            <div class="card card-accent-navy">
-                                <span class="badge badge-navy" style="margin-bottom: 12px;">Interface Conversacional</span>
-                                <h3>FastMCP + DuckDB VSS (RAG)</h3>
-                                <ul class="clean-list navy">
-                                    <li>Indexa relatórios técnicos do ONS e manuais em vetores no <strong>DuckDB</strong>.</li>
-                                    <li>Expõe ferramentas tipadas (<em>read-only</em>) no servidor <strong>FastMCP</strong> para consultar tabelas e grafos NetworkX.</li>
-                                    <li>LLM traduz intenção em chamada determinística, sem inventar números.</li>
-                                </ul>
-                            </div>
+                        <table class="data-table anim d2">
+                            <thead>
+                                <tr>
+                                    <th style="width: 28%;">Componente SIRDA 2.0</th>
+                                    <th style="width: 34%;">Linha de Base (Baseline)</th>
+                                    <th style="width: 38%;">Métrica e Critério de Avaliação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Junções Uber H3</strong> no DuckDB (res. 7 e 9)</td>
+                                    <td>Pipeline atual com árvores espaciais (<span class="mono">R-Tree / cKDTree</span>) em memória</td>
+                                    <td>Tempo de execução em lote e vazão na simulação contínua (Druid).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Buffers Elípticos</strong> orientados pelo vento</td>
+                                    <td>Raios circulares fixos (5 km a 15 km) do SIRDA 1.0</td>
+                                    <td>Sensibilidade e redução de falsos alarmes frente aos desligamentos históricos do ONS.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Assistente FastMCP + RAG</strong> (e estudo de <em>Code Mode</em>)</td>
+                                    <td>Mesmo LLM gerando consultas SQL diretamente sem MCP</td>
+                                    <td><em>Execution Accuracy</em> e taxa de inconsistências numéricas em <strong>30 perguntas com gabarito</strong> (<em>ground truth</em>) e boletins PDF.</td>
+                                </tr>
+                            </tbody>
+                        </table>
 
-                            <div class="card card-accent-teal">
-                                <span class="badge badge-teal" style="margin-bottom: 12px;">Protocolo de Avaliação</span>
-                                <h3>Benchmarks &amp; Ground Truth</h3>
-                                <ul class="clean-list teal">
-                                    <li><strong>Espacial:</strong> Latência de junção R-Tree vs. Uber H3 no DuckDB.</li>
-                                    <li><strong>Física:</strong> Sensibilidade das elipses frente a apagões reais do ONS.</li>
-                                    <li><strong>Agente LLM:</strong> <strong>30 perguntas operacionais</strong> com gabarito medindo <em>Execution Accuracy</em> e fidelidade dos PDFs.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="card card-soft-teal anim d3" style="padding: 20px 30px;">
-                            <p style="font-size: 24px; color: var(--navy);"><strong>Garantia Anti-Alucinação:</strong> O modelo de linguagem nunca estima coordenadas ou potências MW de memória — todos os dados quantitativos vêm exclusivamente das queries executadas pelo servidor FastMCP sobre o DuckDB e Apache Druid.</p>
-                        </div>
+                        <p class="note-inline anim d3">O protocolo também contempla o disparo automático de boletins SitRep (ICS-209) em PDF via Webhooks (Telegram e REST) sob regras configuráveis de <em>cooldown</em>, avaliando a latência ponta a ponta.</p>
                     </div>
 
                     <footer class="slide-footer">
                         <span></span>
-                        <span>Slide 10 / 15</span>
+                        <span>10 / 14</span>
                     </footer>
                 </div>
             </section>
@@ -72,12 +66,12 @@
 
     <div class="notes-drawer">
         <h4>Notas de Apresentação (Tecla N)</h4>
-        <p>Destaque para a banca de Engenharia de Computação que não vamos "plugar um chatbot genérico": o FastMCP impõe ferramentas determinísticas read-only, o RAG no DuckDB VSS recupera procedimentos do ONS, e vamos avaliar rigorosamente com um conjunto de 30 perguntas operacionais com gabarito (ground truth).</p>
+        <p>Este slide responde diretamente ao terceiro ponto da banca: contra o que vamos comparar cada parte. Destaque a terceira linha: vamos testar o mesmo LLM com FastMCP + RAG contra ele mesmo gerando SQL direto em 30 perguntas operacionais com gabarito de referência.</p>
     </div>
 
     <nav class="deck-controls">
         <a href="slide_09.html">← Anterior</a>
-        <span class="counter">10 / 15</span>
+        <span class="counter">10 / 14</span>
         <a href="slide_11.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>

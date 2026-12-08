@@ -3,32 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide 07 — Objetivos do TCC | TCC 1 UNIFEI</title>
+    <title>Slide 07 — Objetivos | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
-    <style>
-        .obj-grid {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 20px;
-        }
-        .obj-num {
-            font-family: var(--font-display);
-            font-size: 44px;
-            font-weight: 800;
-            color: var(--ember);
-            line-height: 1;
-            margin-bottom: 12px;
-        }
-        .obj-card h3 {
-            font-size: 25px;
-            margin-bottom: 12px;
-        }
-        .obj-card p {
-            font-size: 21px;
-            line-height: 1.42;
-            color: var(--text-muted);
-        }
-    </style>
 </head>
 <body data-prev="slide_06.html" data-next="slide_08.html" data-index="slide_01.html">
     <div class="deck-viewport">
@@ -40,51 +16,67 @@
                         <div class="eco-header-left">
                             <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
                             <div>
-                            <div class="eyebrow">04 • Objetivos do Trabalho</div>
-                            <h2 class="slide-title">Objetivo Geral e Os 5 Objetivos Específicos (SIRDA 2.0)</h2>
-                            <p class="slide-subtitle">Unindo engenharia de dados geoespacial, modelagem física, automação e modelos de linguagem</p>
-                        </div>
+                                <div class="eyebrow">Objetivos do Trabalho</div>
+                                <h2 class="slide-title">Objetivo Geral e Objetivos Específicos</h2>
+                            </div>
                         </div>
                     </header>
 
-                    <div class="slide-body">
-                        <div class="card card-soft-navy anim d2" style="border-left: 8px solid var(--navy); padding: 26px 34px;">
+                    <div class="slide-body" style="gap: 28px;">
+                        <div class="thesis-quote anim d1" style="padding: 12px 0 12px 26px;">
                             <div class="eyebrow eyebrow-navy" style="margin-bottom: 6px;">Objetivo Geral</div>
-                            <p style="font-size: 28px; font-weight: 600; color: var(--navy); line-height: 1.38;">Desenvolver e validar uma arquitetura de <strong>integração de modelos de linguagem e automação de fluxos</strong> para apoio à tomada de decisão baseada em dados, evoluindo o <strong>SIRDA 2.0</strong> com elipses de vento, indexação Uber H3 (DuckDB + Druid), Webhooks ativos e servidor FastMCP com RAG.</p>
+                            <p style="font-size: 27px;">Evoluir o SIRDA 2.0 com elipses de vento, indexação Uber H3 (DuckDB e Druid), alertas via Webhooks e assistente FastMCP + RAG para apoio à decisão em crises.</p>
                         </div>
 
-                        <div class="obj-grid anim d3">
-                            <div class="card card-accent-navy obj-card">
-                                <div class="obj-num">01</div>
-                                <h3>Lote &amp; Simulação de Streaming</h3>
-                                <p>Integrar vento (ERA5/INMET), combustível (MapBiomas) e apagões (ONS) em lote no <strong>DuckDB</strong> e simular streaming no <strong>Kafka/Druid</strong>.</p>
-                            </div>
-                            <div class="card card-accent-teal obj-card">
-                                <div class="obj-num" style="color: var(--teal);">02</div>
-                                <h3>Malha H3 &amp; Elipses de Vento</h3>
-                                <p>Converter geometrias para células hexagonais <strong>Uber H3</strong> (res. 7 e 9) e calcular zonas elípticas orientadas pelo vento.</p>
-                            </div>
-                            <div class="card card-accent-ember obj-card">
-                                <div class="obj-num">03</div>
-                                <h3>Alertas via Webhooks</h3>
-                                <p>Implementar despacho proativo (Telegram e REST) com regra de <strong>cooldown</strong> configurável contra spam operacional.</p>
-                            </div>
-                            <div class="card card-accent-navy obj-card">
-                                <div class="obj-num">04</div>
-                                <h3>FastMCP, RAG &amp; SitRep PDF</h3>
-                                <p>Construir servidor MCP com busca vetorial RAG no DuckDB para perguntas em português e boletins <strong>ICS-209</strong> em PDF.</p>
-                            </div>
-                            <div class="card card-accent-amber obj-card">
-                                <div class="obj-num" style="color: var(--amber);">05</div>
-                                <h3>Benchmark &amp; Validação</h3>
-                                <p>Medir ganho H3 vs R-Tree, falsos alarmes das elipses e acurácia do assistente em <strong>30 perguntas <em>ground truth</em></strong>.</p>
-                            </div>
+                        <div class="anim d2">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 5%;">#</th>
+                                        <th style="width: 24%;">Objetivo Específico</th>
+                                        <th style="width: 39%;">Entrega Técnica</th>
+                                        <th style="width: 32%;">Como será validado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>1</strong></td>
+                                        <td><strong>Lote &amp; <em>Streaming</em></strong></td>
+                                        <td>Vento (ERA5/INMET), MapBiomas e ONS no DuckDB + fluxo Kafka → Druid.</td>
+                                        <td>Integridade de <em>schema</em> (Pydantic) e ingestão contínua.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2</strong></td>
+                                        <td><strong>Espacial H3 &amp; Elipses</strong></td>
+                                        <td>Malhas em células H3 (<span class="mono">uint64</span>, res. 7 e 9) + zonas elípticas anisotrópicas.</td>
+                                        <td>Tempo de junção vs. <span class="mono">R-Tree</span> e falsos alarmes vs. raios fixos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>3</strong></td>
+                                        <td><strong>Alertas Ativos</strong></td>
+                                        <td>Webhooks (Telegram e REST) com <em>cooldown</em> configurável.</td>
+                                        <td>Disparo sem redundância em eventos críticos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>4</strong></td>
+                                        <td><strong>FastMCP, RAG &amp; PDF</strong></td>
+                                        <td>Servidor MCP + busca vetorial DuckDB (<span class="mono">vss</span>) + boletins SitRep (ICS-209).</td>
+                                        <td>Consultas determinísticas em PT-BR e geração de PDF.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>5</strong></td>
+                                        <td><strong>Avaliação Experimental</strong></td>
+                                        <td><em>Benchmark</em> de 30 perguntas operacionais com gabarito de referência.</td>
+                                        <td><em>Execution Accuracy</em>, latência e consistência vs. <em>Text-to-SQL</em>.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
 
                     <footer class="slide-footer">
                         <span></span>
-                        <span>Slide 07 / 15</span>
+                        <span>07 / 14</span>
                     </footer>
                 </div>
             </section>
@@ -93,12 +85,12 @@
 
     <div class="notes-drawer">
         <h4>Notas de Apresentação (Tecla N)</h4>
-        <p>Apresente o objetivo geral em uma frase clara e percorra os 5 entregáveis concretos do TCC2: (1) novas bases em batch no DuckDB e streaming simulado; (2) H3 e elipses de vento; (3) Webhooks com cooldown; (4) servidor FastMCP + RAG + PDF SitRep; (5) validação quantitativa rigorosa.</p>
+        <p>Apresente o objetivo geral e percorra os 5 objetivos específicos em ordem lógica de execução — exatamente como constam na Seção 4 do Plano de Trabalho de TCC01.</p>
     </div>
 
     <nav class="deck-controls">
         <a href="slide_06.html">← Anterior</a>
-        <span class="counter">07 / 15</span>
+        <span class="counter">07 / 14</span>
         <a href="slide_08.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>

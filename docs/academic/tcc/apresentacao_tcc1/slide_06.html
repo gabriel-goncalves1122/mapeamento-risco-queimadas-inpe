@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide 06 — Evidências Empíricas | TCC 1 UNIFEI</title>
+    <title>Slide 06 — Trabalhos Relacionados | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
 </head>
 <body data-prev="slide_05.html" data-next="slide_07.html" data-index="slide_01.html">
@@ -16,57 +16,50 @@
                         <div class="eco-header-left">
                             <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
                             <div>
-                            <div class="eyebrow">03 • Motivação Baseada em Dados</div>
-                            <h2 class="slide-title">Evidências Físicas e Elétricas Que Justificam o SIRDA 2.0</h2>
-                            <p class="slide-subtitle">Levantamento prévio nas bases abertas de ONS (2007–2026), ERA5 (2024) e MapBiomas Fogo (40 anos)</p>
-                        </div>
+                                <div class="eyebrow eyebrow-navy">Revisão Bibliográfica</div>
+                                <h2 class="slide-title">Trabalhos Relacionados: Text-to-SQL e LLMs com Ferramentas</h2>
+                            </div>
                         </div>
                     </header>
 
-                    <div class="slide-body">
-                        <div class="grid-3 anim d2">
-                            <div class="card card-accent-ember">
-                                <span class="badge badge-ember" style="margin-bottom: 12px;">ONS • Perturbações no SIN</span>
-                                <div class="kpi-value ember" style="font-size: 54px;">8.395</div>
-                                <div class="kpi-label" style="margin-bottom: 14px;">Interrupções Forçadas (2007–2026)</div>
-                                <ul class="clean-list">
-                                    <li><strong>717,4 GW</strong> de carga total interrompida.</li>
-                                    <li>Tempo médio de recomposição: <strong>58,7 min</strong>.</li>
-                                    <li>Malha mapeada: <strong>2.346 linhas</strong> (257.839 km).</li>
-                                </ul>
-                            </div>
+                    <div class="slide-body" style="gap: 32px;">
+                        <p class="lead-text anim d1">A literatura recente aborda o acesso a dados por linguagem natural em duas vertentes principais, mas com foco em bancos estáticos ou buscas genéricas.</p>
 
-                            <div class="card card-accent-navy">
-                                <span class="badge badge-navy" style="margin-bottom: 12px;">ERA5 • Dinâmica do Vento</span>
-                                <div class="kpi-value" style="font-size: 54px;">74,5 km/h</div>
-                                <div class="kpi-label" style="margin-bottom: 14px;">Rajadas em Incêndios Críticos (2024)</div>
-                                <ul class="clean-list navy">
-                                    <li>Araguaia (TO): rajada <strong>41,4 km/h</strong>, umidade <strong>15%</strong>.</li>
-                                    <li>Pantanal (MS): rajada <strong>50,8 km/h</strong>, umidade <strong>20%</strong>.</li>
-                                    <li>Corredor SP: rajada <strong>74,5 km/h</strong>, umidade <strong>13%</strong>.</li>
-                                </ul>
-                            </div>
+                        <table class="data-table anim d2">
+                            <thead>
+                                <tr>
+                                    <th style="width: 24%;">Trabalhos</th>
+                                    <th style="width: 40%;">Contribuição Principal</th>
+                                    <th style="width: 36%;">Limitação frente ao Problema</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Spider</strong> (Yu et al., 2018)<br><strong>BIRD</strong> (Li et al., 2023)</td>
+                                    <td>Consolidam a métrica <em>Execution Accuracy</em> e avaliam <em>Text-to-SQL</em> em bases grandes com conhecimento de domínio.</td>
+                                    <td>Focam geração livre de SQL em bancos relacionais estáticos; modelos ainda ficam abaixo de especialistas humanos.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>DIN-SQL</strong> (Pourreza &amp; Rafiei, 2023)<br><strong>DAIL-SQL</strong> (Gao et al., 2024)</td>
+                                    <td>Reduzem erros de SQL via decomposição (<em>schema linking</em>, autocorreção) e seleção de exemplos <em>few-shot</em>.</td>
+                                    <td>Continuam expostos a sintaxe livre de SQL sem restrição por contratos tipados de consulta.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ReAct</strong> (Yao et al., 2023)<br><strong>Toolformer</strong> (Schick et al., 2023)</td>
+                                    <td>Alternam raciocínio e chamadas a APIs externas, reduzindo alucinações factuais e erros de cálculo.</td>
+                                    <td>Tratam de chamadas genéricas sem integração a pipelines geoespaciais híbridos ou alertas operacionais.</td>
+                                </tr>
+                            </tbody>
+                        </table>
 
-                            <div class="card card-accent-teal">
-                                <span class="badge badge-teal" style="margin-bottom: 12px;">MapBiomas • Combustível (40 anos)</span>
-                                <div class="kpi-value teal" style="font-size: 54px;">89,3%</div>
-                                <div class="kpi-label" style="margin-bottom: 14px;">Área Queimada no Cerrado</div>
-                                <ul class="clean-list teal">
-                                    <li><strong>38,2%</strong> em pastagens (combustível fino rápido).</li>
-                                    <li><strong>51,1%</strong> em formações savânicas e campestres.</li>
-                                    <li>Secagem rápida com umidade &lt; 20% favorece <em>flashover</em>.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="card card-soft-ember anim d3" style="padding: 20px 30px;">
-                            <p style="font-size: 24px; color: var(--navy);"><strong>Conclusão Física:</strong> Ventos acima de 40 km/h sobre pastagens secas alongam o avanço do fogo a sotavento — tratar a zona de ameaça como um círculo simétrico superestima o risco atrás do vento e subestima o avanço sobre linhas de transmissão.</p>
+                        <div class="thesis-quote ember anim d3" style="padding: 14px 0 14px 28px;">
+                            <p style="font-size: 26px; font-weight: 600;">Diferencial deste TCC: avaliar acesso restrito por ferramentas tipadas (FastMCP) + RAG documental sobre uma arquitetura geoespacial híbrida (<em>batch</em> H3/DuckDB e <em>streaming</em> Druid), acoplada a índices físicos/topológicos e disparo proativo de alertas.</p>
                         </div>
                     </div>
 
                     <footer class="slide-footer">
-                        <span style="font-size: 16px;">Fontes: ONS Dados Abertos (<a href="https://dados.ons.org.br/" target="_blank" style="color: var(--navy);">dados.ons.org.br</a>) • Open-Meteo ERA5 (<a href="https://open-meteo.com/" target="_blank" style="color: var(--navy);">open-meteo.com</a>) • MapBiomas Fogo (<a href="https://brasil.mapbiomas.org/" target="_blank" style="color: var(--navy);">brasil.mapbiomas.org</a>, acesso nov. 2026)</span>
-                        <span>Slide 06 / 15</span>
+                        <span style="font-size: 16px;">Fontes: Yu et al. (EMNLP 2018) • Li et al. (NeurIPS 2023) • Pourreza &amp; Rafiei (NeurIPS 2023) • Gao et al. (VLDB 2024) • Yao et al. (ICLR 2023) • Schick et al. (NeurIPS 2023)</span>
+                        <span>06 / 14</span>
                     </footer>
                 </div>
             </section>
@@ -75,12 +68,13 @@
 
     <div class="notes-drawer">
         <h4>Notas de Apresentação (Tecla N)</h4>
-        <p>Mostre que a justificativa do TCC não é teórica: antes de propor as novas tecnologias, coletamos dados reais do ONS, ERA5 e MapBiomas. As rajadas de 41 a 74 km/h com umidade abaixo de 20% sobre pastagens provam por que precisamos substituir círculos por elipses orientadas pelo vento.</p>
+        <p><strong>Fala principal:</strong> Mostre que o projeto dialoga com Text-to-SQL (Spider, BIRD, DIN-SQL, DAIL-SQL) e agentes com ferramentas (ReAct, Toolformer), destacando no bloco inferior o que este TCC faz de diferente: ferramentas tipadas (FastMCP) + RAG sobre arquitetura geoespacial híbrida.</p>
+        <p><strong>Munição para arguição da banca:</strong> No BIRD, o GPT-4 cai para 54,89% de Execution Accuracy (vs. 92,96% humanos) mesmo com dicas de domínio; DIN-SQL sobe apenas +1 pp no BIRD ao custo de ~60s por pergunta. Já Bogliolo (2026) mostrou que tools verticalizadas de domínio atingiram 85% de precisão contra 33% do SQL livre. <em>Hipótese do TCC:</em> FastMCP + RAG vence em acurácia e custo nas consultas operacionais e físico-topológicas (H1/H2), mas tem teto de flexibilidade em perguntas exploratórias ad-hoc fora do catálogo (H3).</p>
     </div>
 
     <nav class="deck-controls">
         <a href="slide_05.html">← Anterior</a>
-        <span class="counter">06 / 15</span>
+        <span class="counter">06 / 14</span>
         <a href="slide_07.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>

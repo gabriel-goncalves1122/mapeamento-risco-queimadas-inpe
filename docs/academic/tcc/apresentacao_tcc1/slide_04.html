@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide 04 — O que Foi Feito na IC (Streaming e OLAP) | TCC 1 UNIFEI</title>
+    <title>Slide 04 — Motivação (Por Que Evoluir?) | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
 </head>
 <body data-prev="slide_03.html" data-next="slide_05.html" data-index="slide_01.html">
@@ -16,40 +16,26 @@
                         <div class="eco-header-left">
                             <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
                             <div>
-                            <div class="eyebrow eyebrow-teal">02 • O que Foi Feito na Iniciação Científica (SIRDA 1.0)</div>
-                            <h2 class="slide-title">Streaming Desacoplado e Armazenamento Colunar Snowflake</h2>
-                            <p class="slide-subtitle">Do Apache Kafka ao Apache Druid e Apache Superset em menos de 1 GB</p>
-                        </div>
+                                <div class="eyebrow">Motivação para o TCC</div>
+                                <h2 class="slide-title">Por Que Evoluir o SIRDA 1.0 para o SIRDA 2.0?</h2>
+                            </div>
                         </div>
                     </header>
 
-                    <div class="slide-body">
-                        <div class="grid-asymmetric-wide-left anim d2" style="flex: 1; min-height: 0;">
-                            <div class="figure-frame" style="height: 100%;">
-                                <img src="assets/fig_druid_superset.png" alt="Arquitetura Apache Kafka, Apache Druid e Superset" style="max-height: 540px;">
-                                <div class="figure-caption">Fluxo dual-branch no Kafka, ingestão colunar no Druid (Snowflake) e consumo visual no Superset.</div>
-                            </div>
+                    <div class="slide-body" style="gap: 32px;">
+                        <p class="lead-text anim d1">A operação na IC resolveu a ingestão em tempo real, mas evidenciou quatro limitações que motivam este TCC:</p>
 
-                            <div style="display: flex; flex-direction: column; gap: 24px; justify-content: center;">
-                                <div class="card card-accent-navy">
-                                    <h3>Bifurcação Dual-Branch no Kafka</h3>
-                                    <p>Eventos atômicos (<span class="mono">focos-incendio</span>) e polígonos agregados (<span class="mono">eventos-incendio</span>) trafegam validados via contratos <strong>Pydantic</strong> estritos.</p>
-                                </div>
-                                <div class="card card-accent-teal">
-                                    <h3>Snowflake + 23 Lookups em Memória</h3>
-                                    <p>As tabelas fato armazenam apenas chaves estrangeiras e métricas numéricas, reduzindo os <strong>4,05M de registros</strong> a apenas <strong>~850 MB</strong> (compressão LZ4) no Apache Druid.</p>
-                                </div>
-                                <div class="card card-accent-ember">
-                                    <h3>Painéis Setoriais no Superset</h3>
-                                    <p>Visões dedicadas para Defesa Civil, Saúde (SUS), Terras Indígenas (FUNAI) e Energia Elétrica (ONS).</p>
-                                </div>
-                            </div>
-                        </div>
+                        <ol class="editorial-ol anim d2" style="gap: 26px; max-width: 1580px;">
+                            <li><strong>Consulta passiva (<em>pull</em>):</strong> painéis exigem acompanhamento contínuo e consolidação manual de boletins; alertas automáticos e relatórios em PDF buscam reduzir esse esforço.</li>
+                            <li><strong>Barreira de SQL e grafos:</strong> investigar hipóteses exige domínio técnico; um assistente com ferramentas tipadas permite consultas diretas em português.</li>
+                            <li><strong>Raios fixos sem vento nem vegetação:</strong> rajadas de <strong>41,4 a 74,5 km/h</strong> (ERA5) sobre <strong>89,3%</strong> de pastagens e savanas no Cerrado (MapBiomas) alongam o fogo na direção do vento.</li>
+                            <li><strong>Impacto real no setor elétrico:</strong> o ONS contabiliza <strong>8.395 interrupções</strong> de carga (<strong>717,4 GW</strong> cortados entre 2007 e 2026), justificando o cruzamento contínuo com a rede.</li>
+                        </ol>
                     </div>
 
                     <footer class="slide-footer">
-                        <span>Fonte: Yang et al. (Apache Druid, ACM SIGMOD 2014)</span>
-                        <span>Slide 04 / 15</span>
+                        <span style="font-size: 16px;">Fontes: Endsley (1995) • ONS Dados Abertos (<a href="https://dados.ons.org.br/" target="_blank" style="color: var(--navy);">dados.ons.org.br</a>) • Open-Meteo ERA5 • MapBiomas Fogo (<a href="https://brasil.mapbiomas.org/" target="_blank" style="color: var(--navy);">brasil.mapbiomas.org</a>, acesso nov. 2026)</span>
+                        <span>04 / 14</span>
                     </footer>
                 </div>
             </section>
@@ -58,12 +44,12 @@
 
     <div class="notes-drawer">
         <h4>Notas de Apresentação (Tecla N)</h4>
-        <p>Reforce que a modelagem Snowflake tirou textos repetidos das tabelas fato, colocando-os em 23 Lookups URI carregados em RAM no Apache Druid. Por isso, um ano inteiro do Brasil (4 milhões de registros) coube em 850 MB, respondendo dashboards em sub-segundos.</p>
+        <p>Explique os 4 motivos de forma direta: (1) sair do painel passivo para alertas automáticos; (2) tirar a barreira de SQL para o operador; (3) incluir vento (41–74 km/h) e vegetação (89,3% no Cerrado); (4) validar contra o histórico real de 8.395 interrupções do ONS.</p>
     </div>
 
     <nav class="deck-controls">
         <a href="slide_03.html">← Anterior</a>
-        <span class="counter">04 / 15</span>
+        <span class="counter">04 / 14</span>
         <a href="slide_05.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>

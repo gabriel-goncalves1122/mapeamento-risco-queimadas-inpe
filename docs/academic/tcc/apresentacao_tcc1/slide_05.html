@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide 05 — Motivação do TCC 1 (4 Lacunas) | TCC 1 UNIFEI</title>
+    <title>Slide 05 — Pergunta de Pesquisa | TCC 1 UNIFEI</title>
     <link rel="stylesheet" href="assets/presentation.css">
 </head>
 <body data-prev="slide_04.html" data-next="slide_06.html" data-index="slide_01.html">
@@ -16,44 +16,38 @@
                         <div class="eco-header-left">
                             <img class="eco-header-logo" src="assets/eco_green_logo.png" alt="ECO UNIFEI">
                             <div>
-                            <div class="eyebrow">03 • Motivação para o TCC</div>
-                            <h2 class="slide-title">Por Que Evoluir? As 4 Lacunas do Monitoramento Atual</h2>
-                            <p class="slide-subtitle">O salto de visualização passiva para inteligência ativa, explicável e fisicamente direcional</p>
-                        </div>
+                                <div class="eyebrow">Problema Científico</div>
+                                <h2 class="slide-title">Pergunta de Pesquisa e Questões Investigadas</h2>
+                            </div>
                         </div>
                     </header>
 
-                    <div class="slide-body">
-                        <div class="grid-2 anim d2" style="gap: 28px;">
-                            <div class="card card-accent-ember">
-                                <span class="badge badge-ember" style="margin-bottom: 12px;">Lacuna 01 • Tempo de Resposta</span>
-                                <h3>Monitoramento Passivo (Pull) vs. Alertas Ativos (Push)</h3>
-                                <p>Dashboards exigem inspeção humana contínua. Em crises simultâneas, triagem manual e compilação de relatórios levam <strong>30 a 90 minutos</strong>. Alertas automáticos e boletins <strong>SitRep (ICS-209)</strong> reduzem isso a segundos.</p>
+                    <div class="slide-body" style="gap: 36px;">
+                        <p class="lead-text anim d1">Essas lacunas motivam três questões centrais a responder no TCC:</p>
+
+                        <div class="thesis-quote anim d1">
+                            <div class="eyebrow" style="margin-bottom: 12px;">Pergunta Principal</div>
+                            <p>Um assistente com ferramentas determinísticas (<strong>FastMCP</strong>) e contexto documental (<strong>RAG</strong>) alcança maior acurácia e menos erros numéricos do que o mesmo LLM gerando SQL diretamente?</p>
+                        </div>
+
+                        <div class="split-clean anim d2">
+                            <div>
+                                <h3 class="col-heading">Subquestão 1 — Desempenho Espacial</h3>
+                                <p class="lead-text" style="font-size: 25px;">A indexação hexagonal <strong>Uber H3</strong> em arquitetura híbrida (<strong>DuckDB + Druid</strong>) reduz o tempo das junções espaciais frente a árvores espaciais tradicionais (<span class="mono">R-Tree / cKDTree</span>)?</p>
                             </div>
 
-                            <div class="card card-accent-navy">
-                                <span class="badge badge-navy" style="margin-bottom: 12px;">Lacuna 02 • Barreira Técnica</span>
-                                <h3>SQL Colunar vs. Acesso em Linguagem Natural</h3>
-                                <p>Operadores de campo não dominam SQL do Druid nem grafos em Python. Acoplar um assistente via <strong>FastMCP + RAG</strong> permite consultas em português com checagem rigorosa de dados.</p>
-                            </div>
+                            <div class="split-divider" style="min-height: 150px;"></div>
 
-                            <div class="card card-accent-teal">
-                                <span class="badge badge-teal" style="margin-bottom: 12px;">Lacuna 03 • Física do Fogo</span>
-                                <h3>Buffers Circulares vs. Vento e Combustível</h3>
-                                <p>Raios circulares fixos (5–15 km) tratam todas as direções como iguais, ignorando <strong>direção/velocidade do vento</strong> e <strong>tipo de vegetação</strong> que governam o avanço real das chamas.</p>
-                            </div>
-
-                            <div class="card card-accent-amber">
-                                <span class="badge badge-ember" style="margin-bottom: 12px;">Lacuna 04 • Validação Operacional</span>
-                                <h3>Risco Sem Histórico de Desligamentos no SIN</h3>
-                                <p>As linhas críticas precisam ser confrontadas continuamente com o registro oficial de <strong>perturbações e cortes de carga do ONS</strong> para calibrar a severidade real.</p>
+                            <div>
+                                <h3 class="col-heading">Subquestão 2 — Modelagem Física</h3>
+                                <p class="lead-text" style="font-size: 25px;"><strong>Buffers elípticos orientados pelo vento</strong> e ponderados pelo tipo de vegetação diminuem falsos alarmes frente aos raios circulares fixos (5 km a 15 km)?</p>
                             </div>
                         </div>
                     </div>
 
                     <footer class="slide-footer">
-                        <span>Fonte: Endsley, M. R. (Human Factors, v. 37, n. 1, 1995)</span>
-                        <span>Slide 05 / 15</span>
+                        <span></span>
+                        <span>05 / 14</span>
                     </footer>
                 </div>
             </section>
@@ -62,12 +56,12 @@
 
     <div class="notes-drawer">
         <h4>Notas de Apresentação (Tecla N)</h4>
-        <p>Este é o slide-chave da motivação do TCC1. A IC resolveu a ingestão e a velocidade de consulta, mas expôs 4 limitações claras: (1) o operador precisa ficar olhando a tela; (2) perguntar algo novo exige SQL complexo; (3) o buffer circular ignora o vento; (4) faltava validar o risco elétrico contra apagões reais.</p>
+        <p>Este slide responde diretamente ao que a banca precisa saber: o que queremos descobrir, e não apenas o que vamos programar. Leia a pergunta central pausadamente e destaque as duas subquestões mensuráveis abaixo (H3 vs árvores espaciais e elipses vs círculos).</p>
     </div>
 
     <nav class="deck-controls">
         <a href="slide_04.html">← Anterior</a>
-        <span class="counter">05 / 15</span>
+        <span class="counter">05 / 14</span>
         <a href="slide_06.html">Próximo →</a>
         <button type="button" data-action="toggle-notes">Notas (N)</button>
         <button type="button" data-action="fullscreen">Tela Cheia (F)</button>
