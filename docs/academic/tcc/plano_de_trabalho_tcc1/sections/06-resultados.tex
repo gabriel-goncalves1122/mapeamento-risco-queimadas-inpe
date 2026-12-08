@@ -1,34 +1,35 @@
-\section{Resultados preliminares e resultados esperados}
+\section{Resultados Preliminares e Resultados Esperados}
 \label{sc:resultados}
 
-\subsection{Resultados consolidados na Iniciação Científica}
-Os experimentos do Relatório Final da IC \cite{sampaio2026ic} reúnem três resultados quantitativos:
+\subsection{Resultados Consolidados na Iniciação Científica}
+Os experimentos concluídos e documentados no Relatório Final da IC \cite{sampaio2026ic} entregam três bases quantitativas:
 \begin{enumerate}
-    \item \textbf{Eficiência computacional (\texttt{docker stats}):} Os 4,05 milhões de registros ocuparam $\sim 850\text{ MB}$ no Apache Druid (compressão LZ4). Sob carga de 1 a 16 consultas simultâneas (perfis de 1,0, 1,5 e 2,0 vCPUs), o perfil de 2 vCPUs sustentou $\sim 2{,}0\text{ QPS}$ com \textbf{0\% de erro} e latência P95 $< 500\text{ ms}$. O ganho de vazão chegou a \textbf{38,8 vezes} frente a alocações fragmentadas, resultado da indexação prévia em memória e do cache do Broker \cite{sampaio2026ic};
-    \item \textbf{Retrato analítico de 1 ano de queimadas (2025):} O agrupamento de 3,33 milhões de focos em 147,5 mil eventos (ST-DBSCAN) colocou a Terra Indígena Parque do Araguaia (TO) em 1º lugar nacional no índice de pressão térmica antes do incêndio na Aldeia Canoanã \cite{g1_canoana_2026}. O sistema também mediu a exposição de 7.386 hospitais do SUS e 7.690 trechos de rodovias federais;
-    \item \textbf{Cruzamento estatístico com o histórico de apagões do ONS:} O confronto entre o grafo da Rede Básica ($\ge 230$ kV: 627 subestações e 1.817 linhas), os eventos de fogo e as 8.395 interrupções do ONS (2007--2026) mostrou que \textbf{83,64\% da carga cortada no país (600,0 GW) ocorre na Rede Básica}. Para verificar se os índices da Seção \ref{sc:revisao} acompanham as quedas reais de energia, a Tabela \ref{tab:validacao_triangulada_tcc} apresenta três métricas: o coeficiente de \textbf{Pearson ($r \in [-1, +1]$)}, que mede a associação linear entre os volumes; o coeficiente de \textbf{Spearman ($\rho \in [-1, +1]$)}, que avalia a concordância de ordenação (\textit{ranking}) entre meses ou estados; e o \textbf{$p$-valor}, que indica a probabilidade de se observar uma correlação ao menos tão extrema quanto a obtida caso não houvesse relação real entre as variáveis (com limiar de significância $p < 0{,}05$).
+    \item \textbf{Eficiência computacional (\texttt{docker stats}):} os 4,05 milhões de registros ocuparam cerca de 850 MB no Apache Druid (compressão LZ4). Sob estresse de 1 a 16 consultas simultâneas (perfis de 1,0, 1,5 e 2,0 vCPUs), a configuração de 2 vCPUs sustentou vazão de aproximadamente 2,0 QPS com 0\% de erro e latência P95 abaixo de 500 ms, atingindo ganho de vazão de até 38,8 vezes frente a alocações fragmentadas graças à indexação prévia em memória e ao cache do Broker \cite{sampaio2026ic};
+    \item \textbf{Retrato analítico de 1 ano de queimadas (2025):} a agregação de 3,33 milhões de focos em 147,5 mil eventos (ST-DBSCAN) colocou a Terra Indígena Parque do Araguaia (TO) em 1º lugar nacional no índice de pressão térmica antes do incêndio na Aldeia Canoanã \cite{g1_canoana_2026}, além de quantificar a exposição de 7.386 hospitais do SUS e 7.690 trechos de rodovias federais;
+    \item \textbf{Cruzamento estatístico com o histórico de apagões do ONS:} confrontando o grafo da Rede Básica ($\ge 230$ kV: 627 subestações e 1.817 linhas) e os eventos de fogo com as 8.395 interrupções do ONS (2007--2026), verificou-se que 83,64\% da carga cortada no país (600,0 GW) ocorre na Rede Básica. Para testar se os índices formulados na Seção \ref{sc:revisao} acompanham as quedas reais de energia, a Tabela \ref{tab:validacao_triangulada_tcc} apresenta três métricas estatísticas: o coeficiente de Pearson ($r \in [-1, +1]$), que mede a proporção linear direta entre os volumes; o coeficiente de Spearman ($\rho \in [-1, +1]$), que avalia se a ordem (\textit{ranking}) dos meses e estados mais críticos coincide; e o $p$-valor, que indica a probabilidade de se observar uma correlação ao menos tão extrema quanto a obtida caso não houvesse relação real entre as variáveis (com limiar de significância $p < 0{,}05$).
 \end{enumerate}
 
 \begin{table}[htbp]
 \centering
-\small
-\renewcommand{\arraystretch}{1.22}
-\setlength{\tabcolsep}{4.6pt}
-\caption{Correlação linear (Pearson $r$), de ranking (Spearman $\rho$), tamanho amostral ($n$) e significância ($p$-valor) entre os índices da plataforma \cite{sampaio2026ic} e os desligamentos oficiais do ONS (2007--2026).}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4.0pt}
+\caption{Correlação linear (Pearson $r$), de \textit{ranking} (Spearman $\rho$) e significância ($p$-valor) entre os índices do sistema \cite{sampaio2026ic} e os desligamentos oficiais do ONS (2007--2026).}
 \label{tab:validacao_triangulada_tcc}
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccc}
 \toprule
-\textbf{Indicador calculado (SIRDA) vs. Registro oficial (ONS)} & \textbf{$n$} & \textbf{Pearson ($r$)} & \textbf{$p$-valor} & \textbf{Spearman ($\rho$)} & \textbf{$p$-valor} \\
+\textbf{Indicador Calculado (SIRDA) vs. Registro Oficial (ONS)} & \textbf{Pearson ($r$)} & \textbf{$p$-valor} & \textbf{Spearman ($\rho$)} & \textbf{$p$-valor} \\
 \midrule
-Índice de ameaça às linhas ($I_{\text{linha}}$) vs. Severidade por queda (MW/ev) & 12 & \textbf{+0,600} & \textbf{0,039} & +0,378 & 0,226 \\
-Incêndios próximos ($\le 15$ km de LTs) vs. Carga cortada total (MW)             & 12 & \textbf{+0,607} & \textbf{0,036} & +0,413 & 0,183 \\
-Centralidade no grafo ($\sum C_B$) vs. Carga cortada por estado (UF)             & 27 & \textbf{+0,483} & \textbf{0,011} & \textbf{+0,405} & \textbf{0,036} \\
-Subestações em risco extremo ($N_{\text{extremo}}$) vs. Total de quedas ONS      & 27 & \textbf{+0,468} & \textbf{0,014} & +0,332 & 0,090 \\
+Índice de Ameaça às Linhas ($I_{\text{linha}}$) vs. Severidade por Queda (MW/ev) & \textbf{+0,600} & \textbf{0,039} & +0,378 & 0,226 \\
+Incêndios Próximos ($\le 15$ km de LTs) vs. Carga Cortada Total (MW)             & \textbf{+0,607} & \textbf{0,036} & +0,413 & 0,183 \\
+Potência Instalada nas Subestações (MW) vs. Carga Cortada por UF                 & \textbf{+0,679} & \textbf{< 0,001} & \textbf{+0,616} & \textbf{0,001} \\
+Centralidade no Grafo ($\sum C_B$) vs. Carga Cortada por Estado (UF)             & \textbf{+0,483} & \textbf{0,011} & \textbf{+0,405} & \textbf{0,036} \\
+Subestações em Risco Extremo ($N_{\text{extremo}}$) vs. Total de Quedas ONS      & \textbf{+0,468} & \textbf{0,014} & +0,332 & 0,090 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Os números mostram dois comportamentos distintos no trimestre seco. \textbf{Agosto} registra o pico de intensidade térmica perto das linhas ($\sum I_{\text{linha}} = 126{,}17 \times 10^6$) e coincide com a maior severidade média de corte no ONS (\textbf{110,4 MW/queda}). Já \textbf{Outubro} reúne mais incêndios a $\le 15\text{ km}$ da rede (8.035 eventos), mesmo mês do recorde histórico de desligamentos (\textbf{982 quedas} e \textbf{93.751,7 MW} cortados).
+Os dados revelam dois regimes sazonais distintos no trimestre seco. Em Agosto ocorre o pico de intensidade térmica próxima às linhas ($\sum I_{\text{linha}} = 126{,}17 \times 10^6$), acompanhado pela maior severidade média de corte no ONS (110,4 MW/queda). Já Outubro concentra o maior volume de incêndios a $\le 15\text{ km}$ da rede (8.035 eventos), período que também registra o recorde histórico de desligamentos no ONS (982 quedas e 93.751,7 MW cortados).
 
-\subsection{Resultados esperados para o TCC02}
-Pretende-se avaliar e buscar: (i) menor tempo de processamento das junções espaciais em lote com a grade Uber H3 no DuckDB frente às árvores espaciais tradicionais, seguida de simulação contínua no Apache Druid; (ii) menos falsos positivos a barlavento com buffers elípticos frente aos raios circulares fixos; e (iii) geração automatizada de alertas e relatórios situacionais em PDF com meta de latência abaixo de $30\text{ segundos}$, medindo o ganho de \textit{Execution Accuracy} e de fidelidade factual do assistente FastMCP + RAG (e da alternativa em \textit{Code Mode}) frente à geração direta de SQL.
+\subsection{Resultados Esperados para o TCC02}
+Espera-se alcançar: (i) aceleração das junções espaciais em lote via grade Uber H3 no DuckDB seguida de simulação contínua no Apache Druid; (ii) redução de falsos positivos a barlavento com os buffers elípticos; e (iii) meta de emissão automática de alertas e boletins SitRep em PDF abaixo de 30 segundos, medindo o ganho de \textit{Execution Accuracy} e de fidelidade factual do assistente FastMCP + RAG frente à geração direta de SQL.

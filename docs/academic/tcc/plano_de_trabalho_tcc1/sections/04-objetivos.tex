@@ -1,15 +1,15 @@
 \section{Objetivos}
 \label{sc:objetivos}
 
-\subsection{Objetivo geral}
-Desenvolver e avaliar uma arquitetura que integra modelos de linguagem e automação de fluxos para apoio à decisão baseada em dados, aplicada na evolução da plataforma geoespacial \textbf{SIRDA 2.0} com modelagem elíptica de propagação do fogo, indexação hexagonal Uber H3 em arquitetura híbrida (DuckDB e Apache Druid), envio proativo de alertas (Webhooks) e assistente via protocolo MCP com RAG.
+\subsection{Objetivo Geral}
+Desenvolver e validar uma arquitetura de integração de modelos de linguagem e automação de fluxos para apoio à tomada de decisão baseada em dados, materializada na evolução do sistema geoespacial SIRDA 2.0 com modelagem elíptica de propagação do fogo, indexação hexagonal Uber H3 em arquitetura híbrida (DuckDB e Apache Druid), despacho ativo de alertas (Webhooks) e assistente via protocolo MCP com RAG.
 
-\subsection{Objetivos específicos}
+\subsection{Objetivos Específicos}
 \begin{enumerate}
     \setlength\itemsep{0em}
-    \item \textbf{Pipeline em lote e simulação de \textit{streaming}:} Integrar séries horárias de vento (ERA5/INMET), cobertura vegetal (MapBiomas) e apagões (ONS). O processamento ocorrerá primeiro em lote (\textit{batch}) no DuckDB para validação e, depois, em fluxo contínuo simulado via Kafka para o Apache Druid;
-    \item \textbf{Indexação hexagonal H3 e elipses de vento:} Implementar a conversão espacial para células Uber H3 (\texttt{uint64}) nas resoluções 7 e 9 e o cálculo de zonas elípticas orientadas pelo vento;
-    \item \textbf{Automação de alertas via Webhooks:} Construir o módulo de notificações ativas (WhatsApp e REST) com intervalo configurável (\textit{cooldown}) para evitar avisos repetidos;
-    \item \textbf{Servidor FastMCP, RAG e relatórios em PDF:} Desenvolver o servidor MCP integrado à busca vetorial RAG no DuckDB e às tabelas analíticas para responder consultas em português e gerar relatórios situacionais em PDF mesclando dados estruturados e contexto documental;
-    \item \textbf{Avaliação experimental e \textit{benchmark} do assistente:} Medir o desempenho das junções H3 no DuckDB frente a árvores espaciais, testar se as elipses de vento reduzem falsos alarmes frente aos raios circulares e comparar a acurácia do assistente FastMCP contra a geração direta de SQL em consultas operacionais com gabarito (\textit{ground truth}), avaliando a \textit{Execution Accuracy} e a fidelidade factual dos boletins em PDF.
+    \item \textbf{Pipeline em lote e simulação de \textit{streaming}:} integrar séries horárias de vento (ERA5/INMET), combustível vegetal (MapBiomas) e apagões (ONS), executando inicialmente o processamento em lote (\textit{batch}) no DuckDB para validação e, na sequência, simulando o fluxo em \textit{streaming} via Kafka para o Apache Druid;
+    \item \textbf{Indexação hexagonal H3 e elipses de vento:} implementar a conversão espacial em células Uber H3 (\texttt{uint64}) nas resoluções 7 e 9 e o cálculo de zonas elípticas orientadas pelo vento;
+    \item \textbf{Automação de alertas via Webhooks:} desenvolver o módulo de notificações ativas (Telegram e REST) com controle de intervalo (\textit{cooldown}) configurável para suprimir avisos redundantes;
+    \item \textbf{Servidor FastMCP, RAG e boletins PDF:} construir o servidor MCP integrado à busca vetorial RAG no DuckDB e às tabelas analíticas para responder consultas em português e compilar boletins SitRep (ICS-209) em PDF;
+    \item \textbf{Avaliação experimental e benchmark do assistente:} medir o ganho de desempenho das junções H3 no DuckDB frente a árvores espaciais, a redução de falsos alarmes pelas elipses de vento e a precisão do assistente FastMCP por meio de um \textit{benchmark} de consultas operacionais com gabarito de referência (\textit{ground truth}), avaliando a acurácia de execução (\textit{Execution Accuracy}) e a fidelidade factual dos relatórios em PDF.
 \end{enumerate}
