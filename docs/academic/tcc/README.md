@@ -10,8 +10,8 @@ Este diretório centraliza os modelos oficiais da coordenação de **Engenharia 
 docs/academic/tcc/
 ├── README.md                                           # Este portal de documentação
 ├── apresentacao_tcc1/                                  # Apresentação modular em HTML (1 arquivo por slide)
-│   ├── index.html                                      # Painel de navegação dos 15 slides (1920x1080)
-│   └── slide_01.html .. slide_15.html                  # Slides individuais (Motivação, IC, Metodologia, Resultados, Cronograma)
+│   ├── index.html                                      # Redirecionamento inicial da apresentação (1920x1080)
+│   └── slide_01.html .. slide_14.html                  # Slides individuais (Motivação, IC, Metodologia, Resultados, Cronograma)
 ├── exemplos_e_templates/                               # Templates oficiais UNIFEI e referências
 │   ├── LEIAM-ME.txt                                    # Regras de formatação (Arial, 10pt/12pt, xelatex)
 │   ├── referencias_aprovadas/                          # Planos de trabalho reais aprovados
@@ -27,7 +27,8 @@ docs/academic/tcc/
     ├── 03_novas_bases_dados_e_modelagem_fisica.md      # Frente 3: Vento (INMET), Combustível e Apagões
     ├── 04_novas_tecnologias_h3_e_duckdb_spatial.md     # Frente 4: Indexação Hexagonal Uber H3 e DuckDB
     ├── 05_catalogo_apis_e_novos_dados.md               # Catálogo de Dados, Especificação de APIs e Protocolos
-    └── 06_evidencias_e_dados_para_revisao_bibliografica.md # Caderno de Evidências Estatísticas para o TCC/TFG
+    ├── 06_evidencias_e_dados_para_revisao_bibliografica.md # Caderno de Evidências Estatísticas para o TCC/TFG
+    └── 07_analise_literatura_mcp_vs_text2sql_e_hipoteses.md # Análise Crítica (BIRD/DIN-SQL/MCP) e Hipóteses H1-H3
 ```
 
 ---
@@ -43,6 +44,7 @@ docs/academic/tcc/
 | [**04 — Indexação Hexagonal Uber H3 e DuckDB Spatial**](propostas_evolucao/04_novas_tecnologias_h3_e_duckdb_spatial.md) | Otimização algorítmica geoespacial e arquitetura Lakehouse híbrida | Grade Global Discreta Hexagonal **Uber H3 (`uint64`)** para *hash joins* espaciais em $O(1)$, camada 3D no **Apache Superset (`H3HexagonLayer`)** e motor analítico embarcado **DuckDB (`spatial` + `h3` + `vss`)** sobre `GeoParquet`. |
 | [**05 — Catálogo de Dados, Especificação de APIs e Protocolos**](propostas_evolucao/05_catalogo_apis_e_novos_dados.md) | Especificação formal de endpoints, contratos, payloads e esquemas de dados | Protocolos de integração com **ONS AWS S3 Open Data** (`INTERRUPCAO_CARGA`, `LINHA_TRANSMISSAO`), **Open-Meteo API** (FlatBuffers), **INMET PrevMet**, **MapBiomas GEE Coleção 11/5.1** e **NASA FIRMS** (VIIRS NOAA-20/21). |
 | [**06 — Evidências Quantitativas e Dados Empíricos para o TCC**](propostas_evolucao/06_evidencias_e_dados_para_revisao_bibliografica.md) | Subsidia factual com números reais, tabelas LaTeX e análises da Bronze | Sazonalidade ONS (8.395 interrupções, 717 GW acumulados), condições extremas ERA5 (vento até 48,2 km/h, umidade $< 12\%$), 89\% de queima em pastagem/Cerrado e trade-off multissensor (VIIRS 375m vs GOES 10 min). |
+| [**07 — Análise Crítica (*Text-to-SQL* vs. MCP) e Hipóteses**](propostas_evolucao/07_analise_literatura_mcp_vs_text2sql_e_hipoteses.md) | Dissecação empírica da literatura e desenho experimental das 30 perguntas | Resultados primários (BIRD, DIN-SQL, DAIL-SQL, Bogliolo 2026, GROUND, ClickHouse), riscos no dialeto Druid/Snowflake, estratificação em 3 grupos e hipóteses testáveis $H_1, H_2, H_3$. |
 
 ---
 
