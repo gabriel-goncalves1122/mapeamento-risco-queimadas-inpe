@@ -12,7 +12,7 @@ No estágio atual do projeto, o **Apache Superset** oferece excelente visualiza�
 2. **Tempo de Redação de Boletins de Crise:** Quando um evento grave é detectado, engenheiros e agentes da Defesa Civil gastam de 30 a 90 minutos coletando prints de mapas, consultando tabelas de municípios/hospitais/linhas elétricas próximas e redigindo um **Boletim de Situação (*Situation Report — SitRep*)** para enviar aos comandantes de brigada em campo.
 
 ### A Proposta para o TCC
-Construir um **Pipeline Orientado a Eventos de Alerta Proativo e Geração Automatizada de Boletins Táticos (SitRep)**, capaz de detectar autonomamente aglomerados críticos de queimadas, renderizar o mapa do perímetro afetado, sintetizar um relatório técnico auditável via LLM (seguindo o padrão internacional **ICS-209 — Incident Command System**) e dispará-lo em **menos de 30 segundos** via **Webhooks Multicanal** (Telegram, Slack/Discord, n8n, e-mail e protocolo **CAP XML**).
+Construir um **Pipeline Orientado a Eventos de Alerta Proativo e Geração Automatizada de Boletins Táticos (SitRep)**, capaz de detectar autonomamente aglomerados críticos de queimadas, renderizar o mapa do perímetro afetado, sintetizar um relatório técnico auditável via LLM (seguindo o padrão internacional **ICS-209 — Incident Command System**) e dispará-lo em **menos de 30 segundos** via **Webhooks Multicanal** (WhatsApp, Slack/Discord, n8n, e-mail e protocolo **CAP XML**).
 
 ---
 
@@ -28,7 +28,7 @@ sequenceDiagram
     participant MAP as Renderizador Cartográfico<br/>(Mapa Estático PNG)
     participant LLM as Agente SitRep (LLM)<br/>(Grounding Determinístico)
     participant PDF as Compilador de Documento<br/>(Markdown + PDF Executivo)
-    participant WH as Webhook Dispatcher (OO Shell)<br/>(Telegram / Discord / CAP XML)
+    participant WH as Webhook Dispatcher (OO Shell)<br/>(WhatsApp / Discord / CAP XML)
 
     K->>FC: Lote de Eventos Agrupados (ST-DBSCAN)
     FC->>FC: Filtra eventos críticos (FRP, Distância LT/TI, Centralidade)
@@ -40,7 +40,7 @@ sequenceDiagram
         LLM-->>FC: Narrativa Técnica Estruturada (JSON/Markdown ICS-209)
         FC->>PDF: Combina Métricas + Mapa PNG + Narrativa
         PDF-->>WH: Boletim SitRep.pdf + Payload de Alerta + Link Superset
-        WH->>WH: Disparo Assíncrono (Telegram Bot / Webhook HTTP / n8n)
+        WH->>WH: Disparo Assíncrono (WhatsApp API / Webhook HTTP / n8n)
     else Evento já alertado na janela de Cooldown
         FC->>FC: Suprime envio duplicado (Registra log de auditoria)
     end
@@ -77,7 +77,7 @@ Todo alerta disparado via Webhook e todo PDF gerado inclui um botão/QR Code **"
 * Uma função pura constrói a URL parametrizada do Apache Superset (`native_filters`) já pré-filtrada no **Estado (UF)**, **Município** e **Janela Temporal** do incidente, permitindo que o operador saia da notificação no celular/computador direto para a análise interativa em 1 clique.
 
 ### 3.4. Padrão Internacional CAP (*Common Alerting Protocol — ITU-T X.1303*)
-Além de enviar mensagens ricas para **Telegram**, **Slack/Discord** ou fluxos de automação no **n8n**, o módulo pode exportar o alerta no esquema XML/JSON do **CAP v1.2 (Common Alerting Protocol)** — o padrão oficial adotado pela **Defesa Civil Brasileira (IDAP / Defesa Civil Alerta)** e pela Organização Meteorológica Mundial (OMM). Incluir a compatibilidade com o padrão CAP eleva enormemente o peso científico e institucional do seu TCC!
+Além de enviar mensagens ricas para **WhatsApp**, **Slack/Discord** ou fluxos de automação no **n8n**, o módulo pode exportar o alerta no esquema XML/JSON do **CAP v1.2 (Common Alerting Protocol)** — o padrão oficial adotado pela **Defesa Civil Brasileira (IDAP / Defesa Civil Alerta)** e pela Organização Meteorológica Mundial (OMM). Incluir a compatibilidade com o padrão CAP eleva enormemente o peso científico e institucional do seu TCC!
 
 ---
 

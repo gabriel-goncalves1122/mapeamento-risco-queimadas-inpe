@@ -23,7 +23,7 @@
                     </header>
 
                     <div class="slide-body" style="gap: 32px;">
-                        <p class="lead-text anim d1">Cada componente proposto será avaliado contra uma <strong>linha de base (<em>baseline</em>)</strong> explícita para comprovar objetivamente se houve ganho de desempenho ou precisão.</p>
+                        <p class="lead-text anim d1">Cada módulo proposto será comparado diretamente à sua <strong>linha de base</strong>:</p>
 
                         <table class="data-table anim d2">
                             <thead>
@@ -45,14 +45,14 @@
                                     <td>Sensibilidade e redução de falsos alarmes frente aos desligamentos históricos do ONS.</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Assistente FastMCP + RAG</strong> (e estudo de <em>Code Mode</em>)</td>
+                                    <td><strong>Assistente FastMCP + RAG + <em>Code Mode</em></strong></td>
                                     <td>Mesmo LLM gerando consultas SQL diretamente sem MCP</td>
                                     <td><em>Execution Accuracy</em> e taxa de inconsistências numéricas em <strong>30 perguntas com gabarito</strong> (<em>ground truth</em>) e boletins PDF.</td>
                                 </tr>
                             </tbody>
                         </table>
 
-                        <p class="note-inline anim d3">O protocolo também contempla o disparo automático de boletins SitRep (ICS-209) em PDF via Webhooks (Telegram e REST) sob regras configuráveis de <em>cooldown</em>, avaliando a latência ponta a ponta.</p>
+                        <p class="note-inline anim d3">O protocolo também contempla o disparo automático de boletins SitRep (ICS-209) em PDF via Webhooks (WhatsApp e REST) sob regras configuráveis de <em>cooldown</em>, avaliando a latência ponta a ponta.</p>
                     </div>
 
                     <footer class="slide-footer">

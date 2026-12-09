@@ -22,38 +22,38 @@
                         </div>
                     </header>
 
-                    <div class="slide-body" style="gap: 32px;">
-                        <p class="lead-text anim d1">A literatura recente aborda o acesso a dados por linguagem natural em duas vertentes principais, mas com foco em bancos estáticos ou buscas genéricas.</p>
+                    <div class="slide-body" style="gap: 30px;">
+                        <p class="lead-text anim d1">Principais referências em linguagem natural sobre bancos de dados e suas lacunas:</p>
 
                         <table class="data-table anim d2">
                             <thead>
                                 <tr>
-                                    <th style="width: 24%;">Trabalhos</th>
-                                    <th style="width: 40%;">Contribuição Principal</th>
-                                    <th style="width: 36%;">Limitação frente ao Problema</th>
+                                    <th style="width: 24%;">Referências</th>
+                                    <th style="width: 40%;">O que fazem e dados observados</th>
+                                    <th style="width: 36%;">Lacuna frente ao problema</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td><strong>Spider</strong> (Yu et al., 2018)<br><strong>BIRD</strong> (Li et al., 2023)</td>
-                                    <td>Consolidam a métrica <em>Execution Accuracy</em> e avaliam <em>Text-to-SQL</em> em bases grandes com conhecimento de domínio.</td>
-                                    <td>Focam geração livre de SQL em bancos relacionais estáticos; modelos ainda ficam abaixo de especialistas humanos.</td>
+                                    <td>Definem <em>Execution Accuracy</em>; no BIRD, GPT-4 atinge <strong>54,9%</strong> (vs. <strong>93,0%</strong> humano) por erros de <em>schema linking</em> (41,6%) e regras de domínio.</td>
+                                    <td>Avaliam geração livre de SQL em bancos estáticos, sem integração com malhas espaciais ou <em>streaming</em>.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>DIN-SQL</strong> (Pourreza &amp; Rafiei, 2023)<br><strong>DAIL-SQL</strong> (Gao et al., 2024)</td>
-                                    <td>Reduzem erros de SQL via decomposição (<em>schema linking</em>, autocorreção) e seleção de exemplos <em>few-shot</em>.</td>
-                                    <td>Continuam expostos a sintaxe livre de SQL sem restrição por contratos tipados de consulta.</td>
+                                    <td>Decompõem o <em>Text-to-SQL</em> em etapas e seleção <em>few-shot</em> (+1,0 a +2,5 pp no BIRD), elevando latência e consumo de tokens.</td>
+                                    <td>Permanecem expostos a dialetos específicos e erros silenciosos de agregação por não restringirem a sintaxe.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>ReAct</strong> (Yao et al., 2023)<br><strong>Toolformer</strong> (Schick et al., 2023)</td>
-                                    <td>Alternam raciocínio e chamadas a APIs externas, reduzindo alucinações factuais e erros de cálculo.</td>
-                                    <td>Tratam de chamadas genéricas sem integração a pipelines geoespaciais híbridos ou alertas operacionais.</td>
+                                    <td>Alternam raciocínio e chamadas a APIs externas para reduzir erros aritméticos e factuais.</td>
+                                    <td>Focam chamadas genéricas, sem contratos tipados sobre arquitetura geoespacial híbrida ou disparo de alertas.</td>
                                 </tr>
                             </tbody>
                         </table>
 
                         <div class="thesis-quote ember anim d3" style="padding: 14px 0 14px 28px;">
-                            <p style="font-size: 26px; font-weight: 600;">Diferencial deste TCC: avaliar acesso restrito por ferramentas tipadas (FastMCP) + RAG documental sobre uma arquitetura geoespacial híbrida (<em>batch</em> H3/DuckDB e <em>streaming</em> Druid), acoplada a índices físicos/topológicos e disparo proativo de alertas.</p>
+                            <p style="font-size: 26px; font-weight: 600;">Recorte experimental deste TCC: medir se consultas tipadas (FastMCP) com contexto documental (RAG) reduzem erros numéricos e falhas de execução frente à geração livre de SQL pelo mesmo LLM.</p>
                         </div>
                     </div>
 
