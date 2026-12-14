@@ -5,8 +5,8 @@ import pandas as pd
 from shapely.geometry import GeometryCollection, LineString, MultiLineString, Point, Polygon
 
 from src.core.config.constants import PATH_JSON_COLUMN
-from src.processamento.utils.geo_helpers import geometry_para_path_json, limpar_linestring_geometry
-from src.processamento.spatial.layers import SpatialLayer
+from src.processamento.utils.auxiliares_geo import geometry_para_path_json, limpar_linestring_geometry
+from src.processamento.espacial.camadas import SpatialLayer
 
 
 def test_geometry_para_path_json_para_point_e_linestring():
