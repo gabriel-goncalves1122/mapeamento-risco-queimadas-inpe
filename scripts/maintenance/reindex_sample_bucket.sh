@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 # ==============================================================================
 # SCRIPT: Reingestão Completa com sample_bucket
@@ -104,4 +104,4 @@ echo "🚀 Iniciando produtor de eventos (re-publicação completa do CSV)..."
 echo "   (Ctrl+C para parar o streaming)"
 echo ""
 
-uv run python -m src.gold.streaming.producer_events
+uv run python -m src.streaming.producer_events
