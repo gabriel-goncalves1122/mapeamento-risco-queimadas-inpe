@@ -3,7 +3,7 @@
 import pandas as pd
 
 from src.core.config.constants import NOT_INFORMED
-from src.modelagem.dbscan.eventizer import EventoConfig, EventizadorIncendios
+from src.modelagem.dbscan.eventizador import EventoConfig, EventizadorIncendios
 
 
 class MotorFakeEventos:
