@@ -2,9 +2,9 @@
 from shapely.geometry import Point, Polygon
 
 from src.core.config.constants import NOT_INFORMED
-from src.processamento.etl import dim_hospitals as etl_dim_hospitais
-from src.processamento.etl import dim_indigenous_lands as etl_dim_terras_indigenas
-from src.processamento.utils.keys import (
+from src.processamento.etl import dim_hospitais as etl_dim_hospitais
+from src.processamento.etl import dim_terras_indigenas as etl_dim_terras_indigenas
+from src.processamento.utils.chaves import (
     normalizar_codigo_cnes,
     normalizar_codigo_ibge,
     normalizar_codigo_ibge_7digitos,
