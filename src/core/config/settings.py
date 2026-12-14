@@ -7,6 +7,7 @@ testes e mantendo atributos de módulo para compatibilidade com scripts CLI.
 """
 from __future__ import annotations
 
+import logging
 import os
 from dataclasses import dataclass, field
 from typing import Mapping
@@ -152,12 +153,13 @@ class PipelineSettings:
         ]
 
         if faltando:
-            print("⚠️ Arquivos obrigatórios não encontrados:")
+            logger = logging.getLogger(__name__)
+            logger.warning("Arquivos obrigatórios não encontrados:")
             for nome, caminho in faltando:
-                print(f" - {nome}: {caminho}")
+                logger.warning(" - %s: %s", nome, caminho)
             return False
 
-        print("✅ Todos os arquivos obrigatórios foram encontrados.")
+        logging.getLogger(__name__).info("Todos os arquivos obrigatórios foram encontrados.")
         return True
 
 
