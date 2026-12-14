@@ -1,7 +1,7 @@
 ﻿from pathlib import Path
 from unittest.mock import MagicMock
 
-from src.ingestao.extractors.ingestion_aneel import AneelArcGisExtractor
+from src.ingestao.extratores.extrator_aneel import AneelArcGisExtractor
 from src.core.contracts import ExecutablePipelineStep
 
 
