@@ -17,8 +17,8 @@ import geopandas as gpd
 import pandas as pd
 
 from src.core.contracts.contracts import ExecutablePipelineStep
-from src.processamento.utils.df_helpers import salvar_csv
-from src.processamento.utils.geo_helpers import garantir_crs_4326
+from src.processamento.utils.auxiliares_df import salvar_csv
+from src.processamento.utils.auxiliares_geo import garantir_crs_4326
 
 logger = logging.getLogger(__name__)
 
