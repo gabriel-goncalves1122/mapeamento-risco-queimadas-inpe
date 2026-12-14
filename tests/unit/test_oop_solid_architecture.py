@@ -16,15 +16,15 @@ import pandas as pd
 from shapely.geometry import Point, Polygon
 
 from src.core.contracts.contracts import DataValidatorBase, ExecutablePipelineStep, ValidationReport
-from src.core.domain.fire_event_payload import EventoFatoPayload
-from src.core.domain.fire_focus_payload import FocoFatoPayload
+from src.core.domain.evento_fato_payload import EventoFatoPayload
+from src.core.domain.foco_fato_payload import FocoFatoPayload
 from src.core.config.settings import PipelineSettings
-from src.ingestao.extractors.ingestion_aneel import AneelArcGisExtractor
+from src.ingestao.extratores.extrator_aneel import AneelArcGisExtractor
 from src.orquestracao.dagster.repo import build_druid_lookup_registrar
-from src.processamento.lookups.druid_lookup_registrar import DruidLookupRegistrar
-from src.processamento.etl.dim_municipalities import ETLDimMunicipios
-from src.processamento.etl.run_etl import DimensionETLOrchestrator
-from src.processamento.spatial import (
+from src.processamento.lookups.registrador_druid import DruidLookupRegistrar
+from src.processamento.etl.dim_municipios import ETLDimMunicipios
+from src.processamento.etl.executar_etl import DimensionETLOrchestrator
+from src.processamento.espacial import (
     DistanceClassifier,
     MotorEspacial,
     SpatialLayer,
@@ -32,8 +32,8 @@ from src.processamento.spatial import (
     SpatialLayerLoader,
     SpatialLayerSpec,
 )
-from src.processamento.streaming_processing.focus_processor import ProcessadorFocos
-from src.processamento.validators.hospital_municipality_joins import (
+from src.processamento.processamento_streaming.processador_focos import ProcessadorFocos
+from src.processamento.validadores.joins_hospital_municipio import (
     HospitalMunicipioJoinValidator,
 )
 from src.processamento.utils import (
