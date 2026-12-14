@@ -1,0 +1,13 @@
+{
+  "total_registros": 15270573,
+  "nulos_DataHora": 0,
+  "nulos_Latitude": 0,
+  "nulos_Longitude": 0,
+  "nulos_FRP": 512329,
+  "nulos_RiscoFogo": 235618,
+  "nulos_Bioma": 10,
+  "nulos_Estado": 0,
+  "sentinelas_frp": 0,
+  "sentinelas_risco_fogo": 140590,
+  "coordenadas_invalidas_brasil": 15270573
+}
