@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
@@ -170,7 +170,7 @@ healthcheck() {
 
 run_etl() {
   if [[ "$RUN_ETL" -eq 1 ]]; then
-    run env UV_CACHE_DIR=/tmp/uv-cache uv run python -m src.silver.etl.run_etl
+    run env UV_CACHE_DIR=/tmp/uv-cache uv run python -m src.processamento.etl.run_etl
   fi
 }
 
