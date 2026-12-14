@@ -15,16 +15,15 @@ Em conformidade com as diretrizes arquiteturais do projeto:
 ```text
 scripts/
 ├── README.md                              # Especificação técnica dos scripts operacionais
-├── run_all.sh                             # Orquestrador sequencial ponta a ponta (etapas 01 a 05)
+├── executar_tudo.sh                         # Orquestrador sequencial ponta a ponta (etapas 01 a 05)
 ├── bootstrap_stack.sh                     # Provisionamento de diretórios, permissões e bootstrap do Superset
-├── run_tests.sh                           # Executor padronizado da suíte pytest via uv
 ├── run/                                   # Pipeline operacional numerado (Etapas 01 a 05)
-│   ├── 01_batch_etl.sh                    # Etapa 01: Execução paralela das 7 Dimensões Silver
-│   ├── 02_science_models.sh              # Etapa 02: Cálculo de centralidade de grafos do SIN (NetworkX)
-│   ├── 03_docker_kafka.sh               # Etapa 03: Subida dos contêineres Docker e criação de tópicos Kafka
-│   ├── 04_druid_dimensions.sh              # Etapa 04: Submissão de Lookups URI e ingestão batch no Druid
-│   ├── 04_druid_lookups.py                # CLI Python que aciona DruidLookupRegistrar
-│   └── 05_streaming_events.sh            # Etapa 05: Registro de supervisores Kafka e disparo do streaming
+│   ├── 01_etl_lote.sh                     # Etapa 01: Execução paralela das 7 Dimensões Prata
+│   ├── 02_modelos_ciencia.sh              # Etapa 02: Cálculo de centralidade de grafos do SIN (NetworkX)
+│   ├── 03_docker_kafka.sh                 # Etapa 03: Subida dos contêineres Docker e criação de tópicos Kafka
+│   ├── 04_druid_dimensoes.sh              # Etapa 04: Submissão de Lookups URI e ingestão batch no Druid
+│   ├── 04_druid_lookups.py                # CLI Python que aciona o registrador de lookups
+│   └── 05_streaming_eventos.sh            # Etapa 05: Registro de supervisores Kafka e disparo do streaming
 ├── benchmarks/                            # Suíte de avaliação de desempenho e capacidade do Druid
 │   ├── capacity_metadata.py               # Definições de cenários, queries e metadados experimentais
 │   ├── compare_capacity_results.py        # Consolidador estatístico entre perfis de hardware
@@ -62,11 +61,11 @@ flowchart LR
 
 | Etapa | Script | Módulos Python / Serviços Acionados | Artefatos e Efeitos Produzidos |
 | :-: | :--- | :--- | :--- |
-| **01** | [`run/01_batch_etl.sh`](run/01_batch_etl.sh) | `uv run python src/silver/etl/run_etl.py` | Gera os 7 arquivos CSV de dimensão em `data/silver/dimensions/` e valida integridade primária. |
-| **02** | [`run/02_science_models.sh`](run/02_science_models.sh) | `uv run python src/gold/science/networkx/network_builder.py` | Constrói o grafo do SIN, calcula `betweenness_score_norm` e `risco_cascata` e atualiza `dim_ons_subestacoes.csv`. |
+| **01** | [`run/01_etl_lote.sh`](run/01_etl_lote.sh) | `uv run python src/processamento/etl/executar_etl.py` | Gera os 7 arquivos CSV de dimensão em `data/prata/dimensoes/` e valida integridade primária. |
+| **02** | [`run/02_modelos_ciencia.sh`](run/02_modelos_ciencia.sh) | `uv run python src/modelagem/networkx/network_builder.py` | Constrói o grafo do SIN, calcula `betweenness_score_norm` e `risco_cascata` e atualiza `dim_ons_subestacoes.csv`. |
 | **03** | [`run/03_docker_kafka.sh`](run/03_docker_kafka.sh) | `docker compose up -d` + `kafka-topics.sh` | Inicializa os contêineres e garante a existência dos tópicos `streaming_focos_incendio` e `streaming_eventos_incendio`. |
-| **04** | [`run/04_druid_dimensions.sh`](run/04_druid_dimensions.sh) | [`run/04_druid_lookups.py`](run/04_druid_lookups.py) (`DruidLookupRegistrar`) + API Overlord (`:8081/druid/indexer/v1/task`) | Registra os 23 Lookups URI em memória e submete as 7 tasks `index_parallel` das dimensões estáticas. |
-| **05** | [`run/05_streaming_events.sh`](run/05_streaming_events.sh) | API Overlord (`:8081/druid/indexer/v1/supervisor`) + `ProdutorEventosStreaming` | Registra os supervisores `fato_focos_incendio.json` e `fato_eventos_incendio.json` e inicia a publicação em streaming. |
+| **04** | [`run/04_druid_dimensoes.sh`](run/04_druid_dimensoes.sh) | [`run/04_druid_lookups.py`](run/04_druid_lookups.py) + API Overlord (`:8081/druid/indexer/v1/task`) | Registra os 23 Lookups URI em memória e submete as 7 tasks `index_parallel` das dimensões estáticas. |
+| **05** | [`run/05_streaming_eventos.sh`](run/05_streaming_eventos.sh) | API Overlord (`:8081/druid/indexer/v1/supervisor`) + `ProdutorEventosStreaming` | Registra os supervisores `fato_focos_incendio.json` e `fato_eventos_incendio.json` e inicia a publicação em streaming. |
 
 ### Parâmetros do Orquestrador Mestre ([`run_all.sh`](run_all.sh))
 ```bash

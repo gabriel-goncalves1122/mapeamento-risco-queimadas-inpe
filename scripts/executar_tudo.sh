@@ -50,9 +50,15 @@ if [[ $RESET -eq 1 ]]; then
   echo
 fi
 
-# ─────── Etapa 1: ETL Batch ───────
+# ─────── Etapa 0: Ingestão Bronze ───────
 if [[ $SKIP_ETL -eq 0 ]]; then
-  bash "$ETAPAS_DIR/01_batch_etl.sh"
+  bash "$ETAPAS_DIR/00_ingestao_bronze.sh"
+fi
+echo
+
+# ─────── Etapa 1: Camada Prata (ETL Batch) ───────
+if [[ $SKIP_ETL -eq 0 ]]; then
+  bash "$ETAPAS_DIR/01_etl_lote.sh"
 else
   echo "⏭️  Etapa 1 (ETL Batch) pulada via --skip-etl"
 fi
@@ -60,7 +66,7 @@ echo
 
 # ─────── Etapa 2: Modelos Científicos ───────
 if [[ $SKIP_SCIENCE -eq 0 ]]; then
-  bash "$ETAPAS_DIR/02_science_models.sh"
+  bash "$ETAPAS_DIR/02_modelos_ciencia.sh"
 else
   echo "⏭️  Etapa 2 (Modelos Científicos) pulada via --skip-science"
 fi
@@ -82,7 +88,7 @@ echo
 
 # ─────── Etapa 4: Druid Dimensões ───────
 if [[ $SKIP_DOCKER -eq 0 ]]; then
-  bash "$ETAPAS_DIR/04_druid_dimensions.sh"
+  bash "$ETAPAS_DIR/04_druid_dimensoes.sh"
   
   if [[ $VISUAL -eq 1 ]]; then
     echo "🖥️  [MONITOR] Abrindo terminal consumidor Kafka..."
@@ -98,7 +104,7 @@ echo
 
 # ─────── Etapa 5: Streaming ───────
 if [[ $SKIP_DOCKER -eq 0 ]]; then
-  bash "$ETAPAS_DIR/05_streaming_events.sh"
+  bash "$ETAPAS_DIR/05_streaming_eventos.sh"
 else
   echo "⏭️  Etapa 5 (Streaming) pulada (Docker não está ativo)"
 fi

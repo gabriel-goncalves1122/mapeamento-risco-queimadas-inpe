@@ -8,7 +8,7 @@ echo "=================================================="
 echo "📊 Etapa 4: Configuração de Dimensões no Druid (Lookups)"
 echo "=================================================="
 
-uv run python scripts/run/04_druid_lookups.py
+uv run python -m scripts.run.04_druid_lookups
 
 echo
 echo "🚀 Ingerindo tabelas dimensionais (Batch) no Druid..."
@@ -21,7 +21,7 @@ for spec_file in "$SPECS_DIR"/dim_*.json; do
     echo "  ➡️ Enviando task batch para $filename..."
     
     # Submete a task e extrai o ID retornado
-    task_id=$(curl -fs -X POST -H "Content-Type: application/json" --data-binary @"$spec_file" "$DRUID_OVERLORD_URL/druid/indexer/v1/task" | jq -r '.task')
+    task_id=$(curl -fs -X POST -H "Content-Type: application/json" --data-binary @"$spec_file" "$DRUID_OVERLORD_URL/druid/indexer/v1/task" | uv run python -c "import sys, json; print(json.load(sys.stdin).get('task', ''))")
     
     if [[ -z "$task_id" || "$task_id" == "null" ]]; then
       echo "  ❌ Erro ao enviar a task para $filename. Resposta inesperada da API."
@@ -32,7 +32,7 @@ for spec_file in "$SPECS_DIR"/dim_*.json; do
     
     # Faz o polling até a task ser concluída
     while true; do
-      status=$(curl -s "$DRUID_OVERLORD_URL/druid/indexer/v1/task/$task_id/status" | jq -r '.status.status')
+      status=$(curl -s "$DRUID_OVERLORD_URL/druid/indexer/v1/task/$task_id/status" | uv run python -c "import sys, json; print(json.load(sys.stdin).get('status', {}).get('status', ''))")
       
       if [[ "$status" == "SUCCESS" ]]; then
         echo "  ✅ Task finalizada com sucesso."

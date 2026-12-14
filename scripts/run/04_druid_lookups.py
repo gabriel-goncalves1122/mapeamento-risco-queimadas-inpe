@@ -7,6 +7,7 @@ A implementação de domínio reside em `src.processamento.lookups.registrador_d
 from __future__ import annotations
 
 import logging
+import sys
 
 from src.processamento.lookups.registrador_druid import DruidLookupRegistrar
 

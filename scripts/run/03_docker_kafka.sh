@@ -21,6 +21,8 @@ SERVICOS=(
   middlemanager
   broker
   historical
+  router
+  superset
 )
 
 echo "=================================================="

@@ -1,18 +1,19 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$PROJECT_ROOT"
 
 echo "=================================================="
-echo "📦 Etapa 1: ETL Batch — Gerando Dimensões"
+echo "📦 Etapa 1: Camada Prata — Dimensões e Fato INPE"
 echo "=================================================="
 
-uv run python src/processamento/etl/run_etl.py
+uv run python -m src.processamento.etl.executar_etl
+uv run python -m src.processamento.etl.fato_inpe_focos
 
 echo
 echo "🔎 Verificando CSVs gerados..."
-DIMS_DIR="$PROJECT_ROOT/data/silver/dimensions"
+DIMS_DIR="$PROJECT_ROOT/data/prata/dimensoes"
 EXPECTED_FILES=(
   "dim_municipios_coordenadas.csv"
   "dim_hospitais_cnes.csv"

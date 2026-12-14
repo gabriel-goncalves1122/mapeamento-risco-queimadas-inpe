@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 set -euo pipefail
 # ==============================================================================
 # SCRIPT: Reingestão Completa com sample_bucket
