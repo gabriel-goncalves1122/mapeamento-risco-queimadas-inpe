@@ -14,7 +14,7 @@ from shapely.geometry import Polygon
 
 from src.core.config.constants import NOT_INFORMED, UNKNOWN_UF
 import src.processamento.utils as silver_utils
-from src.processamento.utils.cleaners import (
+from src.processamento.utils.limpadores import (
     gerar_chave_join,
     limpar_numero,
     limpar_texto_druid,
@@ -22,8 +22,8 @@ from src.processamento.utils.cleaners import (
     limpar_valor_numerico_nullable,
     limpar_wkt,
 )
-from src.processamento.utils.df_helpers import salvar_csv
-from src.processamento.utils.geo_helpers import (
+from src.processamento.utils.auxiliares_df import salvar_csv
+from src.processamento.utils.auxiliares_geo import (
     coordenada_valida,
     corrigir_geometria_invalida,
     is_coordenada_valida_brasil,
@@ -31,7 +31,7 @@ from src.processamento.utils.geo_helpers import (
     remover_consecutivos_duplicados,
     remover_repeticoes_periodicas,
 )
-from src.processamento.utils.string_helpers import (
+from src.processamento.utils.auxiliares_texto import (
     extrair_popup_valor,
     extrair_uf_nome_linha,
     extrair_uf_popup,
