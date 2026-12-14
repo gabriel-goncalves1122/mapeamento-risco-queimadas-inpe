@@ -1,14 +1,14 @@
 ﻿import json
 
 from src.core.config.constants import DEFAULT_EPOCH, NOT_INFORMED
-from src.processamento.streaming_processing.processors.extractor import (
+from src.processamento.processamento_streaming.processadores.extrator import (
     calcular_grids,
     extrair_coordenadas,
     extrair_data,
     foco_point,
     limpar_valor_numerico_nullable,
 )
-from src.processamento.utils.cleaners import gerar_chave_join, limpar_texto_druid, limpar_valor_numerico, limpar_wkt
+from src.processamento.utils.limpadores import gerar_chave_join, limpar_texto_druid, limpar_valor_numerico, limpar_wkt
 
 
 def test_extractor_rejeita_coordenada_invalida():
