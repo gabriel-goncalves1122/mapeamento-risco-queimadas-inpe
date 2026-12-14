@@ -104,4 +104,4 @@ echo "🚀 Iniciando produtor de eventos (re-publicação completa do CSV)..."
 echo "   (Ctrl+C para parar o streaming)"
 echo ""
 
-uv run python -m src.streaming.producer_events
+uv run python -m src.streaming.produtor_eventos
