@@ -1,6 +1,6 @@
 ﻿import math
 
-from src.processamento.streaming_processing.processors.calculators import (
+from src.processamento.processamento_streaming.processadores.calculos import (
     calcular_indices_ameaca,
     indice_queimada_evento,
     safe_div,
