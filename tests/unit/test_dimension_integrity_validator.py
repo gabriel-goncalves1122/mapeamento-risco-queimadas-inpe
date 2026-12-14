@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.processamento.validators.dimension_integrity import DimensionIntegrityValidator
+from src.processamento.validadores.integridade_dimensoes import DimensionIntegrityValidator
 
 
 def test_validador_com_dimensoes_limpas(tmp_path: Path) -> None:
