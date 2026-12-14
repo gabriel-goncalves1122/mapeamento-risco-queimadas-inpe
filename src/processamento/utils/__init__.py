@@ -1,6 +1,6 @@
 ﻿"""Façade de funções puras e serviços da Camada Silver."""
 from src.processamento.utils.base import BaseETL
-from src.processamento.utils.cleaners import (
+from src.processamento.utils.limpadores import (
     gerar_chave_join,
     limpar_numero,
     limpar_texto_druid,
@@ -8,8 +8,8 @@ from src.processamento.utils.cleaners import (
     limpar_valor_numerico_nullable,
     limpar_wkt,
 )
-from src.processamento.utils.df_helpers import coordenada_valida, salvar_csv
-from src.processamento.utils.geo_helpers import (
+from src.processamento.utils.auxiliares_df import coordenada_valida, salvar_csv
+from src.processamento.utils.auxiliares_geo import (
     GeometryService,
     PathJsonCodec,
     adicionar_centroides,
@@ -24,7 +24,7 @@ from src.processamento.utils.geo_helpers import (
     remover_consecutivos_duplicados,
     remover_repeticoes_periodicas,
 )
-from src.processamento.utils.keys import (
+from src.processamento.utils.chaves import (
     DimensionalKeyNormalizer,
     codigo_informado,
     normalizar_codigo_cnes,
@@ -34,13 +34,13 @@ from src.processamento.utils.keys import (
     normalizar_localidade,
     normalizar_uf,
 )
-from src.processamento.utils.spatial_dimensions import (
+from src.processamento.utils.dimensoes_espaciais import (
     SpatialDimensionRepository,
     carregar_municipios_geo,
     carregar_terras_indigenas_geo,
     limpar_geometria,
 )
-from src.processamento.utils.string_helpers import (
+from src.processamento.utils.auxiliares_texto import (
     extrair_popup_valor,
     extrair_uf_nome_linha,
     extrair_uf_popup,
