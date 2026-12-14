@@ -10,18 +10,23 @@ from typing import Any, Optional
 from dagster import AssetExecutionContext, Definitions, asset
 
 from src.core.contracts.contracts import ExecutablePipelineStep
-from src.ingestao.extractors.ingestion_aneel import AneelArcGisExtractor
-from src.ingestao.extractors.ingestion_inpe import InpeQueimadasExtractor
-from src.modelagem.dbscan.eventizer import EventizadorIncendios
+from src.ingestao.extratores.extrator_aneel import AneelArcGisExtractor
+from src.ingestao.extratores.extrator_cnes import CnesHospitaisExtractor
+from src.ingestao.extratores.extrator_dnit import DnitRodoviasExtractor
+from src.ingestao.extratores.extrator_funai import FunaiTerrasIndigenasExtractor
+from src.ingestao.extratores.extrator_ibge import IbgeMunicipiosExtractor
+from src.ingestao.extratores.extrator_inpe import InpeQueimadasExtractor
+from src.modelagem.dbscan.eventizador import EventizadorIncendios
 from src.modelagem.networkx.network_builder import SINNetworkCentralityModel
-from src.processamento.etl.dim_hospitals import ETLDimHospitais
-from src.processamento.etl.dim_municipalities import ETLDimMunicipios
-from src.processamento.etl.dim_transmission_lines import ETLDimLinhasTransmissao
-from src.processamento.etl.dim_isolated_systems import ETLDimSistemasIsolados
-from src.processamento.etl.dim_substations import ETLDimSubestacoes
-from src.processamento.etl.dim_federal_highways import ETLDimRodoviasFederais
-from src.processamento.etl.dim_indigenous_lands import ETLDimTerrasIndigenas
-from src.processamento.lookups.druid_lookup_registrar import DruidLookupRegistrar
+from src.processamento.etl.dim_hospitais import ETLDimHospitais
+from src.processamento.etl.dim_municipios import ETLDimMunicipios
+from src.processamento.etl.dim_linhas_transmissao import ETLDimLinhasTransmissao
+from src.processamento.etl.dim_sistemas_isolados import ETLDimSistemasIsolados
+from src.processamento.etl.dim_subestacoes import ETLDimSubestacoes
+from src.processamento.etl.dim_rodovias_federais import ETLDimRodoviasFederais
+from src.processamento.etl.dim_terras_indigenas import ETLDimTerrasIndigenas
+from src.processamento.etl.fato_inpe_focos import FatoInpeFocosETL
+from src.processamento.lookups.registrador_druid import DruidLookupRegistrar
 
 
 def execute_pipeline_step(
@@ -38,25 +43,49 @@ def execute_pipeline_step(
     return resultado
 
 
-@asset(group_name="dimensions", compute_kind="python")
+@asset(group_name="bronze_ingestion", compute_kind="python")
+def ibge_municipios_data(context: AssetExecutionContext) -> Any:
+    """Extrai malha municipal oficial via APIs v3/v1 do IBGE."""
+    return execute_pipeline_step(context, IbgeMunicipiosExtractor())
+
+
+@asset(group_name="bronze_ingestion", compute_kind="python")
+def funai_terras_indigenas_data(context: AssetExecutionContext) -> Any:
+    """Extrai polígonos e atributos de Terras Indígenas via WFS da FUNAI."""
+    return execute_pipeline_step(context, FunaiTerrasIndigenasExtractor())
+
+
+@asset(group_name="bronze_ingestion", compute_kind="python")
+def dnit_rodovias_data(context: AssetExecutionContext) -> Any:
+    """Extrai malha rodoviária federal (SNV) via DNITCloud WebDAV."""
+    return execute_pipeline_step(context, DnitRodoviasExtractor())
+
+
+@asset(group_name="bronze_ingestion", compute_kind="python")
+def cnes_hospitais_data(context: AssetExecutionContext) -> Any:
+    """Extrai estabelecimentos de saúde CNES via OpenDataSUS S3 e APIs auxiliares."""
+    return execute_pipeline_step(context, CnesHospitaisExtractor())
+
+
+@asset(deps=[ibge_municipios_data], group_name="dimensions", compute_kind="python")
 def dim_municipios(context: AssetExecutionContext) -> Any:
     """Dimensão de Municípios em `path_json` para Druid/Superset."""
     return execute_pipeline_step(context, ETLDimMunicipios())
 
 
-@asset(group_name="dimensions", compute_kind="python")
+@asset(deps=[cnes_hospitais_data, ibge_municipios_data, funai_terras_indigenas_data], group_name="dimensions", compute_kind="python")
 def dim_hospitais(context: AssetExecutionContext) -> Any:
     """Dimensão de Hospitais CNES enriquecida espacialmente para Druid/Superset."""
     return execute_pipeline_step(context, ETLDimHospitais())
 
 
-@asset(group_name="dimensions", compute_kind="python")
+@asset(deps=[funai_terras_indigenas_data, ibge_municipios_data], group_name="dimensions", compute_kind="python")
 def dim_terras_indigenas(context: AssetExecutionContext) -> Any:
     """Dimensão de Terras Indígenas FUNAI com interseção municipal N:M."""
     return execute_pipeline_step(context, ETLDimTerrasIndigenas())
 
 
-@asset(group_name="dimensions", compute_kind="python")
+@asset(deps=[dnit_rodovias_data], group_name="dimensions", compute_kind="python")
 def dim_rodovias_federais(context: AssetExecutionContext) -> Any:
     """Dimensão de Rodovias Federais DNIT simplificada em `path_json`."""
     return execute_pipeline_step(context, ETLDimRodoviasFederais())
@@ -66,6 +95,12 @@ def dim_rodovias_federais(context: AssetExecutionContext) -> Any:
 def inpe_queimadas_data(context: AssetExecutionContext) -> Any:
     """Extrai focos de calor diários do repositório aberto do INPE/COIDS."""
     return execute_pipeline_step(context, InpeQueimadasExtractor())
+
+
+@asset(deps=[inpe_queimadas_data], group_name="prata_fatos", compute_kind="polars")
+def fato_inpe_focos(context: AssetExecutionContext) -> Any:
+    """Higieniza e padroniza os focos do INPE em Apache Parquet (`fato_inpe_focos.parquet`)."""
+    return execute_pipeline_step(context, FatoInpeFocosETL())
 
 
 @asset(group_name="infra_ons", compute_kind="python")
@@ -130,6 +165,11 @@ def build_druid_lookup_registrar(**kwargs: Any) -> DruidLookupRegistrar:
 defs = Definitions(
     assets=[
         inpe_queimadas_data,
+        fato_inpe_focos,
+        ibge_municipios_data,
+        funai_terras_indigenas_data,
+        dnit_rodovias_data,
+        cnes_hospitais_data,
         dim_municipios,
         dim_hospitais,
         dim_terras_indigenas,
