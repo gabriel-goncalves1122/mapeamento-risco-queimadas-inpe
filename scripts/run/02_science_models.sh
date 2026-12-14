@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -9,7 +9,7 @@ echo "🔬 Etapa 2: Modelos Científicos"
 echo "=================================================="
 
 echo "📊 Executando Network Builder (Centralidade de Redes ONS)..."
-uv run python src/gold/science/networkx/network_builder.py
+uv run python src/modelagem/networkx/network_builder.py
 echo "✅ Network Builder concluído."
 
 echo "🔎 Verificando outputs..."
