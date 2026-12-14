@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -42,4 +42,4 @@ echo "🚀 Iniciando produtor de eventos..."
 echo "   (Ctrl+C para parar o streaming)"
 echo
 
-uv run python -m src.gold.streaming.producer_events
+uv run python -m src.streaming.producer_events
