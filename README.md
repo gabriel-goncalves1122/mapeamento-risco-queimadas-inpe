@@ -32,11 +32,11 @@ Cada módulo do código-fonte possui documentação técnica detalhada co-locali
 | Ciclo | Etapas | Módulos e Especificações Co-localizadas |
 | :--- | :-: | :--- |
 | **Ciclo 0 — Núcleo e Contratos** | `01` | • [`01. src/core/README.md`](src/core/README.md) (Constantes, `PipelineSettings`, Protocolos e Payloads Pydantic) |
-| **Ciclo 1 — Camada Bronze** | `02`–`04` | • [`02. src/bronze/README.md`](src/bronze/README.md) (Extratores `AneelArcGisExtractor` e `InpeQueimadasExtractor`)<br>• [`03. src/bronze/FONTES_E_APIS.md`](src/bronze/FONTES_E_APIS.md) (Endpoints, parâmetros HTTP e particularidades das 6 fontes)<br>• [`04. src/bronze/DICIONARIO_DADOS.md`](src/bronze/DICIONARIO_DADOS.md) (Esquemas brutos originais) |
-| **Ciclo 2 — Camada Silver (Batch Dimensional)** | `05`–`09` | • [`05. src/silver/README.md`](src/silver/README.md) (Hub da Camada Silver)<br>• [`06. src/silver/utils/README.md`](src/silver/utils/README.md) (Funções puras de limpeza, chaves, geometria e `PathJsonCodec`)<br>• [`07. src/silver/etl/README.md`](src/silver/etl/README.md) (Pipelines ETL das 7 dimensões em `EPSG:5880`)<br>• [`08. src/silver/DICIONARIO_DADOS.md`](src/silver/DICIONARIO_DADOS.md) (Dicionário físico das 7 dimensões CSV)<br>• [`09. src/silver/validators/README.md`](src/silver/validators/README.md) (Validadores de QA e catálogo dos 23 Lookups URI do Druid) |
-| **Ciclo 3 — Camada Silver (Motor Espacial e Índices)** | `10`–`11` | • [`10. src/silver/spatial/README.md`](src/silver/spatial/README.md) (`MotorEspacial`, `SpatialLayer` `STRtree` e `DistanceClassifier`)<br>• [`11. src/silver/streaming_processing/README.md`](src/silver/streaming_processing/README.md) (`transformar_foco`, `extractor.py` e equações de `calculators.py`) |
-| **Ciclo 4 — Camada Gold (Ciência e Streaming)** | `12`–`15` | • [`12. src/gold/README.md`](src/gold/README.md) (Hub da Camada Gold)<br>• [`13. src/gold/ARQUITETURA.md`](src/gold/ARQUITETURA.md) (Modelos `EventizadorIncendios` ST-DBSCAN e `SINNetworkCentralityModel` NetworkX)<br>• [`14. src/gold/streaming/README.md`](src/gold/streaming/README.md) (`KafkaStreamClient`, `StreamingAuditLogger` e produtores de streaming)<br>• [`15. src/gold/DICIONARIO_DADOS.md`](src/gold/DICIONARIO_DADOS.md) (Dicionário das tabelas fato `FATO_FOCOS` e `FATO_EVENTOS`) |
-| **Ciclo 5 — Orquestração, OLAP e CLI** | `16`–`18` | • [`16. src/orchestration/README.md`](src/orchestration/README.md) (Grafo de 12 Software-Defined Assets no Apache Dagster)<br>• [`17. infra/README.md`](infra/README.md) (Cluster Apache Druid 34.0, specs de ingestão, perfis de hardware e Superset)<br>• [`18. scripts/README.md`](scripts/README.md) (Scripts operacionais `01..05`, manutenção e suíte de benchmarks) |
+| **Ciclo 1 — Ingestão (Bronze)** | `02`–`04` | • [`02. src/ingestao/README.md`](src/ingestao/README.md) (Extratores `AneelArcGisExtractor` e `InpeQueimadasExtractor`)<br>• [`03. src/ingestao/FONTES_E_APIS.md`](src/ingestao/FONTES_E_APIS.md) (Endpoints, parâmetros HTTP e particularidades das 6 fontes)<br>• [`04. src/ingestao/DICIONARIO_DADOS.md`](src/ingestao/DICIONARIO_DADOS.md) (Esquemas brutos originais) |
+| **Ciclo 2 — Processamento (Batch Dimensional)** | `05`–`09` | • [`05. src/processamento/README.md`](src/processamento/README.md) (Hub de Processamento)<br>• [`06. src/processamento/utils/README.md`](src/processamento/utils/README.md) (Funções puras de limpeza, chaves, geometria e `PathJsonCodec`)<br>• [`07. src/processamento/etl/README.md`](src/processamento/etl/README.md) (Pipelines ETL das 7 dimensões em `EPSG:5880`)<br>• [`08. src/processamento/DICIONARIO_DADOS.md`](src/processamento/DICIONARIO_DADOS.md) (Dicionário físico das 7 dimensões CSV)<br>• [`09. src/processamento/validators/README.md`](src/processamento/validators/README.md) (Validadores de QA e catálogo dos 23 Lookups URI do Druid) |
+| **Ciclo 3 — Processamento (Motor Espacial e Índices)** | `10`–`11` | • [`10. src/processamento/spatial/README.md`](src/processamento/spatial/README.md) (`MotorEspacial`, `SpatialLayer` `STRtree` e `DistanceClassifier`)<br>• [`11. src/processamento/streaming_processing/README.md`](src/processamento/streaming_processing/README.md) (`transformar_foco`, `extractor.py` e equações de `calculators.py`) |
+| **Ciclo 4 — Modelagem e Streaming (Gold)** | `12`–`15` | • [`12. src/modelagem/README.md`](src/modelagem/README.md) (Modelos `EventizadorIncendios` ST-DBSCAN e `SINNetworkCentralityModel` NetworkX)<br>• [`13. src/streaming/README.md`](src/streaming/README.md) (`KafkaStreamClient`, `StreamingAuditLogger` e produtores de streaming) |
+| **Ciclo 5 — Orquestração, OLAP e CLI** | `16`–`18` | • [`16. src/orquestracao/README.md`](src/orquestracao/README.md) (Grafo de 12 Software-Defined Assets no Apache Dagster)<br>• [`17. infra/README.md`](infra/README.md) (Cluster Apache Druid 34.0, specs de ingestão, perfis de hardware e Superset)<br>• [`18. scripts/README.md`](scripts/README.md) (Scripts operacionais `01..05`, manutenção e suíte de benchmarks) |
 
 ### 1.3 Governança, Dicionários, Benchmarks e Produção Científica (`docs/`)
 - [**Índice Geral de Dicionários de Dados (`docs/data_dictionary/index.md`)**](docs/data_dictionary/index.md)
@@ -55,20 +55,20 @@ Todos os comandos Python do projeto devem ser executados por meio do gerenciador
 ### 2.1 Sincronização de Dependências e Testes Automatizados
 ```bash
 uv sync
-uv run pytest -v
+uv run python -m pytest -v
 ```
 
 ### 2.2 Execução Direta de Módulos (ETL, Grafos e Validação)
 ```bash
-# Geração paralela das 7 dimensões espaciais (Camada Silver)
-uv run python src/silver/etl/run_etl.py
+# Geração paralela das 7 dimensões espaciais (Processamento)
+uv run python src/processamento/etl/run_etl.py
 
-# Cálculo de Betweenness Centrality e Risco de Cascata no SIN (Camada Gold)
-uv run python src/gold/science/networkx/network_builder.py
+# Cálculo de Betweenness Centrality e Risco de Cascata no SIN (Modelagem)
+uv run python src/modelagem/networkx/network_builder.py
 
-# Validação de integridade primária e referencial das dimensões Silver
-uv run python src/silver/validators/dimension_integrity.py
-uv run python src/silver/validators/hospital_municipality_joins.py
+# Validação de integridade primária e referencial das dimensões
+uv run python src/processamento/validators/dimension_integrity.py
+uv run python src/processamento/validators/hospital_municipality_joins.py
 ```
 
 ### 2.3 Execução Sequencial da Stack Completa (`scripts/run/`)
@@ -82,7 +82,7 @@ uv run python src/silver/validators/hospital_municipality_joins.py
 
 ### 2.4 Orquestração via Apache Dagster
 ```bash
-uv run dagster dev -f src/orchestration/dagster/repo.py
+uv run dagster dev -f src/orquestracao/dagster/repo.py
 ```
 
 ### 2.5 Portas dos Serviços Locais
