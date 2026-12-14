@@ -19,7 +19,7 @@ from scipy.spatial import cKDTree
 
 from src.core.config.constants import DIMENSIONS_DIR
 from src.core.contracts.contracts import ExecutablePipelineStep
-from src.processamento.utils.geo_helpers import PathJsonCodec
+from src.processamento.utils.auxiliares_geo import PathJsonCodec
 
 logger = logging.getLogger(__name__)
 
