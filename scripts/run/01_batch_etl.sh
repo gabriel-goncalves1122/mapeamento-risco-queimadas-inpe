@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -8,7 +8,7 @@ echo "=================================================="
 echo "📦 Etapa 1: ETL Batch — Gerando Dimensões"
 echo "=================================================="
 
-uv run python src/silver/etl/run_etl.py
+uv run python src/processamento/etl/run_etl.py
 
 echo
 echo "🔎 Verificando CSVs gerados..."
