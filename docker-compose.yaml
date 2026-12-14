@@ -298,7 +298,7 @@ services:
     - -p
     - '3000'
     - -m
-    - src.orchestration.dagster.repo
+    - src.orquestracao.dagster.repo
     networks:
     - druid-net
     deploy:
