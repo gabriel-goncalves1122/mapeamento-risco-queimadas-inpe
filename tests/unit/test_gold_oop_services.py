@@ -15,13 +15,13 @@ import pandas as pd
 
 from src.core.contracts.contracts import ExecutablePipelineStep, StreamPublisherBase
 from src.core.config.settings import PipelineSettings
-from src.modelagem.dbscan.event_geometry_builder import EventGeometryBuilder
-from src.modelagem.dbscan.event_config import EventoConfig
+from src.modelagem.dbscan.construtor_geometria_evento import EventGeometryBuilder
+from src.modelagem.dbscan.config_evento import EventoConfig
 from src.modelagem.networkx.network_builder import SINNetworkCentralityModel
-from src.streaming.kafka_client import KafkaStreamClient
-from src.streaming.producer_events import ProdutorEventosStreaming
-from src.streaming.producer_focus import ProdutorFocosStreaming
-from src.streaming.streaming_audit_logger import StreamingAuditLogger
+from src.streaming.cliente_kafka import KafkaStreamClient
+from src.streaming.produtor_eventos import ProdutorEventosStreaming
+from src.streaming.produtor_focos import ProdutorFocosStreaming
+from src.streaming.auditoria_streaming import StreamingAuditLogger
 from src.orquestracao.dagster.repo import execute_pipeline_step
 
 
