@@ -2,13 +2,13 @@
 Ponto de entrada CLI para registro de Lookups URI no Apache Druid (`04_druid_lookups.py`).
 
 Ponto de entrada em `scripts/run/` para automações e esteiras CI/CD.
-A implementação de domínio reside em `src.processamento.lookups.druid_lookup_registrar`.
+A implementação de domínio reside em `src.processamento.lookups.registrador_druid`.
 """
 from __future__ import annotations
 
 import logging
 
-from src.processamento.lookups.druid_lookup_registrar import DruidLookupRegistrar
+from src.processamento.lookups.registrador_druid import DruidLookupRegistrar
 
 
 def main() -> int:
