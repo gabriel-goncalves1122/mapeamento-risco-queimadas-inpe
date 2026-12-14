@@ -18,17 +18,17 @@ import geopandas as gpd
 import pandas as pd
 from shapely.geometry import LineString, Point, Polygon
 
-from src.ingestao.extractors.ingestion_inpe import InpeQueimadasExtractor
+from src.ingestao.extratores.extrator_inpe import InpeQueimadasExtractor
 from src.core.contracts.contracts import StreamPublisherBase
-from src.core.domain.fire_event_payload import EventoFatoPayload
-from src.core.domain.fire_focus_payload import FocoFatoPayload
-from src.modelagem.dbscan.eventizer import EventizadorIncendios
-from src.modelagem.dbscan.event_config import EventoConfig
-from src.processamento.etl.dim_municipalities import ETLDimMunicipios
-from src.processamento.spatial import DistanceClassifier, MotorEspacial, SpatialLayer, SpatialLayerLoader, SpatialLayerSpec
-from src.processamento.streaming_processing.focus_processor import ProcessadorFocos
-from src.processamento.utils.path_json_codec import PathJsonCodec
-from src.processamento.validators.dimension_integrity import DimensionIntegrityValidator
+from src.core.domain.evento_fato_payload import EventoFatoPayload
+from src.core.domain.foco_fato_payload import FocoFatoPayload
+from src.modelagem.dbscan.eventizador import EventizadorIncendios
+from src.modelagem.dbscan.config_evento import EventoConfig
+from src.processamento.etl.dim_municipios import ETLDimMunicipios
+from src.processamento.espacial import DistanceClassifier, MotorEspacial, SpatialLayer, SpatialLayerLoader, SpatialLayerSpec
+from src.processamento.processamento_streaming.processador_focos import ProcessadorFocos
+from src.processamento.utils.codec_path_json import PathJsonCodec
+from src.processamento.validadores.integridade_dimensoes import DimensionIntegrityValidator
 
 
 class _InMemoryStreamPublisher(StreamPublisherBase):
