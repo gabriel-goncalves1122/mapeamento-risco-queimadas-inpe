@@ -5,7 +5,7 @@ Cada payload possui seu módulo dedicado segundo a regra "1 Classe Principal por
 - `FocoFatoPayload` em `src/core/domain/fire_focus_payload.py`
 - `EventoFatoPayload` em `src/core/domain/fire_event_payload.py`
 """
-from src.core.domain.fire_event_payload import EventoFatoPayload
-from src.core.domain.fire_focus_payload import FocoFatoPayload
+from src.core.domain.evento_fato_payload import EventoFatoPayload
+from src.core.domain.foco_fato_payload import FocoFatoPayload
 
 __all__ = ["EventoFatoPayload", "FocoFatoPayload"]
