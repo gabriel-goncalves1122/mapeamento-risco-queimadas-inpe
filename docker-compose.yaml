@@ -21,6 +21,9 @@ services:
       ZOOKEEPER_TICK_TIME: 2000
       KAFKA_HEAP_OPTS: -Xms128M -Xmx128M
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
     ports:
     - 22181:2181
     networks:
@@ -48,6 +51,9 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_HEAP_OPTS: -Xms256M -Xmx256M
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
     depends_on:
     - zookeeper-kafka
     networks:
@@ -59,7 +65,7 @@ services:
           memory: 512M
   postgres:
     container_name: postgres
-    image: postgres:latest
+    image: postgres:16
     ports:
     - 5432:5432
     volumes:
@@ -69,6 +75,9 @@ services:
       POSTGRES_USER: druid
       POSTGRES_DB: druid
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
     networks:
     - druid-net
     deploy:
@@ -84,8 +93,8 @@ services:
     volumes:
     - druid_shared:/opt/shared
     - coordinator_var:/opt/druid/var
-    - ./data/silver:/opt/data/silver
-    - ./data/gold:/opt/data/gold
+    - ./data/prata:/opt/data/silver
+    - ./data/ouro:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -98,6 +107,9 @@ services:
     environment:
       JAVA_OPTS: -Xms128m -Xmx256m -Duser.timezone=America/Sao_Paulo
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
     networks:
     - druid-net
     deploy:
@@ -112,8 +124,8 @@ services:
     volumes:
     - broker_var:/opt/druid/var
     - druid_shared:/opt/shared
-    - ./data/silver:/opt/data/silver
-    - ./data/gold:/opt/data/gold
+    - ./data/prata:/opt/data/silver
+    - ./data/ouro:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -135,6 +147,9 @@ services:
       druid_query_subquery_maxBytes: auto
       druid_server_http_maxSubqueryRows: 5000000
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
     networks:
     - druid-net
     cpus: ${DRUID_BROKER_CPUS:-1.0}
@@ -151,8 +166,8 @@ services:
     volumes:
     - druid_shared:/opt/shared
     - historical_var:/opt/druid/var
-    - ./data/silver:/opt/data/silver
-    - ./data/gold:/opt/data/gold
+    - ./data/prata:/opt/data/silver
+    - ./data/ouro:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -173,6 +188,9 @@ services:
       druid_processing_numMergeBuffers: ${DRUID_HISTORICAL_MERGE_BUFFERS:-1}
       druid_query_groupBy_maxOnDiskStorage: ${DRUID_HISTORICAL_GROUPBY_MAX_DISK:-1073741824}
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
     networks:
     - druid-net
     cpus: ${DRUID_HISTORICAL_CPUS:-1.0}
@@ -189,8 +207,8 @@ services:
     volumes:
     - druid_shared:/opt/shared
     - middle_var:/opt/druid/var
-    - ./data/silver:/opt/data/silver
-    - ./data/gold:/opt/data/gold
+    - ./data/prata:/opt/data/silver
+    - ./data/ouro:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -210,13 +228,16 @@ services:
       druid_indexer_fork_property_druid_processing_numMergeBuffers: 1
       druid_indexer_fork_property_druid_processing_buffer_sizeBytes: 33554432
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
     networks:
     - druid-net
     deploy:
       resources:
         limits:
-          cpus: '1.0'
-          memory: 1024M
+          cpus: '1.5'
+          memory: 1536M
   router:
     image: apache/druid:34.0.0
     container_name: router
@@ -224,8 +245,8 @@ services:
     volumes:
     - router_var:/opt/druid/var
     - druid_shared:/opt/shared
-    - ./data/silver:/opt/data/silver
-    - ./data/gold:/opt/data/gold
+    - ./data/prata:/opt/data/silver
+    - ./data/ouro:/opt/data/gold
     depends_on:
     - zookeeper-kafka
     - postgres
@@ -241,6 +262,9 @@ services:
     environment:
       JAVA_OPTS: -Xms128m -Xmx128m -Duser.timezone=America/Sao_Paulo
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
     networks:
     - druid-net
     deploy:
@@ -260,6 +284,9 @@ services:
     environment:
       SUPERSET_SECRET_KEY: minha-chave-secreta-ic-dataops-unifei
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
       SQLALCHEMY_DATABASE_URI: postgresql+psycopg2://druid:druid@postgres:5432/druid
       SUPERSET_WEBSERVER_TIMEOUT: 300
     depends_on:
@@ -286,6 +313,9 @@ services:
     environment:
       DAGSTER_HOME: /opt/dagster/dagster_home
       TZ: America/Sao_Paulo
+      druid_zk_service_host: zookeeper-kafka:2181
+      druid_storage_type: local
+      druid_storage_storageDirectory: /opt/shared/segments
       PYTHONPATH: /opt/dagster/app
     working_dir: /opt/dagster/app
     command:

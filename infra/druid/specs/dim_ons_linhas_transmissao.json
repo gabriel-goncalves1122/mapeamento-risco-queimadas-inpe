@@ -5,7 +5,7 @@
       "type": "index_parallel",
       "inputSource": {
         "type": "local",
-        "baseDir": "/opt/data/silver/dimensions",
+        "baseDir": "/opt/data/silver/dimensoes",
         "filter": "dim_ons_linhas_transmissao.csv"
       },
       "inputFormat": {

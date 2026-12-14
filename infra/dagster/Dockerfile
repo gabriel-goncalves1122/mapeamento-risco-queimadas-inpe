@@ -8,12 +8,11 @@ ENV DAGSTER_HOME=/opt/dagster/dagster_home \
 WORKDIR /opt/dagster/app
 
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen
+RUN uv sync --frozen && uv pip install dagster-webserver==1.13.9
 
-COPY pipelines ./pipelines
-COPY config ./config
+COPY src ./src
 RUN mkdir -p /opt/dagster/dagster_home
 
 EXPOSE 3000
 
-CMD ["uv", "run", "dagster", "dev", "-h", "0.0.0.0", "-p", "3000", "-m", "pipelines.orchestration.repo"]
+CMD ["uv", "run", "dagster", "dev", "-h", "0.0.0.0", "-p", "3000", "-f", "src/orquestracao/dagster/repo.py"]
