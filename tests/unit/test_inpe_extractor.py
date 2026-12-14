@@ -11,7 +11,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from src.ingestao.extractors.ingestion_inpe import InpeQueimadasExtractor
+from src.ingestao.extratores.extrator_inpe import (
+    InpeQueimadasExtractor,
+    gerar_competencias_mensais,
+)
 from src.core.contracts.contracts import ExecutablePipelineStep
 
 
@@ -87,3 +90,47 @@ def test_inpe_extractor_falha_http_lanca_excecao(tmp_path: Path) -> None:
     # Garante que nenhum arquivo parcial ou temporário permaneceu no disco
     assert list(tmp_path.glob("*.csv")) == []
     assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_gerar_competencias_mensais_intervalo() -> None:
+    """Valida geração pura de competências YYYYMM cruzando virada de ano."""
+    assert gerar_competencias_mensais("202411", "202502") == [
+        "202411",
+        "202412",
+        "202501",
+        "202502",
+    ]
+    assert gerar_competencias_mensais("202503", "202501") == []
+
+
+def test_inpe_extractor_periodo_pula_existentes_e_registra_proveniencia(tmp_path: Path) -> None:
+    """Garante idempotência para meses passados já baixados e gravação de proveniencia.jsonl."""
+    # Simula arquivo de janeiro/2024 já existente em disco
+    (tmp_path / "focos_mensal_br_202401.csv").write_text("header\n", encoding="utf-8")
+
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.iter_content.return_value = [b"DataHora,Latitude,Longitude\n"]
+
+    mock_client = MagicMock()
+    mock_client.get.return_value = mock_resp
+
+    extractor = InpeQueimadasExtractor(
+        output_dir=tmp_path,
+        modo="periodo",
+        data_ref="202401",
+        http_client=mock_client,
+    )
+
+    arquivos = extractor.extrair_periodo(inicio_ym="202401", fim_ym="202402", pular_existentes=True)
+
+    assert [a.name for a in arquivos] == [
+        "focos_mensal_br_202401.csv",
+        "focos_mensal_br_202402.csv",
+    ]
+    # Apenas 202402 deve ter sido baixado via HTTP
+    mock_client.get.assert_called_once()
+    assert (tmp_path / "proveniencia.jsonl").exists()
+    prov_lines = (tmp_path / "proveniencia.jsonl").read_text(encoding="utf-8").strip().splitlines()
+    assert len(prov_lines) == 1
+    assert "focos_mensal_br_202402.csv" in prov_lines[0]
