@@ -112,7 +112,8 @@ def clusterizar_janela_dbscan(
     trabalho["cluster_evento"] = DBSCAN(
         eps=eps_km,
         min_samples=min_samples,
-        n_jobs=1,
+        algorithm="kd_tree",
+        n_jobs=-1,
     ).fit_predict(matriz)
     return trabalho
 

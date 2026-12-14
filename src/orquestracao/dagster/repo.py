@@ -133,7 +133,7 @@ def network_centrality_model(context: AssetExecutionContext) -> Any:
     return execute_pipeline_step(context, SINNetworkCentralityModel())
 
 
-@asset(group_name="science_models", compute_kind="scikit-learn")
+@asset(deps=[fato_inpe_focos], group_name="science_models", compute_kind="scikit-learn")
 def st_dbscan_fire_events(context: AssetExecutionContext) -> Any:
     """Agrupa focos isolados em Eventos Dinâmicos de Incêndio (Convex Hull ST-DBSCAN)."""
     return execute_pipeline_step(context, EventizadorIncendios())

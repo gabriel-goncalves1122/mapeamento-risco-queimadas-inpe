@@ -276,7 +276,12 @@ class ETLDimHospitais(BaseETL):
             raise FileNotFoundError(f"Erro ao ler arquivos do CNES: {exc}") from exc
 
         for col in ("CO_CNES", "CO_MUNICIPIO_GESTOR", "TP_UNIDADE"):
-            df[col] = df[col].apply(limpar_codigo)
+            if col == "CO_CNES":
+                df[col] = df[col].fillna("NAO INFORMADO").astype(str).str.strip()
+            else:
+                unicos = df[col].unique()
+                mapa = {v: limpar_codigo(v) for v in unicos}
+                df[col] = df[col].map(mapa)
 
         df = _normalizar_coordenadas_dataframe(df)
 
@@ -334,8 +339,9 @@ class ETLDimHospitais(BaseETL):
         lon_str = gdf.geometry.x.round(6).astype(str)
         lat_str = gdf.geometry.y.round(6).astype(str)
         gdf["path_json"] = "[[" + lon_str + ", " + lat_str + "]]"
-        gdf["codigo_ibge_cnes"] = gdf["CO_MUNICIPIO_GESTOR"].apply(normalizar_codigo_ibge)
-        gdf["codigo_cnes"] = gdf["CO_CNES"].apply(normalizar_codigo_cnes)
+        mapa_ibge = {v: normalizar_codigo_ibge(v) for v in gdf["CO_MUNICIPIO_GESTOR"].unique()}
+        gdf["codigo_ibge_cnes"] = gdf["CO_MUNICIPIO_GESTOR"].map(mapa_ibge)
+        gdf["codigo_cnes"] = gdf["CO_CNES"].astype(str).str.replace(r"\D", "", regex=True).replace("", "NAO INFORMADO")
 
         gdf = self._adicionar_municipio_espacial(gdf)
         gdf = self._adicionar_terra_indigena_proxima(gdf)

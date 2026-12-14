@@ -54,6 +54,12 @@ class SINNetworkCentralityModel(ExecutablePipelineStep):
         )
 
     def _carregar_tabelas(self) -> tuple[pd.DataFrame, pd.DataFrame]:
+        sub_pq = self.subestacoes_csv.with_suffix(".parquet")
+        lin_pq = self.linhas_csv.with_suffix(".parquet")
+
+        if sub_pq.exists() and lin_pq.exists():
+            return pd.read_parquet(sub_pq), pd.read_parquet(lin_pq)
+
         if not self.subestacoes_csv.exists() or not self.linhas_csv.exists():
             raise FileNotFoundError(
                 f"Dimensões ONS não encontradas em '{self.subestacoes_csv}' ou '{self.linhas_csv}'"

@@ -135,13 +135,26 @@ class ProdutorEventosStreaming(ExecutablePipelineStep):
 
         with StreamingAuditLogger(debug_jsonl, progress_jsonl, progress_csv) as audit_log, kafka_client:
             try:
-                leitor_csv = pd.read_csv(
-                    raw_focos,
-                    chunksize=chunk_size,
-                    dtype=str,
-                    encoding=csv_encoding,
-                    usecols=EventizadorIncendios.COLUNAS_BRUTAS,
-                )
+                from pathlib import Path
+                import pyarrow.parquet as pq
+                from src.core.config.constants import PRATA_DIR
+
+                parquet_prata = PRATA_DIR / "focos" / "fato_inpe_focos.parquet"
+                if parquet_prata.exists():
+                    logger.info("Lendo focos limpos de %s (chunks de %d).", parquet_prata, chunk_size)
+                    pf = pq.ParquetFile(parquet_prata)
+                    leitor_csv = (
+                        batch.to_pandas()
+                        for batch in pf.iter_batches(batch_size=chunk_size, columns=EventizadorIncendios.COLUNAS_BRUTAS)
+                    )
+                else:
+                    leitor_csv = pd.read_csv(
+                        raw_focos,
+                        chunksize=chunk_size,
+                        dtype=str,
+                        encoding=csv_encoding,
+                        usecols=EventizadorIncendios.COLUNAS_BRUTAS,
+                    )
 
                 for numero_chunk, chunk in enumerate(leitor_csv, start=1):
                     total_lido += len(chunk)
@@ -198,6 +211,15 @@ class ProdutorEventosStreaming(ExecutablePipelineStep):
                         "janela_atual": janela_atual,
                     }
                     audit_log.registrar_progresso(registro)
+                    logger.info(
+                        "Chunk %d | Lidas: %s | Válidas: %s | Focos: %s | Eventos: %s | %.1f ev/s",
+                        numero_chunk,
+                        f"{total_lido:,}",
+                        f"{total_validos:,}",
+                        f"{total_focos_enviados:,}",
+                        f"{total_eventos:,}",
+                        taxa,
+                    )
 
                     if limite_teste and total_lido >= limite_teste:
                         logger.info("Limite de teste atingido: %s linhas.", limite_teste)

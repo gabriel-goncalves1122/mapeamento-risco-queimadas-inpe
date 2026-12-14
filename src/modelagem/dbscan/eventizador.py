@@ -17,7 +17,7 @@ import polars as pl
 from shapely.geometry import Point
 
 from src.core.config import settings
-from src.core.config.constants import NOT_INFORMED
+from src.core.config.constants import NOT_INFORMED, OURO_DIR, PRATA_DIR
 from src.core.contracts.contracts import ExecutablePipelineStep, SpatialEngineProtocol
 from src.core.domain.evento_fato_payload import EventoFatoPayload
 from src.modelagem.dbscan.agregacoes_evento import (
@@ -256,7 +256,10 @@ class EventizadorIncendios(ExecutablePipelineStep):
             return []
 
         coords_df = grupo[["latitude", "longitude"]].drop_duplicates()
-        pares = [(float(foco.latitude), float(foco.longitude)) for foco in coords_df.itertuples(index=False)]
+        pares = [
+            (float(lat), float(lon))
+            for lat, lon in zip(coords_df["latitude"].tolist(), coords_df["longitude"].tolist())
+        ]
 
         if hasattr(self.motor, "intersecoes_camada"):
             return self.motor.intersecoes_camada(nome_camada, pares)
@@ -272,8 +275,30 @@ class EventizadorIncendios(ExecutablePipelineStep):
                 codigos.append(str(codigo))
         return codigos
 
-    def _run(self, raw_focos_path: str | None = None, nrows: int = 5000) -> list[dict[str, Any]]:
-        """Executa clusterização em lote de amostra quando acionado pelo Dagster ou CLI."""
+    def _run(
+        self,
+        raw_focos_path: str | None = None,
+        nrows: int = 5000,
+        salvar_parquet: bool = False,
+    ) -> list[dict[str, Any]]:
+        """Executa clusterização em lote lendo preferencialmente `fato_inpe_focos.parquet` (Prata)."""
+        parquet_prata = PRATA_DIR / "focos" / "fato_inpe_focos.parquet"
+        if raw_focos_path is None and parquet_prata.exists():
+            lf = pl.scan_parquet(parquet_prata)
+            if nrows is not None:
+                lf = lf.head(nrows)
+            colunas_disponiveis = [c for c in self.COLUNAS_BRUTAS if c in lf.collect_schema().names()]
+            df_amostra = lf.select(colunas_disponiveis).collect().to_pandas()
+            eventos = self.eventizar_focos(df_amostra)
+            if salvar_parquet and eventos:
+                destino = OURO_DIR / "fatos" / "fato_eventos_incendio.parquet"
+                destino.parent.mkdir(parents=True, exist_ok=True)
+                tmp = destino.with_suffix(".parquet.tmp")
+                pl.DataFrame(eventos).write_parquet(tmp, compression="snappy")
+                tmp.replace(destino)
+                logger.info("Eventos Ouro salvos em %s (%d eventos).", destino, len(eventos))
+            return eventos
+
         caminho = raw_focos_path or settings.RAW_FOCOS
         if not os.path.exists(caminho):
             logger.warning("Arquivo de focos não encontrado para eventização batch: %s", caminho)

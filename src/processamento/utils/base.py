@@ -89,7 +89,13 @@ class BaseETL(ExecutablePipelineStep):
             return None
 
         try:
-            self._csv_saver(df_final, self.output_path)
+            out_path = Path(self.output_path)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            if out_path.suffix.lower() == ".parquet":
+                df_final.to_parquet(out_path, index=False, compression="snappy")
+            else:
+                self._csv_saver(df_final, self.output_path)
+                df_final.to_parquet(out_path.with_suffix(".parquet"), index=False, compression="snappy")
             logger.info(
                 "Pipeline concluído com sucesso. Salvo em: %s (%s registros)",
                 self.output_path,
@@ -97,5 +103,5 @@ class BaseETL(ExecutablePipelineStep):
             )
             return df_final
         except Exception as exc:
-            logger.warning("Erro ao salvar arquivo CSV: %s", exc)
+            logger.warning("Erro ao salvar arquivo de saída: %s", exc)
             return None

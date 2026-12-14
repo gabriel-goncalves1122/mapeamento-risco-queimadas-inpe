@@ -40,7 +40,7 @@ class PipelineSettings:
     dim_dir: str = str(constants.DIMENSIONS_DIR)
 
     # Ingestão de focos brutos do INPE
-    raw_focos: str = os.path.join(str(constants.INPE_DIR), "focos_incendio_brutos.csv")
+    raw_focos: str = os.path.join(str(constants.INPE_DIR), "focos_mensal_br_202612.csv")
     csv_encoding: str = "utf-8"
     chunk_size_focos: int = 10000
     limite_linhas_teste: int | None = None
@@ -88,11 +88,11 @@ class PipelineSettings:
         source = env if env is not None else os.environ
         data_dir = source.get("DATA_DIR", str(constants.DATA_DIR))
         bronze_dir = source.get("BRONZE_DIR", os.path.join(data_dir, "bronze"))
-        silver_dir = source.get("SILVER_DIR", os.path.join(data_dir, "silver"))
+        silver_dir = source.get("SILVER_DIR", os.path.join(data_dir, "prata"))
         gold_dir = source.get("GOLD_DIR", os.path.join(data_dir, "gold"))
         inpe_dir = os.path.join(bronze_dir, "inpe")
         ibge_dir = os.path.join(bronze_dir, "ibge")
-        dim_dir = os.path.join(silver_dir, "dimensions")
+        dim_dir = os.path.join(silver_dir, "dimensoes")
 
         return cls(
             bronze_dir=bronze_dir,
@@ -101,7 +101,7 @@ class PipelineSettings:
             inpe_dir=inpe_dir,
             ibge_dir=ibge_dir,
             dim_dir=dim_dir,
-            raw_focos=source.get("RAW_FOCOS", os.path.join(inpe_dir, "focos_incendio_brutos.csv")),
+            raw_focos=source.get("RAW_FOCOS", os.path.join(inpe_dir, "focos_mensal_br_202612.csv")),
             csv_encoding=source.get("CSV_ENCODING", "utf-8"),
             chunk_size_focos=int(source.get("CHUNK_SIZE_FOCOS", "10000")),
             limite_linhas_teste=_parse_optional_int(source.get("LIMITE_LINHAS_TESTE", "")),
