@@ -1,7 +1,7 @@
 ﻿import json
 
 from src.core.config.constants import NOT_INFORMED
-from src.processamento.streaming_processing.focus_processor import ProcessadorFocos
+from src.processamento.processamento_streaming.processador_focos import ProcessadorFocos
 
 
 class MotorFake:
