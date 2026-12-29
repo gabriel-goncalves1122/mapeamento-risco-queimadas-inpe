@@ -1,7 +1,7 @@
 # ADR 001: Layout Semântico Desacoplado no Monorepo Python
 
 * **Status:** Aprovado
-* **Data:** 2026-11-03
+* **Data:** 2026-11-03 *(atualizado em 2026-12-29 para o layout sequencial PT-BR)*
 * **Decisores:** Engenharia de Dados CCO-DataOps
 
 ---
@@ -21,27 +21,35 @@ Essa distribuição gerava ambiguidades de importação (`ModuleNotFoundError`),
 
 ## 2. Decisão
 
-Adotamos a padronização **Semantic Root-Clean Layout** para o monorepo Python:
+Adotamos a padronização **Semantic Root-Clean Layout** em **fluxo sequencial PT-BR** para o monorepo Python:
 
 1. **Raiz Única de Aplicação (`src/`)**:
    - Todo código Python executável de negócio reside sob `src/`.
-   - Divisão semântica por camadas Medallion: `src/core/` (contratos e configurações), `src/bronze/` (ingestão bruta), `src/silver/` (dimensões conformadas), `src/gold/` (ciência e streaming) e `src/orchestration/` (DAG de assets Dagster).
-2. **Co-locação de Testes e Dados Locais**:
-   - Cada camada abriga seus testes unitários em `src/<camada>/tests/` e dados locais em `src/<camada>/data/`.
+   - Divisão sequencial por responsabilidade (sem misturar nomes físicos de armazenamento em `src/`):
+     - `src/core/` (contratos, schemas Pydantic e configurações);
+     - `src/ingestao/` (Etapa 1 — extratores HTTP/API para a Bronze);
+     - `src/processamento/` (Etapa 2 — `etl/`, `espacial/`, `lookups/`, `processamento_streaming/`, `validadores/`, `utils/`);
+     - `src/modelagem/` (Etapa 3 — ST-DBSCAN e centralidade NetworkX);
+     - `src/streaming/` (Etapa 4 — cliente Kafka e produtores);
+     - `src/orquestracao/` (Etapa 5 — assets e jobs Dagster);
+     - `src/eda/` (análises exploratórias).
+2. **Desacoplamento de Dados e Testes na Raiz**:
+   - Armazenamento físico Medalhão exclusivamente em `data/` (`data/bronze/`, `data/prata/`, `data/ouro/`), fora de `src/`.
+   - Suíte unificada de testes na raiz em `tests/` (`tests/unit/` e `tests/integration/`).
 3. **Isolamento de Infraestrutura e Ferramental**:
-   - Serviços conteinerizados migraram para `infra/` (`infra/druid/`, `infra/superset/`).
-   - Scripts de linha de comando foram reorganizados por finalidade em `scripts/run/`, `scripts/benchmarks/`, `scripts/maintenance/` e `scripts/setup/`.
+   - Serviços conteinerizados em `infra/` (`infra/druid/`, `infra/superset/`, `infra/dagster/`).
+   - Scripts de linha de comando em `scripts/run/`, `scripts/benchmarks/`, `scripts/maintenance/` e `scripts/setup/`.
 4. **Convenção Explícita de Importação**:
-   - Proibição de imports relativos ambíguos. Todos os módulos utilizam imports absolutos iniciados pelo pacote raiz: `from src.core...`, `from src.silver...`, `from src.gold...`.
+   - Todos os módulos utilizam imports absolutos iniciados pelo pacote raiz: `from src.core...`, `from src.ingestao...`, `from src.processamento...`, `from src.modelagem...`, `from src.streaming...`.
 
 ---
 
 ## 3. Consequências
 
 ### Positivas
-* **Previsibilidade e Legibilidade**: Clareza imediata sobre a responsabilidade de cada diretório.
-* **Descoberta Determinística de Testes**: O `pytest` varre caminhos modulares (`testpaths = src/core/tests, src/bronze/tests, ...`) sem colisões de nomes de arquivos.
+* **Previsibilidade e Legibilidade**: Clareza imediata sobre o fluxo do pipeline apenas pela árvore de diretórios.
+* **Descoberta Determinística de Testes**: O `pytest` varre `tests/` na raiz sem colisões de nomes.
 * **Compatibilidade com Astral `uv`**: Resolução uniforme de pacotes tanto em desenvolvimento local quanto em contêineres Docker.
 
 ### Negativas / Trade-offs
-* Necessidade de ajustar caminhos montados em volumes do Docker Compose (`./data/silver` e `./data/gold`).
+* Volumes do Docker Compose mapeiam `./data/prata:/opt/data/silver` e `./data/ouro:/opt/data/gold` para manter compatibilidade com os *specs* existentes do Druid.
