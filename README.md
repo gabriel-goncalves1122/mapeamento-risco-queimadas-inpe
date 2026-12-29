@@ -1,96 +1,151 @@
-# CCO DataOps (SIRDA): Sistema de Inteligência e Resposta a Desastres Ambientais
+# CCO DataOps / SIRDA — Sistema de Inteligência e Resposta a Desastres Ambientais
 
-![Version](https://img.shields.io/badge/version-v2.0.0-success?style=flat-square)
+![Version](https://img.shields.io/badge/version-v2.0-success?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white&style=flat-square)
+![uv](https://img.shields.io/badge/uv-Astral-purple?style=flat-square)
+![Polars](https://img.shields.io/badge/Polars-Vectorized-CD792C?style=flat-square)
 ![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-Streaming-black?logo=apachekafka&logoColor=white&style=flat-square)
-![Apache Druid](https://img.shields.io/badge/Apache_Druid-OLAP-cyan?logo=apache&logoColor=white&style=flat-square)
+![Apache Druid](https://img.shields.io/badge/Apache_Druid-34.0-cyan?logo=apache&logoColor=white&style=flat-square)
 ![Apache Superset](https://img.shields.io/badge/Apache_Superset-BI-red?logo=apache&logoColor=white&style=flat-square)
 ![Dagster](https://img.shields.io/badge/Dagster-Orchestration-blue?style=flat-square)
 
-O **CCO DataOps (SIRDA)** é uma plataforma de engenharia e ciência de dados em streaming e OLAP projetada para monitoramento de queimadas e avaliação de risco sobre infraestruturas críticas nacionais: **Sistema Interligado Nacional (ONS/ANEEL)**, **Terras Indígenas (FUNAI)**, **Rodovias Federais (DNIT)** e **Rede Hospitalar (CNES/DATASUS)**.
+Plataforma de **Engenharia e Ciência de Dados** em lote e *streaming* para monitoramento de queimadas no Brasil e avaliação de risco sobre infraestruturas críticas: **Sistema Interligado Nacional (ONS/ANEEL)**, **Terras Indígenas (FUNAI)**, **Rodovias Federais (DNIT)** e **Rede Hospitalar (CNES/DATASUS)** — agora em evolução para o **SIRDA 2.0 (TCC UNIFEI)** com dados meteorológicos de **ventos (INMET e NASA POWER)**, indexação hexagonal **Uber H3**, **DuckDB** e **RAG / FastMCP**.
 
-O sistema estrutura-se sob a arquitetura **Medallion (Bronze, Silver, Gold)** com modelagem dimensional **Snowflake**, separação entre **Núcleo Funcional e Casca Orientada a Objetos (FCIS / SOLID)**, orquestração declarativa via **Apache Dagster**, ingestão contínua via **Apache Kafka**, armazenamento colunar no **Apache Druid 34.0** e visualização geoespacial no **Apache Superset**.
-
----
-
-## 1. Ordem de Leitura da Documentação Técnica
-
-A documentação segue o padrão **Hub & Spoke Descentralizado**. O portal central encontra-se em [**`docs/README.md`**](docs/README.md).
-
-### 1.1 Trilha de Arquitetura Geral (`docs/architecture/01..06`)
-Recomendada para leitura inicial na ordem cronológica de concepção e fluxo do sistema:
-1. [**01. Introdução, Proposta do Projeto e Fundamentação Teórica**](docs/architecture/01_introducao_e_proposta.md) — Definição do problema, os 4 eixos operacionais e referenciais de Consciência Situacional (Endsley, 1995) e DataOps (Ereth, 2018).
-2. [**02. Visão Geral da Arquitetura, Fluxo End-to-End e Engenharia Core**](docs/architecture/02_visao_geral_e_engenharia_core.md) — Fluxo Medallion completo, modelagem Snowflake, padrão FCIS/SOLID e contratos do núcleo (`src/core/`).
-3. [**03. Ciclo 1 — Camada Bronze: Aquisição Bruta e APIs Governamentais**](docs/architecture/03_camada_bronze_ingestao.md) — Coleta imutável dos 6 provedores oficiais (INPE, ANEEL, FUNAI, IBGE, DNIT, CNES).
-4. [**04. Ciclos 2 e 3 — Camada Silver: Dimensões, Limpeza e Motor Espacial**](docs/architecture/04_camada_silver_dimensoes_e_motor_espacial.md) — Sanitização funcional, reprojeção `EPSG:5880`, 7 dimensões CSV, 23 Lookups URI, `MotorEspacial` (`STRtree`) e índices matemáticos.
-5. [**05. Ciclo 4 — Camada Gold: Ciência de Dados (ST-DBSCAN e Grafos SIN) e Kafka**](docs/architecture/05_camada_gold_ciencia_e_streaming.md) — Centralidade de intermediação no SIN (`NetworkX`), clusterização espaço-temporal 3D em janelas fechadas e publicação Kafka Dual-Branch.
-6. [**06. Ciclo 5 — Orquestração Dagster, Motor OLAP Apache Druid e Operação**](docs/architecture/06_orquestracao_olap_e_operacao.md) — Grafo de 12 Software-Defined Assets, topologia de 5 nós do Druid 34.0, dashboards Superset e automação CLI.
-
-### 1.2 Trilha de Especificações Modulares por Ciclo (Etapas `01` a `18`)
-Cada módulo do código-fonte possui documentação técnica detalhada co-localizada, encadeada sequencialmente:
-
-| Ciclo | Etapas | Módulos e Especificações Co-localizadas |
-| :--- | :-: | :--- |
-| **Ciclo 0 — Núcleo e Contratos** | `01` | • [`01. src/core/README.md`](src/core/README.md) (Constantes, `PipelineSettings`, Protocolos e Payloads Pydantic) |
-| **Ciclo 1 — Ingestão (Bronze)** | `02`–`04` | • [`02. src/ingestao/README.md`](src/ingestao/README.md) (Extratores `AneelArcGisExtractor` e `InpeQueimadasExtractor`)<br>• [`03. src/ingestao/FONTES_E_APIS.md`](src/ingestao/FONTES_E_APIS.md) (Endpoints, parâmetros HTTP e particularidades das 6 fontes)<br>• [`04. src/ingestao/DICIONARIO_DADOS.md`](src/ingestao/DICIONARIO_DADOS.md) (Esquemas brutos originais) |
-| **Ciclo 2 — Processamento (Batch Dimensional)** | `05`–`09` | • [`05. src/processamento/README.md`](src/processamento/README.md) (Hub de Processamento)<br>• [`06. src/processamento/utils/README.md`](src/processamento/utils/README.md) (Funções puras de limpeza, chaves, geometria e `PathJsonCodec`)<br>• [`07. src/processamento/etl/README.md`](src/processamento/etl/README.md) (Pipelines ETL das 7 dimensões em `EPSG:5880`)<br>• [`08. src/processamento/DICIONARIO_DADOS.md`](src/processamento/DICIONARIO_DADOS.md) (Dicionário físico das 7 dimensões CSV)<br>• [`09. src/processamento/validators/README.md`](src/processamento/validadores/README.md) (Validadores de QA e catálogo dos 23 Lookups URI do Druid) |
-| **Ciclo 3 — Processamento (Motor Espacial e Índices)** | `10`–`11` | • [`10. src/processamento/spatial/README.md`](src/processamento/espacial/README.md) (`MotorEspacial`, `SpatialLayer` `STRtree` e `DistanceClassifier`)<br>• [`11. src/processamento/streaming_processing/README.md`](src/processamento/processamento_streaming/README.md) (`transformar_foco`, `extractor.py` e equações de `calculators.py`) |
-| **Ciclo 4 — Modelagem e Streaming (Gold)** | `12`–`15` | • [`12. src/modelagem/README.md`](docs/architecture/05_camada_gold_ciencia_e_streaming.md) (Modelos `EventizadorIncendios` ST-DBSCAN e `SINNetworkCentralityModel` NetworkX)<br>• [`13. src/streaming/README.md`](src/streaming/README.md) (`KafkaStreamClient`, `StreamingAuditLogger` e produtores de streaming) |
-| **Ciclo 5 — Orquestração, OLAP e CLI** | `16`–`18` | • [`16. src/orquestracao/README.md`](src/orquestracao/README.md) (Grafo de 12 Software-Defined Assets no Apache Dagster)<br>• [`17. infra/README.md`](infra/README.md) (Cluster Apache Druid 34.0, specs de ingestão, perfis de hardware e Superset)<br>• [`18. scripts/README.md`](scripts/README.md) (Scripts operacionais `01..05`, manutenção e suíte de benchmarks) |
-
-### 1.3 Governança, Dicionários, Benchmarks e Produção Científica (`docs/`)
-- [**Índice Geral de Dicionários de Dados (`docs/data_dictionary/index.md`)**](docs/data_dictionary/index.md)
-- [**Registros de Decisão de Arquitetura — ADRs 001 a 006 (`docs/adr/README.md`)**](docs/adr/README.md)
-- [**Contexto Territorial — TI Parque do Araguaia (`docs/domain/README.md`)**](docs/domain/README.md)
-- [**Especificações de Hardware, Docker e Dependências (`docs/technical_specs/README.md`)**](docs/technical_specs/README.md)
-- [**Avaliação de Desempenho e Capacidade do Druid (`docs/performance/README.md`)**](docs/performance/README.md)
-- [**Produção Científica — Relatório Final, Artigo SBC e Pôster (`docs/academic/README.md`)**](docs/academic/README.md)
+Projetada sob **Arquitetura Medalhão (`Bronze → Prata → Ouro`)**, modelagem dimensional **Snowflake** e padrão **Functional Core, Imperative/OO Shell (FCIS)**.
 
 ---
 
-## 2. Procedimentos de Execução Local
+## Arquitetura End-to-End
 
-Todos os comandos Python do projeto devem ser executados por meio do gerenciador de pacotes e ambientes virtuais `uv`.
+```mermaid
+flowchart LR
+    F["8 Fontes Oficiais\nINPE · ANEEL · FUNAI\nDNIT · CNES · IBGE\nINMET · NASA POWER"] --> B["Bronze (data/bronze/)\nDados brutos imutáveis\n+ proveniencia.jsonl"]
+    B --> P["Prata (data/prata/)\nPolars + GeoPandas (EPSG:5880)\nDimensões + Fatos Parquet"]
+    P --> O["Ouro (data/ouro/)\nST-DBSCAN + NetworkX SIN\n(Evolução: H3 · Elipses · RAG)"]
+    O --> K["Apache Kafka\nDual-Branch Streaming"]
+    K --> D["Apache Druid 34.0\nOLAP + 23 URI Lookups"]
+    D --> S["Apache Superset\nDashboards & Deck.gl"]
+    O -.-> DAG["Apache Dagster\nOrquestração Declarativa"]
+```
 
-### 2.1 Sincronização de Dependências e Testes Automatizados
+---
+
+## Fontes de Dados Integradas (`data/bronze/`)
+
+| Fonte | Domínio | Formato / Protocolo | Camada Prata Gerada |
+| :--- | :--- | :--- | :--- |
+| **INPE (BDQueimadas)** | Focos de calor e FRP (2024–presente) | CSV mensal via HTTP Dataserver | `data/prata/focos/fato_inpe_focos.parquet` |
+| **ANEEL / ONS (SIGEL)** | Linhas de transmissão, subestações e sistemas isolados | ArcGIS REST GeoJSON (paginado) | `dim_ons_*.parquet` / `.csv` |
+| **FUNAI** | Terras Indígenas homologadas e em estudo | GeoServer / GeoJSON | `dim_terras_indigenas.parquet` / `.csv` |
+| **DNIT** | Malha de rodovias federais (SNV) | Shapefile / GeoJSON | `dim_rodovias_federais.parquet` / `.csv` |
+| **CNES / DATASUS** | Hospitais e estabelecimentos de saúde | CSV relacional (`;`) | `dim_hospitais_cnes.parquet` / `.csv` |
+| **IBGE** | Malha municipal e coordenadas | API / Shapefile | `dim_municipios_coordenadas.parquet` / `.csv` |
+| **INMET** | Estações automáticas e séries horárias de vento/rajada (2024–2026) | JSON (`/estacoes/T`) + ZIP/CSV | `dim_estacoes_inmet.parquet`, `fato_vento_inmet.parquet` |
+| **NASA POWER** | Vento (`WS10M`/`WD10M`), umidade e temperatura em grade $0{,}5^\circ \times 0{,}625^\circ$ | REST JSON (sem token) | `fato_vento_nasa_power.parquet` |
+
+> **CRS:** Entradas, saídas e visualização (Deck.gl) em `EPSG:4326`; cálculos métricos de distância e área em `EPSG:5880` (`SIRGAS 2000 / Brazil Polyconic`).  
+> **Ventos:** Ambas as tabelas convertem direção meteorológica (*from*) para direção de propagação (*downwind*: $+180^\circ \bmod 360^\circ$).
+
+---
+
+## Estrutura do Repositório
+
+```text
+.
+├── src/
+│   ├── core/                # Constantes, settings, contratos OO e schemas Pydantic (Snowflake)
+│   ├── ingestao/            # Etapa 1 (Bronze): extratores HTTP/API (INPE, ANEEL, FUNAI, DNIT, CNES, IBGE, INMET, NASA POWER)
+│   ├── processamento/       # Etapa 2 (Prata): etl/, espacial/ (STRtree), lookups/, processamento_streaming/, validadores/, utils/
+│   ├── modelagem/           # Etapa 3 (Ouro): clusterização ST-DBSCAN (dbscan/) e centralidade SIN (networkx/)
+│   ├── streaming/           # Etapa 4: cliente Kafka e produtores de focos/eventos
+│   ├── orquestracao/        # Etapa 5: assets e jobs do Apache Dagster
+│   └── eda/                 # Scripts de análise exploratória dos dados INPE
+├── data/                    # Armazenamento físico Medalhão (bronze/, prata/, ouro/) — fora do Git
+├── infra/                   # Dockerfiles, specs/perfis Apache Druid e assets Apache Superset (.zip)
+├── scripts/                 # Scripts operacionais (run/00..05, maintenance/, benchmarks/, setup/)
+├── tests/                   # Suíte unificada (unit/ e integration/)
+└── docs/                    # Arquitetura, ADRs, dicionários, benchmarks, TCC e guia Medallion + RAG
+```
+
+---
+
+## Guia Rápido de Execução (`uv`)
+
+> Todas as execuções Python devem usar **Astral `uv`** (nunca `python`, `pip` ou `pytest` globais).
+
+### 1. Ambiente e Testes
 ```bash
 uv sync
-uv run python -m pytest -v
+uv run python -m pytest tests/unit -q
 ```
 
-### 2.2 Execução Direta de Módulos (ETL, Grafos e Validação)
+### 2. Pipeline Completo com Reset Docker (`Git Bash / MINGW64`)
 ```bash
-# Geração paralela das 7 dimensões espaciais (Processamento)
-uv run python src/processamento/etl/run_etl.py
-
-# Cálculo de Betweenness Centrality e Risco de Cascata no SIN (Modelagem)
-uv run python src/modelagem/networkx/network_builder.py
-
-# Validação de integridade primária e referencial das dimensões
-uv run python src/processamento/validators/dimension_integrity.py
-uv run python src/processamento/validators/hospital_municipality_joins.py
+docker compose down -v && \
+bash scripts/run/00_ingestao_bronze.sh && \
+bash scripts/run/01_etl_lote.sh && \
+bash scripts/run/02_modelos_ciencia.sh && \
+bash scripts/run/03_docker_kafka.sh && \
+bash scripts/run/04_druid_dimensoes.sh && \
+bash scripts/run/05_streaming_eventos.sh
 ```
+*(Para preservar a Bronze já baixada, remova a linha `00_ingestao_bronze.sh`.)*
 
-### 2.3 Execução Sequencial da Stack Completa (`scripts/run/`)
+### 3. Execução Individual de Módulos (Bronze → Prata → Ouro)
 ```bash
-# Execução ponta a ponta (ETL -> Grafos -> Docker/Kafka -> Druid Lookups/Batch -> Streaming)
-./scripts/run_all.sh
+# Dimensões territoriais/infraestrutura + QA e Fato INPE limpa
+uv run python -m src.processamento.etl.executar_etl
+uv run python -m src.processamento.etl.fato_inpe_focos
 
-# Inicialização e importação de dashboards no Apache Superset
-./scripts/bootstrap_stack.sh
+# Ventos (execuções independentes na Bronze e na Prata)
+uv run python -m src.ingestao.extratores.extrator_inmet
+uv run python -m src.ingestao.extratores.extrator_nasa_power
+uv run python -m src.processamento.etl.fato_vento_inmet
+uv run python -m src.processamento.etl.fato_vento_nasa_power
+
+# Modelagem: centralidade de rede SIN (NetworkX) e eventização ST-DBSCAN
+uv run python -m src.modelagem.networkx.network_builder
+uv run python -m src.modelagem.dbscan.eventizador
+
+# Validadores de integridade das dimensões
+uv run python -m src.processamento.validadores.integridade_dimensoes
+uv run python -m src.processamento.validadores.joins_hospital_municipio
 ```
 
-### 2.4 Orquestração via Apache Dagster
+### 4. Orquestração Dagster e Portas dos Serviços
 ```bash
 uv run dagster dev -f src/orquestracao/dagster/repo.py
 ```
 
-### 2.5 Portas dos Serviços Locais
-- **Apache Dagster UI**: `http://localhost:3000`
-- **Apache Druid Router / Console**: `http://localhost:8888`
-- **Apache Druid Broker (SQL Endpoint)**: `http://localhost:8082`
-- **Apache Superset**: `http://localhost:8088` (credenciais padrão: `admin` / `admin`)
+| Serviço | URL Local | Observação |
+| :--- | :--- | :--- |
+| **Apache Dagster UI** | `http://localhost:3000` | Grafo de assets e execuções |
+| **Apache Druid Router / Console** | `http://localhost:8888` | Console web, supervisors e API SQL |
+| **Apache Druid Broker (SQL)** | `http://localhost:8082` | Endpoint `/druid/v2/sql` |
+| **Apache Superset** | `http://localhost:8088` | Padrão: `admin` / `admin` |
 
 ---
 
-*Projeto desenvolvido por Gabriel Gonçalves Sampaio no âmbito de Iniciação Científica em Engenharia de Computação — Universidade Federal de Itajubá (UNIFEI).*
+## Mapa de Documentação
+
+### Núcleo Técnico e Arquitetura
+- **Portal Geral:** [`docs/README.md`](docs/README.md)
+- **Trilha de Arquitetura (`01..06`):** [`docs/architecture/index.md`](docs/architecture/index.md)
+- **Arquitetura Medallion + RAG / FastMCP:** [`docs/architecture/arquitetura_medallion_rag_e_ia.md`](docs/architecture/arquitetura_medallion_rag_e_ia.md)
+- **ADRs (Decisões de Arquitetura):** [`docs/adr/README.md`](docs/adr/README.md)
+- **Dicionários de Dados:** [`docs/data_dictionary/index.md`](docs/data_dictionary/index.md)
+- **Benchmarks e Capacidade Druid:** [`docs/performance/README.md`](docs/performance/README.md)
+- **Infraestrutura e Scripts:** [`infra/README.md`](infra/README.md) · [`scripts/README.md`](scripts/README.md)
+
+### Documentação por Módulo (`src/`)
+[`core`](src/core/README.md) · [`ingestao`](src/ingestao/README.md) ([fontes/APIs](src/ingestao/FONTES_E_APIS.md)) · [`processamento`](src/processamento/README.md) ([etl](src/processamento/etl/README.md), [espacial](src/processamento/espacial/README.md), [streaming_processing](src/processamento/processamento_streaming/README.md), [validadores](src/processamento/validadores/README.md), [utils](src/processamento/utils/README.md)) · [`streaming`](src/streaming/README.md) · [`orquestracao`](src/orquestracao/README.md)
+
+### Produção Científica & TCC (SIRDA 2.0)
+- **Portal Acadêmico (IC, Artigo SBC, Pôster):** [`docs/academic/README.md`](docs/academic/README.md)
+- **Portal do TCC / TFG:** [`docs/academic/tcc/README.md`](docs/academic/tcc/README.md)
+- **Corpus Normativo (Defesa Civil, MIF e ONS/ANEEL):** [`08_corpus_normativo_defesa_civil_e_ons.md`](docs/academic/tcc/propostas_evolucao/08_corpus_normativo_defesa_civil_e_ons.md)
+- **Catálogo Verificado de Ventos e Biomas:** [`09_fontes_ventos_e_biomas_brasil.md`](docs/academic/tcc/propostas_evolucao/09_fontes_ventos_e_biomas_brasil.md)
+
+---
+
+*Projeto desenvolvido por Gabriel Gonçalves Sampaio no âmbito de Iniciação Científica e Trabalho de Conclusão de Curso em Engenharia de Computação — Universidade Federal de Itajubá (UNIFEI).*
