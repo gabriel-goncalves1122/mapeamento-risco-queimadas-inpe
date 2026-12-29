@@ -1,4 +1,4 @@
-﻿"""
+"""
 Módulo de funções puras para extração de metadados semiestruturados do ONS.
 
 Implementa o padrão Functional Core: processamento sem estado de balões HTML

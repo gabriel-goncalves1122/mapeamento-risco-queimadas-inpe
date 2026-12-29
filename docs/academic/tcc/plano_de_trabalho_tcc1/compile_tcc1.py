@@ -34,8 +34,8 @@ def clean_intermediate_files(directory: Path, base_filename: str):
         if file_path.exists():
             try:
                 file_path.unlink()
-            except OSError:
-                pass
+            except OSError as exc:
+                print(f"[AVISO] Não foi possível remover {file_path.name}: {exc}")
 
 
 def compile_pdf() -> bool:

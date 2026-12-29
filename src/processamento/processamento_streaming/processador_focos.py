@@ -1,4 +1,4 @@
-﻿"""
+"""
 Processador enriquecedor de focos de incêndio (`ProcessadorFocos`).
 
 Orquestra a extração, o cálculo de índices contínuos e o cruzamento espacial via

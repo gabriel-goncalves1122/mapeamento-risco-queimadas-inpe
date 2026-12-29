@@ -5,55 +5,18 @@ Entrada esperada:
 data/results/performance/druid_capacity/<timestamp>/<scenario>/*.csv
 """
 import argparse
-import csv
-import json
 from pathlib import Path
 
+from scripts.benchmarks.capacity_io import (
+    load_config,
+    parse_float,
+    parse_int,
+    read_csv,
+    scenario_dirs,
+    write_csv,
+    write_markdown,
+)
 from scripts.benchmarks.capacity_metadata import DEFAULT_MATRIX_ROOT
-
-
-def read_csv(path):
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8", newline="") as fp:
-        return list(csv.DictReader(fp))
-
-
-def write_csv(path, rows, fieldnames):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as fp:
-        writer = csv.DictWriter(fp, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def parse_float(value, default=0.0):
-    try:
-        if value in (None, ""):
-            return default
-        return float(value)
-    except (TypeError, ValueError):
-        return default
-
-
-def parse_int(value, default=0):
-    try:
-        if value in (None, ""):
-            return default
-        return int(float(value))
-    except (TypeError, ValueError):
-        return default
-
-
-def scenario_dirs(matrix_dir):
-    return sorted(path for path in matrix_dir.iterdir() if path.is_dir())
-
-
-def load_config(scenario_dir):
-    path = scenario_dir / "config.json"
-    if not path.exists():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def build_capacity_comparison(matrix_dir):
@@ -161,43 +124,6 @@ def build_docker_peaks(matrix_dir):
     return output
 
 
-def write_markdown(matrix_dir, capacity_rows, docker_rows, cache_rows):
-    lines = [
-        "# Comparacao de Capacidade Druid",
-        "",
-        f"- Matrix dir: `{matrix_dir}`",
-        f"- Cenários: `{len(scenario_dirs(matrix_dir))}`",
-        "",
-        "## Capacidade por concorrencia",
-        "",
-        "| scenario | concurrency | qps | p95 ms | p99 ms | errors | saturated |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
-    ]
-    for row in capacity_rows:
-        lines.append(
-            "| {scenario} | {concurrency} | {qps} | {lat_p95_ms} | {lat_p99_ms} | {requests_erro} | {saturado} |".format(
-                **row
-            )
-        )
-
-    lines.extend(["", "## Picos Docker", "", "| scenario | container | cpu max % | mem max % |", "| --- | --- | ---: | ---: |"])
-    for row in docker_rows:
-        lines.append(
-            "| {scenario} | {container} | {cpu_max_percent} | {mem_max_percent} |".format(**row)
-        )
-
-    top_cache = cache_rows[:10]
-    lines.extend(["", "## Maiores ganhos warm-start por p95", "", "| scenario | query | ganho p95 % | cold p95 | warm p95 |", "| --- | --- | ---: | ---: | ---: |"])
-    for row in top_cache:
-        lines.append(
-            "| {capacity_scenario_dir} | {query_id} | {p95_gain_percent} | {cold_p95_ms} | {warm_p95_ms} |".format(
-                **row
-            )
-        )
-
-    (matrix_dir / "capacity_comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
 def consolidate(matrix_dir):
     capacity_rows = build_capacity_comparison(matrix_dir)
     hotspot_rows = build_query_hotspots(matrix_dir)
@@ -208,72 +134,35 @@ def consolidate(matrix_dir):
         matrix_dir / "capacity_comparison.csv",
         capacity_rows,
         [
-            "scenario",
-            "profile",
-            "concurrency",
-            "requests_total",
-            "requests_erro",
-            "error_rate_percent",
-            "qps",
-            "lat_avg_ms",
-            "lat_p50_ms",
-            "lat_p90_ms",
-            "lat_p95_ms",
-            "lat_p99_ms",
-            "lat_max_ms",
-            "bytes_retornados_total",
-            "saturado",
+            "scenario", "profile", "concurrency", "requests_total", "requests_erro",
+            "error_rate_percent", "qps", "lat_avg_ms", "lat_p50_ms", "lat_p90_ms",
+            "lat_p95_ms", "lat_p99_ms", "lat_max_ms", "bytes_retornados_total", "saturado",
         ],
     )
     write_csv(
         matrix_dir / "query_hotspots.csv",
         hotspot_rows,
         [
-            "scenario",
-            "profile",
-            "query_id",
-            "cache_mode",
-            "requests_total",
-            "requests_erro",
-            "error_rate_percent",
-            "lat_avg_ms",
-            "lat_p95_ms",
-            "lat_p99_ms",
-            "qps",
+            "scenario", "profile", "query_id", "cache_mode", "requests_total",
+            "requests_erro", "error_rate_percent", "lat_avg_ms", "lat_p95_ms", "lat_p99_ms", "qps",
         ],
     )
     write_csv(
         matrix_dir / "docker_peaks.csv",
         docker_rows,
         [
-            "scenario",
-            "container",
-            "samples",
-            "cpu_avg_percent",
-            "cpu_max_percent",
-            "mem_avg_percent",
-            "mem_max_percent",
+            "scenario", "container", "samples", "cpu_avg_percent",
+            "cpu_max_percent", "mem_avg_percent", "mem_max_percent",
         ],
     )
     write_csv(
         matrix_dir / "cache_gain_by_query.csv",
         cache_rows,
         [
-            "capacity_scenario_dir",
-            "profile",
-            "capacity_scenario",
-            "query_scenario",
-            "query_id",
-            "requests_cold",
-            "requests_warm",
-            "cold_avg_ms",
-            "warm_avg_ms",
-            "avg_gain_percent",
-            "cold_p95_ms",
-            "warm_p95_ms",
-            "p95_gain_percent",
-            "cold_error_rate_percent",
-            "warm_error_rate_percent",
+            "capacity_scenario_dir", "profile", "capacity_scenario", "query_scenario",
+            "query_id", "requests_cold", "requests_warm", "cold_avg_ms", "warm_avg_ms",
+            "avg_gain_percent", "cold_p95_ms", "warm_p95_ms", "p95_gain_percent",
+            "cold_error_rate_percent", "warm_error_rate_percent",
         ],
     )
     write_markdown(matrix_dir, capacity_rows, docker_rows, cache_rows)

@@ -1,6 +1,6 @@
 # Especificação Técnica: Validadores de Qualidade (QA) e Registro de Lookups no Apache Druid (`src/silver/validators/` e `src/silver/lookups/`)
 
-> **Trilha Modular — Etapa 09 de 18 (Ciclo 2.4 — Validadores de Qualidade e 23 Lookups URI (`src/silver/validators/`))**: [Anterior: Ciclo 2.3 — Dicionário de Dados Dimensional (`src/silver/`)](../DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`)](../spatial/README.md)
+> **Trilha Modular — Etapa 09 de 18 (Ciclo 2.4 — Validadores de Qualidade e 23 Lookups URI (`src/silver/validators/`))**: [Anterior: Ciclo 2.3 — Dicionário de Dados Dimensional (`src/silver/`)](../DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`)](../espacial/README.md)
 
 Este documento especifica os mecanismos de auditoria de integridade referencial das dimensões Snowflake (`src/silver/validators/`) e o protocolo de publicação dos mapas de chave-valor em memória (`cachedNamespace` via `file://`) no Apache Druid (`src/silver/lookups/`).
 
@@ -37,7 +37,7 @@ sequenceDiagram
 
 Ambos os validadores herdam de [`DataValidatorBase`](../../core/contracts/contracts.py) (`ExecutablePipelineStep`) e retornam uma instância imutável de `ValidationReport`.
 
-### 2.1 `DimensionIntegrityValidator` ([`dimension_integrity.py`](dimension_integrity.py))
+### 2.1 `DimensionIntegrityValidator` ([`dimension_integrity.py`](integridade_dimensoes.py))
 
 Audita simultaneamente as 7 tabelas de dimensão definidas no atributo de classe `DIMENSION_SPECS`:
 
@@ -60,7 +60,7 @@ Audita simultaneamente as 7 tabelas de dimensão definidas no atributo de classe
 
 ---
 
-### 2.2 `HospitalMunicipioJoinValidator` ([`hospital_municipality_joins.py`](hospital_municipality_joins.py))
+### 2.2 `HospitalMunicipioJoinValidator` ([`hospital_municipality_joins.py`](joins_hospital_municipio.py))
 
 Validador especializado na auditoria do relacionamento 1:N entre `dim_hospitais_cnes.csv` (550.882 estabelecimentos) e `dim_municipios_coordenadas.csv` (5.564 municípios):
 - Executa `pd.merge(..., on="codigo_ibge", how="outer", indicator=True)`.
@@ -69,7 +69,7 @@ Validador especializado na auditoria do relacionamento 1:N entre `dim_hospitais_
 
 ---
 
-## 3. Registrador de Lookups URI no Apache Druid ([`druid_lookup_registrar.py`](../lookups/druid_lookup_registrar.py))
+## 3. Registrador de Lookups URI no Apache Druid ([`druid_lookup_registrar.py`](../lookups/registrador_druid.py))
 
 Implementado pela classe `DruidLookupRegistrar(ExecutablePipelineStep[bool])`, automatiza a configuração do tier `__default` no serviço **Druid Coordinator** (`POST http://localhost:8081/druid/coordinator/v1/lookups/config`).
 
@@ -130,4 +130,4 @@ Caso o Druid Coordinator retorne erro contendo `"Not initialized"` na primeira r
 
 ---
 
-> **Trilha Modular — Etapa 09 de 18 (Ciclo 2.4 — Validadores de Qualidade e 23 Lookups URI (`src/silver/validators/`))**: [Anterior: Ciclo 2.3 — Dicionário de Dados Dimensional (`src/silver/`)](../DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`)](../spatial/README.md)
+> **Trilha Modular — Etapa 09 de 18 (Ciclo 2.4 — Validadores de Qualidade e 23 Lookups URI (`src/silver/validators/`))**: [Anterior: Ciclo 2.3 — Dicionário de Dados Dimensional (`src/silver/`)](../DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`)](../espacial/README.md)

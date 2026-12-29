@@ -1,4 +1,4 @@
-﻿"""
+"""
 Orquestrador orientado a objetos das dimensões espaciais (`DimensionETLOrchestrator`).
 
 Substitui o disparo acoplado de subprocessos por composição polimórfica sobre

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Pipeline ETL da Dimensão de Rodovias Federais (`ETLDimRodoviasFederais`).
 
 Processa a malha viária do DNIT, simplifica LineStrings redundantes, gera chaves

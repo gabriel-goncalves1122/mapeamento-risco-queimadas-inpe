@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes unitários do extrator de focos de queimada do INPE (`InpeQueimadasExtractor`).
 
 Valida a resolução de URLs, o download atômico em chunks e o tratamento de falhas HTTP

@@ -1,4 +1,4 @@
-﻿from unittest.mock import patch
+from unittest.mock import patch
 from src.core.config.constants import NOT_INFORMED
 
 # Importamos com patch para evitar que MotorEspacial tente ler arquivos estáticos (GeoJSON) gigantes.

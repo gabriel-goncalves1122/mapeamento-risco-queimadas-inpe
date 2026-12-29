@@ -1,4 +1,4 @@
-﻿"""
+"""
 Pipeline ETL da Dimensão de Subestações ONS (`ETLDimSubestacoes`).
 
 Extrai potência instalada (MW) e concessionária a partir do `PopupInfo` da ANEEL,

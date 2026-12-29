@@ -23,7 +23,7 @@ Os experimentos avaliam o comportamento do motor OLAP sob três perfis de aloca�
 | :--- | :--- | :--- |
 | **Campanha Consolidada (2026-08-18)** | [**`druid_capacity/20260818_212232/README.md`**](druid_capacity/20260818_212232/README.md) | Avaliação comparativa completa entre os perfis *Baseline* (`1 vCPU / 2 GB`), *Balanced* (`2 vCPUs / 4 GB`) e *Query-Heavy* (`4 vCPUs / 8 GB`). |
 | **Campanha Preliminar (2026-06-30)** | [**`druid_capacity/20260630_000802/README.md`**](druid_capacity/20260630_000802/README.md) | Ensaio inicial de caracterização de saturação dos serviços Broker e Historical. |
-| **Diretrizes de Análise (`agents.md`)** | [**`agents.md`**](agents.md) | Critérios metodológicos para interpretação estatística dos resultados e compilação de tabelas/figuras. |
+| **Diretrizes de Análise (`agents.md`)** | [**`agents.md`**](../../.agents/AGENTS.md) | Critérios metodológicos para interpretação estatística dos resultados e compilação de tabelas/figuras. |
 
 ---
 

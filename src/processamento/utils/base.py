@@ -1,4 +1,4 @@
-﻿"""
+"""
 Contrato base orientado a objetos para pipelines ETL de dimensões estáticas (`BaseETL`).
 
 Implementa o padrão Template Method sobre `ExecutablePipelineStep`, padronizando

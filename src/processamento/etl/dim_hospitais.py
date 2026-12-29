@@ -1,9 +1,9 @@
-﻿"""
+"""
 Pipeline ETL da Dimensão de Hospitais e Unidades de Saúde (`ETLDimHospitais`).
 
-Integra as tabelas brutas do CNES/DATASUS, corrige coordenadas invertidas no
-território brasileiro (com fast-path vetorizado), classifica capacidade assistencial
-e resolve FKs espaciais contra Municípios (IBGE) e Terras Indígenas (FUNAI) no padrão FCIS.
+Integra as tabelas brutas do CNES/DATASUS, delega taxonomia e reparo de
+coordenadas ao núcleo funcional (`hospitais_transformacoes.py`) e resolve FKs
+espaciais contra Municípios (IBGE) e Terras Indígenas (FUNAI) no padrão FCIS.
 """
 from __future__ import annotations
 
@@ -16,10 +16,6 @@ import pandas as pd
 import polars as pl
 
 from src.core.config.constants import (
-    BRAZIL_LAT_MAX,
-    BRAZIL_LAT_MIN,
-    BRAZIL_LON_MAX,
-    BRAZIL_LON_MIN,
     DATASUS_DIR,
     DIMENSIONS_DIR,
     EPSG_METRICO,
@@ -27,12 +23,22 @@ from src.core.config.constants import (
     IBGE_DIR,
     NOT_INFORMED,
 )
-from src.processamento.utils.base import BaseETL
-from src.processamento.utils.limpadores import limpar_serie_texto_druid, limpar_texto_druid
-from src.processamento.utils.auxiliares_geo import normalizar_par_coordenadas
-from src.processamento.utils.chaves import normalizar_codigo_cnes, normalizar_codigo_ibge
-from src.processamento.utils.dimensoes_espaciais import carregar_municipios_geo, carregar_terras_indigenas_geo
+from src.processamento.etl.hospitais_transformacoes import (
+    classificar_atendimento,
+    classificar_capacidade_saude,
+    classificar_categoria_unidade,
+    classificar_unidade_critica,
+    limpar_coord,
+    normalizar_coordenadas_dataframe,
+)
 from src.processamento.utils.auxiliares_texto import limpar_codigo
+from src.processamento.utils.base import BaseETL
+from src.processamento.utils.chaves import normalizar_codigo_ibge
+from src.processamento.utils.dimensoes_espaciais import (
+    carregar_municipios_geo,
+    carregar_terras_indigenas_geo,
+)
+from src.processamento.utils.limpadores import limpar_serie_texto_druid
 
 AUX_DIR = os.path.join(str(DATASUS_DIR), "cnes_aux")
 ARQUIVO_PRINCIPAL = "tbEstabelecimento202603.csv"
@@ -40,127 +46,8 @@ ARQUIVO_MUNICIPIOS = "tbMunicipio202603.csv"
 ARQUIVO_TIPO_UNIDADE = "tbTipoUnidade202603.csv"
 OUTPUT_CSV = os.path.join(str(DIMENSIONS_DIR), "dim_hospitais_cnes.csv")
 
-
-# ==============================================================================
-# NÚCLEO FUNCIONAL (Functional Core) - Funções puras de transformação e limpeza
-# ==============================================================================
-
-
-def limpar_coord(valor: object) -> float | None:
-    """Converte strings com vírgula ou números para float, tratando nulos com segurança."""
-    if pd.isna(valor):
-        return None
-    try:
-        return float(str(valor).strip().replace(",", "."))
-    except ValueError:
-        return None
-
-
-def classificar_categoria_unidade(codigo_tipo: object, tipo_unidade: object) -> str:
-    """Agrupa códigos TP_UNIDADE do CNES em categorias táticas de resposta a emergências."""
-    codigo = limpar_codigo(codigo_tipo)
-    tipo = limpar_texto_druid(tipo_unidade)
-    hospitais = {"05", "07", "15", "20", "21", "61", "62", "73"}
-    atencao_basica = {"01", "02", "71", "72"}
-    apoio_diagnostico = {"39", "67", "80"}
-    regulacao_gestao = {"64", "68", "76", "81", "82", "84"}
-    unidade_movel = {"32", "40", "42"}
-    vigilancia = {"50", "85", "83"}
-    consultorios = {"04", "22", "36", "77", "78", "79"}
-    farmacia = {"43"}
-
-    if codigo in hospitais or "HOSPITAL" in tipo or "PRONTO" in tipo:
-        return "HOSPITAL_URGENCIA_EMERGENCIA"
-    if codigo in atencao_basica:
-        return "ATENCAO_BASICA"
-    if codigo in apoio_diagnostico:
-        return "APOIO_DIAGNOSTICO_LABORATORIAL"
-    if codigo in regulacao_gestao:
-        return "REGULACAO_GESTAO"
-    if codigo in unidade_movel:
-        return "UNIDADE_MOVEL"
-    if codigo in vigilancia:
-        return "VIGILANCIA_IMUNIZACAO"
-    if codigo in consultorios:
-        return "CONSULTORIO_ESPECIALIDADE"
-    if codigo in farmacia:
-        return "FARMACIA"
-    if "SAUDE INDIGENA" in tipo:
-        return "SAUDE_INDIGENA"
-    return "OUTROS"
-
-
-def _is_24h(funciona_24h: str) -> bool:
-    return str(funciona_24h).strip().upper() in {"S", "SIM"}
-
-
-def classificar_unidade_critica(categoria: str, funciona_24h: str) -> str:
-    """Determina se o estabelecimento possui operação ininterrupta ou perfil crítico."""
-    if categoria in {"HOSPITAL_URGENCIA_EMERGENCIA", "UNIDADE_MOVEL", "SAUDE_INDIGENA"} or _is_24h(funciona_24h):
-        return "SIM"
-    return "NAO"
-
-
-def classificar_capacidade_saude(categoria: str, funciona_24h: str) -> str:
-    """Classifica o escalonamento da capacidade médica e de internação."""
-    if categoria == "HOSPITAL_URGENCIA_EMERGENCIA" and _is_24h(funciona_24h):
-        return "ALTA_CAPACIDADE"
-    if categoria == "HOSPITAL_URGENCIA_EMERGENCIA":
-        return "MEDIA_CAPACIDADE"
-    if categoria == "UNIDADE_MOVEL":
-        return "RESPOSTA_MOVEL"
-    if categoria == "SAUDE_INDIGENA":
-        return "SAUDE_INDIGENA"
-    if categoria == "ATENCAO_BASICA":
-        return "ATENCAO_LOCAL"
-    return "SUPORTE"
-
-
-def classificar_atendimento(categoria: str, funciona_24h: str) -> str:
-    """Padroniza a tipologia de atendimento para o dashboard analítico Superset."""
-    if _is_24h(funciona_24h) and categoria == "HOSPITAL_URGENCIA_EMERGENCIA":
-        return "CRITICO_24H"
-    if categoria == "HOSPITAL_URGENCIA_EMERGENCIA":
-        return "CRITICO"
-    if categoria == "UNIDADE_MOVEL":
-        return "MOBILIDADE_ASSISTENCIAL"
-    if categoria == "SAUDE_INDIGENA":
-        return "SAUDE_INDIGENA"
-    if categoria == "ATENCAO_BASICA":
-        return "ATENCAO_LOCAL"
-    return "SUPORTE"
-
-
-def _normalizar_coordenadas_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Converte e valida coordenadas em lote: aplica fast-path vetorizado para pontos
-    já válidos no Brasil e executa `normalizar_par_coordenadas` apenas nas exceções.
-    """
-    lat = pd.to_numeric(df["NU_LATITUDE"].astype("string").str.strip().str.replace(",", ".", regex=False), errors="coerce")
-    lon = pd.to_numeric(df["NU_LONGITUDE"].astype("string").str.strip().str.replace(",", ".", regex=False), errors="coerce")
-    df["latitude"] = lat
-    df["longitude"] = lon
-
-    fast_ok = (
-        lat.between(BRAZIL_LAT_MIN, BRAZIL_LAT_MAX)
-        & lon.between(BRAZIL_LON_MIN, BRAZIL_LON_MAX)
-        & ~((lat == 0.0) & (lon == 0.0))
-    )
-    precisa_reparo = ~fast_ok & lat.notna() & lon.notna()
-    if precisa_reparo.any():
-        reparadas = df.loc[precisa_reparo].apply(
-            lambda r: normalizar_par_coordenadas(r["latitude"], r["longitude"]),
-            axis=1,
-        )
-        df.loc[precisa_reparo, ["latitude", "longitude"]] = reparadas
-
-    df.loc[~fast_ok & ~precisa_reparo, ["latitude", "longitude"]] = np.nan
-    return df[df["latitude"].notna() & df["longitude"].notna()].copy()
-
-
-# ==============================================================================
-# CASCA ORIENTADA A OBJETOS (OO Shell) - Orquestração de I/O e Ciclo de Vida ETL
-# ==============================================================================
+# Alias de compatibilidade para callers/testes existentes
+_normalizar_coordenadas_dataframe = normalizar_coordenadas_dataframe
 
 
 class ETLDimHospitais(BaseETL):
@@ -275,15 +162,13 @@ class ETLDimHospitais(BaseETL):
         except FileNotFoundError as exc:
             raise FileNotFoundError(f"Erro ao ler arquivos do CNES: {exc}") from exc
 
-        for col in ("CO_CNES", "CO_MUNICIPIO_GESTOR", "TP_UNIDADE"):
-            if col == "CO_CNES":
-                df[col] = df[col].fillna("NAO INFORMADO").astype(str).str.strip()
-            else:
-                unicos = df[col].unique()
-                mapa = {v: limpar_codigo(v) for v in unicos}
-                df[col] = df[col].map(mapa)
+        df["CO_CNES"] = df["CO_CNES"].fillna("NAO INFORMADO").astype(str).str.strip()
+        for col in ("CO_MUNICIPIO_GESTOR", "TP_UNIDADE"):
+            unicos = df[col].unique()
+            mapa = {v: limpar_codigo(v) for v in unicos}
+            df[col] = df[col].map(mapa)
 
-        df = _normalizar_coordenadas_dataframe(df)
+        df = normalizar_coordenadas_dataframe(df)
 
         df_muni["CO_MUNICIPIO"] = df_muni["CO_MUNICIPIO"].apply(limpar_codigo)
         df_tipo["CO_TIPO_UNIDADE"] = df_tipo["CO_TIPO_UNIDADE"].apply(limpar_codigo)
@@ -319,7 +204,7 @@ class ETLDimHospitais(BaseETL):
         aberto_24h = gdf["TP_ESTAB_SEMPRE_ABERTO"].fillna("N").astype(str).str.strip().str.upper() == "S"
         gdf["funciona_24h"] = np.where(aberto_24h, "SIM", "NAO")
 
-        # Mapeia combinações únicas em O(U) em vez de .apply(axis=1) em centenas de milhares de linhas
+        # Mapeia combinações únicas em O(U) em vez de .apply(axis=1)
         pares_tipo = pd.MultiIndex.from_arrays([gdf["TP_UNIDADE"], gdf["DS_TIPO_UNIDADE"].fillna("")])
         mapa_cat = {par: classificar_categoria_unidade(par[0], par[1]) for par in pares_tipo.unique()}
         gdf["categoria_unidade"] = pares_tipo.map(mapa_cat).to_numpy()
@@ -361,6 +246,17 @@ class ETLDimHospitais(BaseETL):
 def executar() -> pd.DataFrame | None:
     """Ponto de entrada CLI e de orquestração."""
     return ETLDimHospitais().execute()
+
+
+__all__ = [
+    "ETLDimHospitais",
+    "classificar_atendimento",
+    "classificar_capacidade_saude",
+    "classificar_categoria_unidade",
+    "classificar_unidade_critica",
+    "executar",
+    "limpar_coord",
+]
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Produtor orientado a objetos da Fato de Focos de Incêndio (`ProdutorFocosStreaming`).
 
 Orquestra a leitura em chunks do CSV bruto do INPE, o enriquecimento via
@@ -137,7 +137,7 @@ class ProdutorFocosStreaming(ExecutablePipelineStep):
                     kafka_client.flush()
 
             except StopIteration:
-                pass
+                logger.debug("Fim da leitura do stream de focos.")
             except UnicodeDecodeError:
                 logger.error("Falha de encoding ao ler o CSV. Tente definir CSV_ENCODING=latin-1.")
             except FileNotFoundError:

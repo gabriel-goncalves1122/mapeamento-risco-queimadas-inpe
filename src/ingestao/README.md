@@ -40,7 +40,7 @@ flowchart TB
 
 ---
 
-## 2. Extrator Geoespacial ANEEL/ONS ([`ingestion_aneel.py`](extractors/ingestion_aneel.py))
+## 2. Extrator Geoespacial ANEEL/ONS ([`ingestion_aneel.py`](extratores/extrator_aneel.py))
 
 O módulo `ingestion_aneel.py` implementa a classe `AneelArcGisExtractor`, responsável por extrair as feições geográficas do Sistema Interligado Nacional (SIN) a partir do servidor Esri ArcGIS REST do SIGEL/ANEEL.
 
@@ -88,7 +88,7 @@ sequenceDiagram
 
 ---
 
-## 3. Extrator de Focos de Queimada do INPE ([`ingestion_inpe.py`](extractors/ingestion_inpe.py))
+## 3. Extrator de Focos de Queimada do INPE ([`ingestion_inpe.py`](extratores/extrator_inpe.py))
 
 O módulo `ingestion_inpe.py` implementa a classe `InpeQueimadasExtractor`, projetada para realizar o download de arquivos CSV de detecções termais do servidor de dados abertos COIDS/INPE com consumo constante de memória RAM e garantia de atomicidade em disco.
 

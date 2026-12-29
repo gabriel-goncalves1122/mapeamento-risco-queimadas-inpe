@@ -1,6 +1,6 @@
 # Especificação Técnica: Motor de Indexação e Consulta Espacial (`src/silver/spatial/`)
 
-> **Trilha Modular — Etapa 10 de 18 (Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`))**: [Anterior: Ciclo 2.4 — Validadores de Qualidade e 23 Lookups URI (`src/silver/validators/`)](../validators/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 3.2 — Enriquecimento e Índices Matemáticos (`src/silver/streaming_processing/`)](../streaming_processing/README.md)
+> **Trilha Modular — Etapa 10 de 18 (Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`))**: [Anterior: Ciclo 2.4 — Validadores de Qualidade e 23 Lookups URI (`src/silver/validators/`)](../validadores/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 3.2 — Enriquecimento e Índices Matemáticos (`src/silver/streaming_processing/`)](../processamento_streaming/README.md)
 
 O pacote `src/silver/spatial/` implementa o motor geoespacial em memória (`MotorEspacial`), responsável por resolver junções topológicas ponto-em-polígono (`intersects`) e consultas de vizinho mais próximo (`nearest`) com cálculo de distância euclidiana exata na projeção métrica **SIRGAS 2000 / Brazil Polyconic (`EPSG:5880`)**.
 
@@ -122,7 +122,7 @@ sequenceDiagram
 
 ## 3. Especificação Declarativa das 7 Camadas (`SpatialLayerCatalog.default_specs`)
 
-Definidas em [`spatial_layer_catalog.py`](spatial_layer_catalog.py), as 7 instâncias de [`SpatialLayerSpec`](spatial_layer_spec.py) configuram o comportamento de cada dimensão no motor:
+Definidas em [`spatial_layer_catalog.py`](catalogo_camadas.py), as 7 instâncias de [`SpatialLayerSpec`](especificacao_camada.py) configuram o comportamento de cada dimensão no motor:
 
 | Chave da Camada | CSV Fonte (`settings`) | `col_id` (PK) | `prefixo` | `tipo_geometria` | `projetar_metrico` | `output_id_key` | Atributos Mapeados (`atributos_map`) |
 |:---|:---|:---|:---|:---:|:---:|:---|:---|
@@ -151,4 +151,4 @@ Definidas em [`spatial_layer_catalog.py`](spatial_layer_catalog.py), as 7 instâ
 
 ---
 
-> **Trilha Modular — Etapa 10 de 18 (Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`))**: [Anterior: Ciclo 2.4 — Validadores de Qualidade e 23 Lookups URI (`src/silver/validators/`)](../validators/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 3.2 — Enriquecimento e Índices Matemáticos (`src/silver/streaming_processing/`)](../streaming_processing/README.md)
+> **Trilha Modular — Etapa 10 de 18 (Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`))**: [Anterior: Ciclo 2.4 — Validadores de Qualidade e 23 Lookups URI (`src/silver/validators/`)](../validadores/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 3.2 — Enriquecimento e Índices Matemáticos (`src/silver/streaming_processing/`)](../processamento_streaming/README.md)

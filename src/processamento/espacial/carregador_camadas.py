@@ -1,4 +1,4 @@
-﻿"""
+"""
 Carregador e indexador de dimensões espaciais (`SpatialLayerLoader`).
 
 Isola a leitura de CSVs Silver, a reconstrução de geometrias (`path_json`, WKT ou

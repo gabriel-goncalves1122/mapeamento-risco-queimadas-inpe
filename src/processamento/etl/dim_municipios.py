@@ -1,4 +1,4 @@
-﻿"""
+"""
 Pipeline ETL da Dimensão de Municípios (`ETLDimMunicipios`).
 
 Processa a malha oficial do IBGE, deriva códigos de 6 e 7 dígitos, siglas de UF,

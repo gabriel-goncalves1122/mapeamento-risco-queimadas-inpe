@@ -1,4 +1,4 @@
-﻿"""
+"""
 Módulo de funções puras para conversão numérica, validação geográfica e escrita CSV.
 
 Implementa o padrão Functional Core: funções sem estado para validação de coordenadas WGS84

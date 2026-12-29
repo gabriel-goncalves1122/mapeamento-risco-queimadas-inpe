@@ -37,8 +37,8 @@ for ext in [".aux", ".log", ".out"]:
         try:
             if os.path.exists(file_path):
                 os.remove(file_path)
-        except Exception:
-            pass
+        except OSError as exc:
+            print(f"[AVISO] Não foi possível remover {file_path}: {exc}")
 
 print("Compilação dupla concluída com sucesso! Verifique os PDFs gerados.")
 

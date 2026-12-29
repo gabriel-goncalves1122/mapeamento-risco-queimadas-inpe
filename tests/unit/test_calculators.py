@@ -1,4 +1,4 @@
-﻿import math
+import math
 
 from src.processamento.processamento_streaming.processadores.calculos import (
     calcular_indices_ameaca,

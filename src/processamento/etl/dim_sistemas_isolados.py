@@ -1,4 +1,4 @@
-﻿"""
+"""
 Pipeline ETL da Dimensão de Sistemas Isolados ONS (`ETLDimSistemasIsolados`).
 
 Processa usinas e microssistemas não conectados ao SIN (concentrados na Amazônia Legal),

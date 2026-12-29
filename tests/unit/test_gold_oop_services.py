@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes unitários das classes POO da Camada Gold e Orquestração Dagster.
 
 Valida `SINNetworkCentralityModel`, `EventoConfig`, `EventGeometryBuilder`,

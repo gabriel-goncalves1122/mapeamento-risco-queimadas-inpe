@@ -1,6 +1,6 @@
 # Especificação Técnica: Núcleo Compartilhado (`src/core/`)
 
-> **Trilha Modular — Etapa 01 de 18 (Ciclo 0 — Núcleo e Contratos (`src/core/`))**: [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 1.1 — Hub da Camada Bronze e Extratores (`src/bronze/`)](../bronze/README.md)
+> **Trilha Modular — Etapa 01 de 18 (Ciclo 0 — Núcleo e Contratos (`src/core/`))**: [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 1.1 — Hub da Camada Bronze e Extratores (`src/bronze/`)](../ingestao/README.md)
 
 O pacote `src/core/` define as fundações arquiteturais, os protocolos de inversão de dependência, os contratos de validação de esquema Pydantic (modelagem Snowflake) e o gerenciamento centralizado de configurações e constantes do sistema. Nenhuma regra de transformação específica de domínio reside neste pacote; seu propósito é estabelecer invariantes estruturais compartilhados pelas camadas Bronze, Silver, Gold e Orquestração.
 
@@ -168,7 +168,7 @@ classDiagram
 
 Os contratos Pydantic implementam a governança do esquema **Snowflake** na borda de saída para o Apache Kafka e Apache Druid. Ambos os modelos utilizam `ConfigDict(frozen=True, extra="forbid")`, impedindo mutação pós-instanciação e rejeitando campos não declarados (como strings descritivas de municípios ou nomes de hospitais).
 
-### 4.1 Contrato `FocoFatoPayload` ([`fire_focus_payload.py`](domain/fire_focus_payload.py))
+### 4.1 Contrato `FocoFatoPayload` ([`fire_focus_payload.py`](domain/foco_fato_payload.py))
 
 Representa um registro unitário da tabela fato `fato_focos_incendio` (29 atributos).
 
@@ -183,7 +183,7 @@ Representa um registro unitário da tabela fato `fato_focos_incendio` (29 atribu
 
 ---
 
-### 4.2 Contrato `EventoFatoPayload` ([`fire_event_payload.py`](domain/fire_event_payload.py))
+### 4.2 Contrato `EventoFatoPayload` ([`fire_event_payload.py`](domain/evento_fato_payload.py))
 
 Representa um evento de incêndio consolidado por clusterização espaço-temporal ST-DBSCAN para a tabela fato `fato_eventos_incendio` (45 atributos).
 
@@ -205,4 +205,4 @@ Representa um evento de incêndio consolidado por clusterização espaço-tempor
 
 ---
 
-> **Trilha Modular — Etapa 01 de 18 (Ciclo 0 — Núcleo e Contratos (`src/core/`))**: [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 1.1 — Hub da Camada Bronze e Extratores (`src/bronze/`)](../bronze/README.md)
+> **Trilha Modular — Etapa 01 de 18 (Ciclo 0 — Núcleo e Contratos (`src/core/`))**: [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 1.1 — Hub da Camada Bronze e Extratores (`src/bronze/`)](../ingestao/README.md)

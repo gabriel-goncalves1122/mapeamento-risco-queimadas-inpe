@@ -46,8 +46,8 @@ def compile_poster() -> None:
         for f in poster_dir.glob(f"*{ext}"):
             try:
                 f.unlink()
-            except OSError:
-                pass
+            except OSError as exc:
+                print(f"[AVISO] Não foi possível remover {f.name}: {exc}")
 
     if pdf_file.exists():
         size_mb = pdf_file.stat().st_size / (1024 * 1024)

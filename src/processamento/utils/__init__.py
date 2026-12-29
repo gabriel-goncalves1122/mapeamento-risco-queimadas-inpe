@@ -1,4 +1,4 @@
-﻿"""Façade de funções puras e serviços da Camada Silver."""
+"""Façade de funções puras e serviços da Camada Silver."""
 from src.processamento.utils.base import BaseETL
 from src.processamento.utils.limpadores import (
     gerar_chave_join,

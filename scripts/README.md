@@ -49,7 +49,7 @@ scripts/
 
 ## 2. Pipeline Operacional Sequencial (`scripts/run/`)
 
-O fluxo de implantação local é dividido em 5 etapas sequenciais independentes, que podem ser executadas individualmente ou encadeadas pelo script mestre [`run_all.sh`](run_all.sh):
+O fluxo de implantação local é dividido em 5 etapas sequenciais independentes, que podem ser executadas individualmente ou encadeadas pelo script mestre [`run_all.sh`](run/):
 
 ```mermaid
 flowchart LR
@@ -67,7 +67,7 @@ flowchart LR
 | **04** | [`run/04_druid_dimensoes.sh`](run/04_druid_dimensoes.sh) | [`run/04_druid_lookups.py`](run/04_druid_lookups.py) + API Overlord (`:8081/druid/indexer/v1/task`) | Registra os 23 Lookups URI em memória e submete as 7 tasks `index_parallel` das dimensões estáticas. |
 | **05** | [`run/05_streaming_eventos.sh`](run/05_streaming_eventos.sh) | API Overlord (`:8081/druid/indexer/v1/supervisor`) + `ProdutorEventosStreaming` | Registra os supervisores `fato_focos_incendio.json` e `fato_eventos_incendio.json` e inicia a publicação em streaming. |
 
-### Parâmetros do Orquestrador Mestre ([`run_all.sh`](run_all.sh))
+### Parâmetros do Orquestrador Mestre ([`run_all.sh`](run/))
 ```bash
 # Execução completa padrão
 ./scripts/run_all.sh

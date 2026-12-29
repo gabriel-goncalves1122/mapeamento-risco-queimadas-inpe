@@ -1,4 +1,4 @@
-﻿"""
+"""
 Repositório de geometrias dimensionais base (`SpatialDimensionRepository`).
 
 Centraliza o carregamento de malhas oficiais do IBGE e FUNAI e o enriquecimento

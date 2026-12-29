@@ -1,4 +1,4 @@
-﻿import geopandas as gpd
+import geopandas as gpd
 from shapely.geometry import Point, Polygon
 
 from src.core.config.constants import NOT_INFORMED

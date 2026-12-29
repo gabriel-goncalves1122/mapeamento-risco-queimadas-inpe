@@ -1,4 +1,4 @@
-﻿volumes:
+volumes:
   metadata_data: {}
   middle_var: {}
   historical_var: {}

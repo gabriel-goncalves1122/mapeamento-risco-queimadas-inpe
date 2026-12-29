@@ -1,4 +1,4 @@
-﻿"""
+"""
 Pacote do Motor Espacial da Camada Silver (`src.processamento.espacial`).
 
 Cada módulo deste pacote segue a regra "1 Classe Principal por Arquivo" (SRP):

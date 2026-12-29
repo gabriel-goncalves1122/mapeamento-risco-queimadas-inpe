@@ -1,4 +1,4 @@
-﻿"""
+"""
 Serviço de higienização topológica e reprojeção geoespacial (`GeometryService`).
 
 Centraliza a manipulação vetorial Shapely/GeoPandas, reprojeções EPSG:4326/5880,

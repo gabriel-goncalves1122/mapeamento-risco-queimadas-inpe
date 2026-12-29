@@ -1,4 +1,4 @@
-﻿import json
+import json
 
 import geopandas as gpd
 import pandas as pd

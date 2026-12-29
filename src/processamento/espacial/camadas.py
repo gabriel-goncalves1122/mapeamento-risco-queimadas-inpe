@@ -1,4 +1,4 @@
-﻿"""
+"""
 Camada espacial indexada em memória (`SpatialLayer`).
 
 Foca exclusivamente nas consultas vetoriais sobre o índice R-Tree (`intersecao`

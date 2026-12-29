@@ -28,7 +28,7 @@ Integrar os **Software-Defined Assets (SDA)** do Apache Dagster diretamente com 
 1. **Herança do Contrato Canônico**:
    - Todas as etapas operacionais (Bronze, Silver e Gold) herdam de [`ExecutablePipelineStep[TResult]`](../../src/core/contracts/contracts.py).
 2. **Despacho em Memória (`execute_pipeline_step`)**:
-   - No repositório de assets [`src/orchestration/dagster/repo.py`](../../src/orchestration/dagster/repo.py), os assets instanciam as classes de domínio e despacham a execução via função pura:
+   - No repositório de assets [`src/orchestration/dagster/repo.py`](../../src/orquestracao/dagster/repo.py), os assets instanciam as classes de domínio e despacham a execução via função pura:
      ```python
      def execute_pipeline_step(context: Optional[AssetExecutionContext], step: ExecutablePipelineStep) -> Any:
          if context is not None:

@@ -55,7 +55,7 @@ flowchart TB
 
 ## 2. Detalhamento Técnico por Pipeline de Dimensão
 
-### 2.1 Dimensão de Municípios (`ETLDimMunicipios` — [`dim_municipalities.py`](dim_municipalities.py))
+### 2.1 Dimensão de Municípios (`ETLDimMunicipios` — [`dim_municipalities.py`](dim_municipios.py))
 * **Entrada:** `data/bronze/ibge/municipios_br.geojson` (5.564 polígonos).
 * **Saída:** `data/silver/dimensions/dim_municipios_coordenadas.csv` (10 colunas).
 
@@ -76,7 +76,7 @@ flowchart TB
 
 ---
 
-### 2.2 Dimensão de Hospitais e Unidades de Saúde (`ETLDimHospitais` — [`dim_hospitals.py`](dim_hospitals.py))
+### 2.2 Dimensão de Hospitais e Unidades de Saúde (`ETLDimHospitais` — [`dim_hospitals.py`](dim_hospitais.py))
 * **Entradas:**
   - `data/bronze/datasus/cnes_aux/tbEstabelecimento202603.csv`
   - `data/bronze/datasus/cnes_aux/tbMunicipio202603.csv`
@@ -108,7 +108,7 @@ flowchart TD
 
 ---
 
-### 2.3 Dimensão de Terras Indígenas (`ETLDimTerrasIndigenas` — [`dim_indigenous_lands.py`](dim_indigenous_lands.py))
+### 2.3 Dimensão de Terras Indígenas (`ETLDimTerrasIndigenas` — [`dim_indigenous_lands.py`](dim_terras_indigenas.py))
 * **Entradas:** `mapa_terras_indigenas.geojson`, `tis_poligonais.csv` e `municipios_br.geojson`.
 * **Saída:** `data/silver/dimensions/dim_terras_indigenas.csv` (650 registros, 18 colunas).
 
@@ -132,7 +132,7 @@ flowchart TD
 
 ---
 
-### 2.4 Dimensão de Linhas de Transmissão ONS (`ETLDimLinhasTransmissao` — [`dim_transmission_lines.py`](dim_transmission_lines.py))
+### 2.4 Dimensão de Linhas de Transmissão ONS (`ETLDimLinhasTransmissao` — [`dim_transmission_lines.py`](dim_linhas_transmissao.py))
 * **Entrada:** `data/bronze/aneel/linhas_transmissao_ons.geojson` (1.817 feições).
 * **Saída:** `data/silver/dimensions/dim_ons_linhas_transmissao.csv` (1.817 registros, 11 colunas).
 
@@ -149,7 +149,7 @@ flowchart TD
 
 ---
 
-### 2.5 Dimensão de Subestações ONS (`ETLDimSubestacoes` — [`dim_substations.py`](dim_substations.py))
+### 2.5 Dimensão de Subestações ONS (`ETLDimSubestacoes` — [`dim_substations.py`](dim_subestacoes.py))
 * **Entrada:** `data/bronze/aneel/subestacoes_ons.geojson` (627 feições `Point`).
 * **Saída:** `data/silver/dimensions/dim_ons_subestacoes.csv` (627 registros, 10 colunas base + 3 colunas enriquecidas pelo modelo de grafos NetworkX na Camada Gold).
 
@@ -164,7 +164,7 @@ flowchart TD
 
 ---
 
-### 2.6 Dimensão de Sistemas Isolados ONS (`ETLDimSistemasIsolados` — [`dim_isolated_systems.py`](dim_isolated_systems.py))
+### 2.6 Dimensão de Sistemas Isolados ONS (`ETLDimSistemasIsolados` — [`dim_isolated_systems.py`](dim_sistemas_isolados.py))
 * **Entrada:** `data/bronze/aneel/sistemas_isolados_ons.geojson` (120 feições `Point`).
 * **Saída:** `data/silver/dimensions/dim_ons_sistemas_isolados.csv` (120 registros, 9 colunas).
 
@@ -177,7 +177,7 @@ flowchart TD
 
 ---
 
-### 2.7 Dimensão de Rodovias Federais DNIT (`ETLDimRodoviasFederais` — [`dim_federal_highways.py`](dim_federal_highways.py))
+### 2.7 Dimensão de Rodovias Federais DNIT (`ETLDimRodoviasFederais` — [`dim_federal_highways.py`](dim_rodovias_federais.py))
 * **Entrada:** `data/bronze/dnit/mapa_rodovias_federais.geojson` (14.255 feições `LineString`).
 * **Saída:** `data/silver/dimensions/dim_rodovias_federais.csv` (14.255 registros, 11 colunas).
 

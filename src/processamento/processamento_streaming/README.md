@@ -1,8 +1,8 @@
 # Especificação Técnica: Ciclo de Processamento e Enriquecimento de Focos (`src/silver/streaming_processing/`)
 
-> **Trilha Modular — Etapa 11 de 18 (Ciclo 3.2 — Enriquecimento e Índices Matemáticos (`src/silver/streaming_processing/`))**: [Anterior: Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`)](../spatial/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 4 — Hub da Camada Gold (`src/gold/`)](../../gold/README.md)
+> **Trilha Modular — Etapa 11 de 18 (Ciclo 3.2 — Enriquecimento e Índices Matemáticos (`src/silver/streaming_processing/`))**: [Anterior: Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`)](../espacial/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 4 — Hub da Camada Gold (`src/gold/`)](../README.md)
 
-O pacote `src/silver/streaming_processing/` implementa o núcleo de transformação e cálculo matemático de índices de severidade e ameaça territorial para leituras satelitais de focos de calor. Estruturado no padrão *Functional Core / Imperative Shell*, converte registros brutos do INPE em dicionários JSON estritamente validados pelo contrato [`FocoFatoPayload`](../../core/domain/fire_focus_payload.py) e fornece as equações de pressão utilizadas pelo agregador ST-DBSCAN na Camada Gold.
+O pacote `src/silver/streaming_processing/` implementa o núcleo de transformação e cálculo matemático de índices de severidade e ameaça territorial para leituras satelitais de focos de calor. Estruturado no padrão *Functional Core / Imperative Shell*, converte registros brutos do INPE em dicionários JSON estritamente validados pelo contrato [`FocoFatoPayload`](../../core/domain/foco_fato_payload.py) e fornece as equações de pressão utilizadas pelo agregador ST-DBSCAN na Camada Gold.
 
 ---
 
@@ -53,7 +53,7 @@ flowchart TD
 
 ---
 
-## 3. Catálogo de Funções de Extração e Formatação ([`processors/extractor.py`](processors/extractor.py))
+## 3. Catálogo de Funções de Extração e Formatação ([`processors/extractor.py`](processadores/extrator.py))
 
 | Função | Assinatura | Comportamento Técnico e Regras de Domínio |
 |:---|:---|:---|
@@ -64,7 +64,7 @@ flowchart TD
 
 ---
 
-## 4. Catálogo de Funções Matemáticas e Índices de Ameaça ([`processors/calculators.py`](processors/calculators.py))
+## 4. Catálogo de Funções Matemáticas e Índices de Ameaça ([`processors/calculators.py`](processadores/calculos.py))
 
 As funções de `calculators.py` combinam variáveis meteorológicas, potência radiativa do fogo (`FRP`), distância métrica (`EPSG:5880`) e porte de ativos críticos (tensão em kV e potência em MW) usando transformações logarítmicas amortecidas e decaimento inverso à distância.
 
@@ -107,10 +107,10 @@ Definindo o termo de intensidade térmica ajustada pelo risco climático como $E
 
 ---
 
-## 5. Adaptador Orientado a Objetos (`ProcessadorFocos` — [`focus_processor.py`](focus_processor.py))
+## 5. Adaptador Orientado a Objetos (`ProcessadorFocos` — [`focus_processor.py`](processador_focos.py))
 
-A classe `ProcessadorFocos` encapsula a instância de `SpatialEngineProtocol` e permite a injeção de funções customizadas no construtor (`text_cleaner`, `fn_extrair_data`, `fn_extrair_coordenadas`, `fn_foco_point`, `fn_limpar_num_nullable`, `fn_condicao_ambiental`, `fn_queimada_evento`), expondo o método `processar_linha(linha_bruta: Mapping[str, Any]) -> dict[str, Any]` utilizado pelo produtor de streaming [`ProdutorFocosGold`](../../gold/streaming/producer_focus.py).
+A classe `ProcessadorFocos` encapsula a instância de `SpatialEngineProtocol` e permite a injeção de funções customizadas no construtor (`text_cleaner`, `fn_extrair_data`, `fn_extrair_coordenadas`, `fn_foco_point`, `fn_limpar_num_nullable`, `fn_condicao_ambiental`, `fn_queimada_evento`), expondo o método `processar_linha(linha_bruta: Mapping[str, Any]) -> dict[str, Any]` utilizado pelo produtor de streaming [`ProdutorFocosGold`](../../streaming/produtor_focos.py).
 
 ---
 
-> **Trilha Modular — Etapa 11 de 18 (Ciclo 3.2 — Enriquecimento e Índices Matemáticos (`src/silver/streaming_processing/`))**: [Anterior: Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`)](../spatial/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 4 — Hub da Camada Gold (`src/gold/`)](../../gold/README.md)
+> **Trilha Modular — Etapa 11 de 18 (Ciclo 3.2 — Enriquecimento e Índices Matemáticos (`src/silver/streaming_processing/`))**: [Anterior: Ciclo 3.1 — Motor Espacial STRtree em Memória (`src/silver/spatial/`)](../espacial/README.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 4 — Hub da Camada Gold (`src/gold/`)](../README.md)

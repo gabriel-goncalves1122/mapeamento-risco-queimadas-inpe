@@ -1,4 +1,4 @@
-﻿"""
+"""
 Ponto de entrada CLI para registro de Lookups URI no Apache Druid (`04_druid_lookups.py`).
 
 Ponto de entrada em `scripts/run/` para automações e esteiras CI/CD.

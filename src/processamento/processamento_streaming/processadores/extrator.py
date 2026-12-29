@@ -1,4 +1,4 @@
-﻿"""
+"""
 Módulo de funções puras para extração e higienização de leituras brutas de satélite.
 
 Implementa o padrão Functional Core: conversão determinística de timestamps para o

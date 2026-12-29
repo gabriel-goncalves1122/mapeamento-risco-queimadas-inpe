@@ -1,4 +1,4 @@
-﻿"""
+"""
 Construtor geométrico de manchas de eventos de incêndio (`EventGeometryBuilder`).
 
 Isola a reprojeção de pontos do cluster para EPSG:5880, o cálculo do envoltório

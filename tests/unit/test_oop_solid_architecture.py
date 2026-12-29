@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes unitários da arquitetura orientada a objetos e contratos SOLID (Bronze, Silver e Config).
 
 Valida a inversão de dependência (DIP), substituição de Liskov (LSP) e responsabilidade

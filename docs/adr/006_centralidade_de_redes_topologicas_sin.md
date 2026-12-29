@@ -20,7 +20,7 @@ Os dados geoespaciais brutos da ANEEL/ONS fornecem traçados de linhas e pontos 
 
 ## 2. Decisão
 
-Implementar o componente [`SINNetworkCentralityModel`](../../src/gold/science/networkx/network_builder.py) na Camada Gold, aplicando **Ciência de Redes Complexas** com a biblioteca **NetworkX**:
+Implementar o componente [`SINNetworkCentralityModel`](../../src/modelagem/networkx/network_builder.py) na Camada Gold, aplicando **Ciência de Redes Complexas** com a biblioteca **NetworkX**:
 
 1. **Inferência de Arestas via cKDTree**:
    - As coordenadas das subestações são indexadas em uma árvore `scipy.spatial.cKDTree`.

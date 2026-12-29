@@ -39,7 +39,7 @@ flowchart TB
 
 ---
 
-## 2. Catálogo de Funções de Limpeza Textual e Numérica ([`cleaners.py`](cleaners.py))
+## 2. Catálogo de Funções de Limpeza Textual e Numérica ([`cleaners.py`](limpadores.py))
 
 Módulo responsável por remover valores sentinela de sensores orbitais (como `-999` do INPE), converter formatos numéricos heterogêneos e padronizar strings para indexação colunar no Apache Druid.
 
@@ -75,7 +75,7 @@ flowchart LR
 
 ---
 
-## 3. Extração de Metadados Semiestruturados ([`string_helpers.py`](string_helpers.py))
+## 3. Extração de Metadados Semiestruturados ([`string_helpers.py`](auxiliares_texto.py))
 
 Módulo projetado para extrair atributos técnicos embutidos em strings HTML (`PopupInfo`) e nomenclaturas compostas provenientes da exportação KML/GeoJSON do servidor ArcGIS da ANEEL/ONS.
 
@@ -88,7 +88,7 @@ Módulo projetado para extrair atributos técnicos embutidos em strings HTML (`P
 
 ---
 
-## 4. Normalização de Chaves Dimensionais ([`keys.py`](keys.py))
+## 4. Normalização de Chaves Dimensionais ([`keys.py`](chaves.py))
 
 Implementado pela classe `DimensionalKeyNormalizer` (com funções equivalentes re-exportadas no escopo do módulo), garante a integridade referencial das chaves primárias e estrangeiras no modelo Snowflake.
 
@@ -104,7 +104,7 @@ Implementado pela classe `DimensionalKeyNormalizer` (com funções equivalentes 
 
 ---
 
-## 5. Higienização Topológica, CRS e Coordenadas ([`geo_helpers.py`](geo_helpers.py) e [`df_helpers.py`](df_helpers.py))
+## 5. Higienização Topológica, CRS e Coordenadas ([`geo_helpers.py`](auxiliares_geo.py) e [`df_helpers.py`](auxiliares_df.py))
 
 Centralizado em `GeometryService` (`geo_helpers.py`) e `df_helpers.py`, trata inconsistências geométricas, projeções cartográficas e erros cadastrais de coordenadas.
 
@@ -140,7 +140,7 @@ flowchart TD
 
 ---
 
-## 6. Codificação e Decodificação Vetorial (`PathJsonCodec` — [`path_json_codec.py`](path_json_codec.py))
+## 6. Codificação e Decodificação Vetorial (`PathJsonCodec` — [`path_json_codec.py`](codec_path_json.py))
 
 O Apache Superset (camadas Deck.gl `PathLayer` e `PolygonLayer`) exige que trajetórias e polígonos estejam serializados como arrays JSON de pares `[longitude, latitude]`. Ao mesmo tempo, o `SpatialLayerLoader` e o `SINNetworkCentralityModel` reconstroem objetos Shapely a partir dessa coluna, eliminando a necessidade de armazenar colunas WKT duplicadas nos arquivos CSV da camada Silver.
 
@@ -180,7 +180,7 @@ sequenceDiagram
     Base-->>Caller: DataFrame final
 ```
 
-### 7.2 Repositório `SpatialDimensionRepository` ([`spatial_dimensions.py`](spatial_dimensions.py))
+### 7.2 Repositório `SpatialDimensionRepository` ([`spatial_dimensions.py`](dimensoes_espaciais.py))
 
 Fornece malhas de referência pré-higienizadas para resolução de chaves estrangeiras espaciais (`codigo_ibge` e `codigo_ti`) durante a construção das dimensões de Hospitais, Subestações e Sistemas Isolados:
 - **`carregar_municipios_geo(geo_dir)`**: Lê `municipios_br.geojson`, converte CRS para `EPSG:4326`, normaliza `id` para `codigo_ibge` de 6 dígitos via `DimensionalKeyNormalizer.normalizar_codigo_ibge`, corrige topologias inválidas com `buffer(0)` e remove duplicatas.

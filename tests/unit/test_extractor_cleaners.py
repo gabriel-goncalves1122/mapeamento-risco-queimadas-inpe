@@ -1,4 +1,4 @@
-﻿import json
+import json
 
 from src.core.config.constants import DEFAULT_EPOCH, NOT_INFORMED
 from src.processamento.processamento_streaming.processadores.extrator import (

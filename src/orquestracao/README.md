@@ -1,6 +1,6 @@
 # Especificação Técnica: Camada de Orquestração (`src/orchestration/`)
 
-> **Trilha Modular — Etapa 16 de 18 (Ciclo 5.1 — Orquestração Apache Dagster (`src/orchestration/`))**: [Anterior: Ciclo 4.3 — Dicionário das Tabelas Fato (`src/gold/`)](../gold/DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 5.2 — Infraestrutura Apache Druid 34.0 e Superset (`infra/`)](../../infra/README.md)
+> **Trilha Modular — Etapa 16 de 18 (Ciclo 5.1 — Orquestração Apache Dagster (`src/orchestration/`))**: [Anterior: Ciclo 4.3 — Dicionário das Tabelas Fato (`src/gold/`)](../../docs/data_dictionary/index.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 5.2 — Infraestrutura Apache Druid 34.0 e Superset (`infra/`)](../../infra/README.md)
 
 O diretório [`src/orchestration/`](.) implementa a orquestração declarativa do pipeline **CCO DataOps** por meio do **Apache Dagster**. Todos os extratores da camada Bronze, pipelines de dimensões da camada Silver, sincronizadores de *Lookups* OLAP e modelos científicos da camada Gold são declarados como **Software-Defined Assets (SDA)** no módulo [`dagster/repo.py`](dagster/repo.py).
 
@@ -37,7 +37,7 @@ sequenceDiagram
 | Função | Assinatura | Retorno | Descrição Técnica |
 | :--- | :--- | :--- | :--- |
 | [`execute_pipeline_step`](dagster/repo.py#L33-L44) | `(context: Optional[AssetExecutionContext], step: ExecutablePipelineStep)` | `Any` | Registra o início da execução no `AssetExecutionContext`, invoca `step.execute()` em memória compartilhada, calcula a cardinalidade do retorno (`len(resultado)` se disponível) e registra o término no log do Dagster. |
-| [`build_druid_lookup_registrar`](dagster/repo.py#L131-L133) | `(**kwargs: Any)` | `DruidLookupRegistrar` | Fábrica auxiliar que instancia [`DruidLookupRegistrar`](../silver/lookups/druid_lookup_registrar.py) aceitando injeção de parâmetros para testes unitários de orquestração. |
+| [`build_druid_lookup_registrar`](dagster/repo.py#L131-L133) | `(**kwargs: Any)` | `DruidLookupRegistrar` | Fábrica auxiliar que instancia [`DruidLookupRegistrar`](../processamento/lookups/registrador_druid.py) aceitando injeção de parâmetros para testes unitários de orquestração. |
 
 ---
 
@@ -93,18 +93,18 @@ flowchart TD
 
 | Asset Dagster | `group_name` | `compute_kind` | Dependências (`deps`) | Classe Executada (`ExecutablePipelineStep`) | Artefato / Efeito Produzido |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`inpe_queimadas_data`](dagster/repo.py#L71-L74) | `bronze_ingestion` | `python` | Nenhuma | [`InpeQueimadasExtractor`](../bronze/extractors/ingestion_inpe.py) | Baixa e descompacta CSVs anuais/diários do INPE em `data/bronze/inpe_bdqueimadas/`. |
-| [`aneel_ons_data`](dagster/repo.py#L77-L80) | `infra_ons` | `python` | Nenhuma | [`AneelArcGisExtractor`](../bronze/extractors/ingestion_aneel.py) | Extrai GeoJSON paginado de linhas, subestações e sistemas isolados em `data/bronze/geosampa_aneel/`. |
-| [`dim_municipios`](dagster/repo.py#L47-L50) | `dimensions` | `python` | Nenhuma | [`ETLDimMunicipios`](../silver/etl/dim_municipalities.py) | Gera `data/silver/dimensions/dim_municipios_coordenadas.csv`. |
-| [`dim_hospitais`](dagster/repo.py#L53-L56) | `dimensions` | `python` | Nenhuma | [`ETLDimHospitais`](../silver/etl/dim_hospitals.py) | Gera `data/silver/dimensions/dim_hospitais_cnes.csv`. |
-| [`dim_terras_indigenas`](dagster/repo.py#L59-L62) | `dimensions` | `python` | Nenhuma | [`ETLDimTerrasIndigenas`](../silver/etl/dim_indigenous_lands.py) | Gera `data/silver/dimensions/dim_terras_indigenas.csv`. |
-| [`dim_rodovias_federais`](dagster/repo.py#L65-L68) | `dimensions` | `python` | Nenhuma | [`ETLDimRodoviasFederais`](../silver/etl/dim_federal_highways.py) | Gera `data/silver/dimensions/dim_rodovias_federais.csv`. |
-| [`dim_linhas_transmissao`](dagster/repo.py#L83-L86) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimLinhasTransmissao`](../silver/etl/dim_transmission_lines.py) | Gera `data/silver/dimensions/dim_ons_linhas_transmissao.csv`. |
-| [`dim_subestacoes`](dagster/repo.py#L89-L92) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimSubestacoes`](../silver/etl/dim_substations.py) | Gera `data/silver/dimensions/dim_ons_subestacoes.csv`. |
-| [`dim_sistemas_isolados`](dagster/repo.py#L95-L98) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimSistemasIsolados`](../silver/etl/dim_isolated_systems.py) | Gera `data/silver/dimensions/dim_ons_sistemas_isolados.csv`. |
-| [`network_centrality_model`](dagster/repo.py#L101-L104) | `science_models` | `networkx` | `dim_linhas_transmissao`, `dim_subestacoes` | [`SINNetworkCentralityModel`](../gold/science/networkx/network_builder.py) | Calcula `betweenness_score_norm` e `risco_cascata` e atualiza `dim_ons_subestacoes.csv`. |
-| [`st_dbscan_fire_events`](dagster/repo.py#L107-L110) | `science_models` | `scikit-learn` | Nenhuma | [`EventizadorIncendios`](../gold/science/dbscan/eventizer.py) | Executa clusterização ST-DBSCAN em lote de amostra (`nrows=5000`). |
-| [`druid_lookups`](dagster/repo.py#L113-L128) | `druid_sync` | `apache_druid` | Todas as 7 `dim_*` | [`DruidLookupRegistrar`](../silver/lookups/druid_lookup_registrar.py) | Publica os 23 mapas de lookup `cachedNamespace` no Apache Druid Coordinator. |
+| [`inpe_queimadas_data`](dagster/repo.py#L71-L74) | `bronze_ingestion` | `python` | Nenhuma | [`InpeQueimadasExtractor`](../ingestao/extratores/extrator_inpe.py) | Baixa e descompacta CSVs anuais/diários do INPE em `data/bronze/inpe_bdqueimadas/`. |
+| [`aneel_ons_data`](dagster/repo.py#L77-L80) | `infra_ons` | `python` | Nenhuma | [`AneelArcGisExtractor`](../ingestao/extratores/extrator_aneel.py) | Extrai GeoJSON paginado de linhas, subestações e sistemas isolados em `data/bronze/geosampa_aneel/`. |
+| [`dim_municipios`](dagster/repo.py#L47-L50) | `dimensions` | `python` | Nenhuma | [`ETLDimMunicipios`](../processamento/etl/dim_municipios.py) | Gera `data/silver/dimensions/dim_municipios_coordenadas.csv`. |
+| [`dim_hospitais`](dagster/repo.py#L53-L56) | `dimensions` | `python` | Nenhuma | [`ETLDimHospitais`](../processamento/etl/dim_hospitais.py) | Gera `data/silver/dimensions/dim_hospitais_cnes.csv`. |
+| [`dim_terras_indigenas`](dagster/repo.py#L59-L62) | `dimensions` | `python` | Nenhuma | [`ETLDimTerrasIndigenas`](../processamento/etl/dim_terras_indigenas.py) | Gera `data/silver/dimensions/dim_terras_indigenas.csv`. |
+| [`dim_rodovias_federais`](dagster/repo.py#L65-L68) | `dimensions` | `python` | Nenhuma | [`ETLDimRodoviasFederais`](../processamento/etl/dim_rodovias_federais.py) | Gera `data/silver/dimensions/dim_rodovias_federais.csv`. |
+| [`dim_linhas_transmissao`](dagster/repo.py#L83-L86) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimLinhasTransmissao`](../processamento/etl/dim_linhas_transmissao.py) | Gera `data/silver/dimensions/dim_ons_linhas_transmissao.csv`. |
+| [`dim_subestacoes`](dagster/repo.py#L89-L92) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimSubestacoes`](../processamento/etl/dim_subestacoes.py) | Gera `data/silver/dimensions/dim_ons_subestacoes.csv`. |
+| [`dim_sistemas_isolados`](dagster/repo.py#L95-L98) | `infra_ons` | `python` | `aneel_ons_data` | [`ETLDimSistemasIsolados`](../processamento/etl/dim_sistemas_isolados.py) | Gera `data/silver/dimensions/dim_ons_sistemas_isolados.csv`. |
+| [`network_centrality_model`](dagster/repo.py#L101-L104) | `science_models` | `networkx` | `dim_linhas_transmissao`, `dim_subestacoes` | [`SINNetworkCentralityModel`](../modelagem/networkx/network_builder.py) | Calcula `betweenness_score_norm` e `risco_cascata` e atualiza `dim_ons_subestacoes.csv`. |
+| [`st_dbscan_fire_events`](dagster/repo.py#L107-L110) | `science_models` | `scikit-learn` | Nenhuma | [`EventizadorIncendios`](../modelagem/dbscan/eventizador.py) | Executa clusterização ST-DBSCAN em lote de amostra (`nrows=5000`). |
+| [`druid_lookups`](dagster/repo.py#L113-L128) | `druid_sync` | `apache_druid` | Todas as 7 `dim_*` | [`DruidLookupRegistrar`](../processamento/lookups/registrador_druid.py) | Publica os 23 mapas de lookup `cachedNamespace` no Apache Druid Coordinator. |
 
 ---
 
@@ -135,4 +135,4 @@ uv run pytest src/orchestration/tests/
 
 ---
 
-> **Trilha Modular — Etapa 16 de 18 (Ciclo 5.1 — Orquestração Apache Dagster (`src/orchestration/`))**: [Anterior: Ciclo 4.3 — Dicionário das Tabelas Fato (`src/gold/`)](../gold/DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 5.2 — Infraestrutura Apache Druid 34.0 e Superset (`infra/`)](../../infra/README.md)
+> **Trilha Modular — Etapa 16 de 18 (Ciclo 5.1 — Orquestração Apache Dagster (`src/orchestration/`))**: [Anterior: Ciclo 4.3 — Dicionário das Tabelas Fato (`src/gold/`)](../../docs/data_dictionary/index.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 5.2 — Infraestrutura Apache Druid 34.0 e Superset (`infra/`)](../../infra/README.md)

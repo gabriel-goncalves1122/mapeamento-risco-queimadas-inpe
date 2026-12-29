@@ -1,4 +1,4 @@
-﻿"""
+"""
 Modelo de Centralidade de Rede do Sistema Interligado Nacional (`SINNetworkCentralityModel`).
 
 Constrói o grafo topológico da malha elétrica (Subestações como vértices e Linhas

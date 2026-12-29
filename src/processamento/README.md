@@ -1,6 +1,6 @@
 # Especificação Técnica: Camada Silver — Conformação Dimensional e Motor Espacial (`src/silver/`)
 
-> **Trilha Modular — Etapa 05 de 18 (Ciclos 2 e 3 — Hub da Camada Silver (`src/silver/`))**: [Anterior: Ciclo 1.3 — Dicionário de Dados Brutos (`src/bronze/`)](../bronze/DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 2.1 — Utilitários de Limpeza e Geometria (`src/silver/utils/`)](utils/README.md)
+> **Trilha Modular — Etapa 05 de 18 (Ciclos 2 e 3 — Hub da Camada Silver (`src/silver/`))**: [Anterior: Ciclo 1.3 — Dicionário de Dados Brutos (`src/bronze/`)](../ingestao/DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 2.1 — Utilitários de Limpeza e Geometria (`src/silver/utils/`)](utils/README.md)
 
 A Camada Silver executa a higienização sintática/topológica dos dados brutos da Camada Bronze, a conformação das 7 tabelas de dimensão do modelo **Snowflake**, a auditoria de integridade referencial, o registro de Lookups em memória no Apache Druid e o provimento do motor de indexação espacial (`STRtree` em projeção métrica `EPSG:5880`) para enriquecimento de eventos de queimada.
 
@@ -15,9 +15,9 @@ Cada ciclo interno da Camada Silver possui um documento de especificação técn
 | **`src/silver/utils/`** | Funções puras de limpeza (`cleaners.py`, `keys.py`, `string_helpers.py`), geometria (`GeometryService`), codec `PathJsonCodec` e classe base `BaseETL`. | [**Especificação de Utilitários e Funções de Limpeza (`utils/README.md`)**](utils/README.md) |
 | **`src/silver/etl/`** | Pipelines ETL das 7 dimensões (`ETLDimMunicipios`, `ETLDimHospitais`, `ETLDimTerrasIndigenas`, `ETLDimLinhasTransmissao`, `ETLDimSubestacoes`, `ETLDimSistemasIsolados`, `ETLDimRodoviasFederais`). | [**Especificação dos 7 Pipelines ETL (`etl/README.md`)**](etl/README.md) |
 | **`data/silver/dimensions/`** | Esquemas físicos, tipos, contagens de linhas e relacionamentos das 7 tabelas CSV geradas. | [**Dicionário de Dados Dimensional (`DICIONARIO_DADOS.md`)**](DICIONARIO_DADOS.md) |
-| **`src/silver/validators/` & `lookups/`** | Auditoria de unicidade de PK e integridade de FK (`DimensionIntegrityValidator`, `HospitalMunicipioJoinValidator`) e publicação dos 23 Lookups URI no Apache Druid (`DruidLookupRegistrar`). | [**Especificação de Validadores e Lookups Druid (`validators/README.md`)**](validators/README.md) |
-| **`src/silver/spatial/`** | Indexação espacial R-Tree (`STRtree`), reprojeção métrica SIRGAS 2000 (`EPSG:5880`) e cálculo de distâncias euclidianas (`MotorEspacial`). | [**Especificação do Motor Espacial (`spatial/README.md`)**](spatial/README.md) |
-| **`src/silver/streaming_processing/`** | Transformação unitária de focos (`transformar_foco`), extração de timestamps/coordenadas e equações matemáticas de índices de ameaça (`calculators.py`). | [**Especificação de Processamento e Índices (`streaming_processing/README.md`)**](streaming_processing/README.md) |
+| **`src/silver/validators/` & `lookups/`** | Auditoria de unicidade de PK e integridade de FK (`DimensionIntegrityValidator`, `HospitalMunicipioJoinValidator`) e publicação dos 23 Lookups URI no Apache Druid (`DruidLookupRegistrar`). | [**Especificação de Validadores e Lookups Druid (`validators/README.md`)**](validadores/README.md) |
+| **`src/silver/spatial/`** | Indexação espacial R-Tree (`STRtree`), reprojeção métrica SIRGAS 2000 (`EPSG:5880`) e cálculo de distâncias euclidianas (`MotorEspacial`). | [**Especificação do Motor Espacial (`spatial/README.md`)**](espacial/README.md) |
+| **`src/silver/streaming_processing/`** | Transformação unitária de focos (`transformar_foco`), extração de timestamps/coordenadas e equações matemáticas de índices de ameaça (`calculators.py`). | [**Especificação de Processamento e Índices (`streaming_processing/README.md`)**](processamento_streaming/README.md) |
 
 ---
 
@@ -131,4 +131,4 @@ uv run pytest src/silver/tests -v
 
 ---
 
-> **Trilha Modular — Etapa 05 de 18 (Ciclos 2 e 3 — Hub da Camada Silver (`src/silver/`))**: [Anterior: Ciclo 1.3 — Dicionário de Dados Brutos (`src/bronze/`)](../bronze/DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 2.1 — Utilitários de Limpeza e Geometria (`src/silver/utils/`)](utils/README.md)
+> **Trilha Modular — Etapa 05 de 18 (Ciclos 2 e 3 — Hub da Camada Silver (`src/silver/`))**: [Anterior: Ciclo 1.3 — Dicionário de Dados Brutos (`src/bronze/`)](../ingestao/DICIONARIO_DADOS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 2.1 — Utilitários de Limpeza e Geometria (`src/silver/utils/`)](utils/README.md)

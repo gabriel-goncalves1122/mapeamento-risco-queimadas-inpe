@@ -1,6 +1,6 @@
 # Dicionário de Dados Estrutural: Camada Bronze (`data/bronze/`)
 
-> **Trilha Modular — Etapa 04 de 18 (Ciclo 1.3 — Dicionário de Dados Brutos (`src/bronze/`))**: [Anterior: Ciclo 1.2 — Fontes Governamentais e APIs (`src/bronze/`)](FONTES_E_APIS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclos 2 e 3 — Hub da Camada Silver (`src/silver/`)](../silver/README.md)
+> **Trilha Modular — Etapa 04 de 18 (Ciclo 1.3 — Dicionário de Dados Brutos (`src/bronze/`))**: [Anterior: Ciclo 1.2 — Fontes Governamentais e APIs (`src/bronze/`)](FONTES_E_APIS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclos 2 e 3 — Hub da Camada Silver (`src/silver/`)](../processamento/README.md)
 
 Este documento especifica os esquemas exatos de todos os arquivos brutos (GeoJSON, CSV e Parquet) armazenados ou consumidos pela Camada Bronze (`data/bronze/`). Todos os nomes de campos, tipos nativos e exemplos refletem literalmente a estrutura física retornada pelas APIs e dumps governamentais antes do processamento pela Camada Silver.
 
@@ -240,4 +240,4 @@ Cadastro técnico contendo 2.346 linhas de transmissão em operação comercial 
 
 ---
 
-> **Trilha Modular — Etapa 04 de 18 (Ciclo 1.3 — Dicionário de Dados Brutos (`src/bronze/`))**: [Anterior: Ciclo 1.2 — Fontes Governamentais e APIs (`src/bronze/`)](FONTES_E_APIS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclos 2 e 3 — Hub da Camada Silver (`src/silver/`)](../silver/README.md)
+> **Trilha Modular — Etapa 04 de 18 (Ciclo 1.3 — Dicionário de Dados Brutos (`src/bronze/`))**: [Anterior: Ciclo 1.2 — Fontes Governamentais e APIs (`src/bronze/`)](FONTES_E_APIS.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclos 2 e 3 — Hub da Camada Silver (`src/silver/`)](../processamento/README.md)

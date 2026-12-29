@@ -1,4 +1,4 @@
-﻿"""
+"""
 Teste de Integração Ponta-a-Ponta Sintético em Memória (E2E).
 
 Percorre o ciclo de vida analítico completo da Arquitetura Medalhão sem qualquer

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Serviço de normalização de chaves dimensionais (`DimensionalKeyNormalizer`).
 
 Padroniza identificadores de fontes públicas (IBGE 6/7 dígitos, CNES, FUNAI/TI e UF),

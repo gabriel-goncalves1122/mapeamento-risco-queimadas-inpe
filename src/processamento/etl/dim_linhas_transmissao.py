@@ -1,4 +1,4 @@
-﻿"""
+"""
 Pipeline ETL da Dimensão de Linhas de Transmissão ONS (`ETLDimLinhasTransmissao`).
 
 Extrai tensão (kV) e extensão (km) dos metadados HTML do SIGEL/ANEEL, simplifica

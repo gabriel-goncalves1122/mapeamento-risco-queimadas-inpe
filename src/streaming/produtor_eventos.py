@@ -1,4 +1,4 @@
-﻿"""
+"""
 Produtor orientado a objetos da Fato de Eventos de Incêndio (`ProdutorEventosStreaming`).
 
 Coordena a ingestão em janelas temporais fechadas, publica focos e eventos agregados

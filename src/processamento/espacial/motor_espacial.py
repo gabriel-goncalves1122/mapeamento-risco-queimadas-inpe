@@ -1,4 +1,4 @@
-﻿"""
+"""
 Orquestrador de consultas espaciais em memória (`MotorEspacial`).
 
 Delega a instanciação das 7 camadas espaciais e o template de resultado vazio ao

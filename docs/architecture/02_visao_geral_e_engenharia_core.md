@@ -111,7 +111,7 @@ erDiagram
 A base de código separa rigorosamente transformações funcionais puras do gerenciamento de estado e infraestrutura:
 
 ### 3.1 Núcleo Funcional (*Functional Core*)
-- Funções de limpeza textual/numérica ([`cleaners.py`](../../src/silver/utils/cleaners.py), [`string_helpers.py`](../../src/silver/utils/string_helpers.py)), geração de chaves ([`keys.py`](../../src/silver/utils/keys.py)), extração de atributos ([`extractor.py`](../../src/silver/streaming_processing/processors/extractor.py)), equações matemáticas ([`calculators.py`](../../src/silver/streaming_processing/processors/calculators.py)) e transformação de focos ([`transformar_foco`](../../src/silver/streaming_processing/focus_processor.py)) são implementadas como **funções puras e sem estado** (`Data In -> Data Out`).
+- Funções de limpeza textual/numérica ([`cleaners.py`](../../src/processamento/utils/limpadores.py), [`string_helpers.py`](../../src/processamento/utils/auxiliares_texto.py)), geração de chaves ([`keys.py`](../../src/processamento/utils/chaves.py)), extração de atributos ([`extractor.py`](../../src/processamento/processamento_streaming/processadores/extrator.py)), equações matemáticas ([`calculators.py`](../../src/processamento/processamento_streaming/processadores/calculos.py)) e transformação de focos ([`transformar_foco`](../../src/processamento/processamento_streaming/processador_focos.py)) são implementadas como **funções puras e sem estado** (`Data In -> Data Out`).
 - Não há instanciação de classes utilitárias artificiais para simples transformações de dados, preservando a vetorização sobre séries Pandas/GeoPandas.
 
 ### 3.2 Casca Orientada a Objetos (*OO Shell*) e Contratos (`src/core/contracts/`)

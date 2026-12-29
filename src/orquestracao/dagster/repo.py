@@ -1,4 +1,4 @@
-﻿"""
+"""
 Repositório de Software-Defined Assets (SDA) do Apache Dagster (`repo.py`).
 
 Orquestra as classes de domínio das camadas Bronze, Silver e Gold diretamente

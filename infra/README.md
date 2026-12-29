@@ -1,6 +1,6 @@
 # Especificação Técnica: Infraestrutura Distribuída, Apache Druid e Apache Superset (`infra/`)
 
-> **Trilha Modular — Etapa 17 de 18 (Ciclo 5.2 — Infraestrutura Apache Druid 34.0 e Superset (`infra/`))**: [Anterior: Ciclo 5.1 — Orquestração Apache Dagster (`src/orchestration/`)](../src/orchestration/README.md) | [Portal Geral (`docs/README.md`)](../docs/README.md) | [Próximo: Ciclo 5.3 — Scripts Operacionais, Manutenção e Benchmarks (`scripts/`)](../scripts/README.md)
+> **Trilha Modular — Etapa 17 de 18 (Ciclo 5.2 — Infraestrutura Apache Druid 34.0 e Superset (`infra/`))**: [Anterior: Ciclo 5.1 — Orquestração Apache Dagster (`src/orchestration/`)](../src/orquestracao/README.md) | [Portal Geral (`docs/README.md`)](../docs/README.md) | [Próximo: Ciclo 5.3 — Scripts Operacionais, Manutenção e Benchmarks (`scripts/`)](../scripts/README.md)
 
 Este documento especifica a arquitetura de infraestrutura conteinerizada ([`infra/`](.)), as especificações de ingestão batch e streaming do **Apache Druid 34.0**, os perfis de dimensionamento de capacidade de hardware e o catálogo de consultas e dashboards do **Apache Superset**.
 
@@ -128,7 +128,7 @@ Os arquivos `.env` em [`infra/druid/profiles/`](druid/profiles/) parametrizam os
 
 ## 5. Validação de Contratos de Infraestrutura
 
-Os testes unitários em [`tests/unit/`](tests/unit/) validam estaticamente as especificações JSON do Druid e as consultas SQL do Apache Superset contra os dicionários de dados do projeto:
+Os testes unitários em [`tests/unit/`](../tests/unit/) validam estaticamente as especificações JSON do Druid e as consultas SQL do Apache Superset contra os dicionários de dados do projeto:
 
 ```bash
 uv run pytest infra/tests/unit/test_druid_specs_contract.py infra/tests/unit/test_superset_sql_contract.py
@@ -136,4 +136,4 @@ uv run pytest infra/tests/unit/test_druid_specs_contract.py infra/tests/unit/tes
 
 ---
 
-> **Trilha Modular — Etapa 17 de 18 (Ciclo 5.2 — Infraestrutura Apache Druid 34.0 e Superset (`infra/`))**: [Anterior: Ciclo 5.1 — Orquestração Apache Dagster (`src/orchestration/`)](../src/orchestration/README.md) | [Portal Geral (`docs/README.md`)](../docs/README.md) | [Próximo: Ciclo 5.3 — Scripts Operacionais, Manutenção e Benchmarks (`scripts/`)](../scripts/README.md)
+> **Trilha Modular — Etapa 17 de 18 (Ciclo 5.2 — Infraestrutura Apache Druid 34.0 e Superset (`infra/`))**: [Anterior: Ciclo 5.1 — Orquestração Apache Dagster (`src/orchestration/`)](../src/orquestracao/README.md) | [Portal Geral (`docs/README.md`)](../docs/README.md) | [Próximo: Ciclo 5.3 — Scripts Operacionais, Manutenção e Benchmarks (`scripts/`)](../scripts/README.md)

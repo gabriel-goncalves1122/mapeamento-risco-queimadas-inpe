@@ -1,4 +1,4 @@
-﻿"""
+"""
 Catálogo e fábrica declarativa das 7 camadas espaciais Silver (`SpatialLayerCatalog`).
 
 Retira do `MotorEspacial` a responsabilidade de conhecer os nomes de arquivos,

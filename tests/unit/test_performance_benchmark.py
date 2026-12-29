@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from scripts.benchmarks.benchmark_runner.main import (
     RAW_FIELDS,
     DOCKER_FIELDS,
@@ -92,12 +94,8 @@ def test_validar_statement_rejeita_comando_mutante_e_datasource_fora_do_escopo(t
         "SELECT COUNT(*) FROM dim_rel_hospital_municipio",
         "SELECT COUNT(*) FROM queimadas_focos_calor",
     ):
-        try:
+        with pytest.raises(ValueError):
             validar_statement(statement, sql_file)
-        except ValueError:
-            pass
-        else:
-            raise AssertionError(f"Statement deveria ser rejeitado: {statement}")
 
 
 def test_percentile_calcula_pontos_interpolados():

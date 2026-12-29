@@ -1,6 +1,6 @@
 # Especificação Técnica: Publicação Kafka e Streaming Dual-Branch (`src/gold/streaming/`)
 
-> **Trilha Modular — Etapa 14 de 18 (Ciclo 4.2 — Publicação Kafka e Streaming Dual-Branch (`src/gold/streaming/`))**: [Anterior: Ciclo 4.1 — Modelos Científicos ST-DBSCAN e Grafos SIN (`src/gold/science/`)](../ARQUITETURA.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 4.3 — Dicionário das Tabelas Fato (`src/gold/`)](../DICIONARIO_DADOS.md)
+> **Trilha Modular — Etapa 14 de 18 (Ciclo 4.2 — Publicação Kafka e Streaming Dual-Branch (`src/gold/streaming/`))**: [Anterior: Ciclo 4.1 — Modelos Científicos ST-DBSCAN e Grafos SIN (`src/gold/science/`)](../../docs/architecture/index.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 4.3 — Dicionário das Tabelas Fato (`src/gold/`)](../../docs/data_dictionary/index.md)
 
 Este documento especifica a arquitetura de publicação em streaming da camada Gold ([`src/gold/streaming/`](.)). O pacote implementa os clientes de rede, gerenciadores de auditoria e produtores que despacham os payloads validados das tabelas fato para o cluster Apache Kafka, alimentando a ingestão contínua (*Supervisor Kafka*) do Apache Druid.
 
@@ -85,11 +85,11 @@ classDiagram
 
 ## 2. Cliente de Mensageria Kafka (`kafka_client.py`)
 
-A classe [`KafkaStreamClient`](kafka_client.py#L24-L110) herda de [`StreamPublisherBase`](../../core/contracts/contracts.py#L40-L65) e encapsula o `kafka.KafkaProducer`.
+A classe [`KafkaStreamClient`](cliente_kafka.py#L24-L110) herda de [`StreamPublisherBase`](../core/contracts/contracts.py#L40-L65) e encapsula o `kafka.KafkaProducer`.
 
 ### 2.1 Parâmetros de Rede, Confiabilidade e Serialização
 
-Durante a inicialização em [`_criar_produtor`](kafka_client.py#L47-L83), o `KafkaStreamClient` configura o produtor com garantias estritas de entrega e ordenação:
+Durante a inicialização em [`_criar_produtor`](cliente_kafka.py#L47-L83), o `KafkaStreamClient` configura o produtor com garantias estritas de entrega e ordenação:
 
 | Parâmetro do `KafkaProducer` | Valor Configurado | Origem / Variável | Justificativa de Engenharia |
 | :--- | :--- | :--- | :--- |
@@ -110,20 +110,20 @@ Durante a inicialização em [`_criar_produtor`](kafka_client.py#L47-L83), o `Ka
 
 | Método | Assinatura | Retorno | Descrição Técnica |
 | :--- | :--- | :--- | :--- |
-| [`__init__`](kafka_client.py#L32-L45) | `(self, bootstrap_servers=None, producer_factory=KafkaProducer, settings_obj=None, exit_on_error=True)` | `None` | Inicializa o cliente injetando `producer_factory` e `settings_obj`. Se `exit_on_error=True`, encerra o processo com `sys.exit(1)` caso a conexão inicial falhe; em testes unitários (`exit_on_error=False`), propaga a exceção. |
-| [`enviar`](kafka_client.py#L90-L97) | `(self, topico: str, payload: dict[str, Any])` | `Any` | Enfileira o dicionário assincronamente via `self.producer.send(topico, value=payload)` e anexa os callbacks `_callback_sucesso` e `_callback_erro`. |
-| [`flush`](kafka_client.py#L99-L101) | `(self)` | `None` | Bloqueia até que todas as mensagens enfileiradas no buffer local sejam entregues ao broker (`self.producer.flush()`). |
-| [`flush_and_close`](kafka_client.py#L103-L109) | `(self)` | `None` | Invocado automaticamente por `__exit__`: executa `flush()` seguido de `close()` no socket do `KafkaProducer`. |
+| [`__init__`](cliente_kafka.py#L32-L45) | `(self, bootstrap_servers=None, producer_factory=KafkaProducer, settings_obj=None, exit_on_error=True)` | `None` | Inicializa o cliente injetando `producer_factory` e `settings_obj`. Se `exit_on_error=True`, encerra o processo com `sys.exit(1)` caso a conexão inicial falhe; em testes unitários (`exit_on_error=False`), propaga a exceção. |
+| [`enviar`](cliente_kafka.py#L90-L97) | `(self, topico: str, payload: dict[str, Any])` | `Any` | Enfileira o dicionário assincronamente via `self.producer.send(topico, value=payload)` e anexa os callbacks `_callback_sucesso` e `_callback_erro`. |
+| [`flush`](cliente_kafka.py#L99-L101) | `(self)` | `None` | Bloqueia até que todas as mensagens enfileiradas no buffer local sejam entregues ao broker (`self.producer.flush()`). |
+| [`flush_and_close`](cliente_kafka.py#L103-L109) | `(self)` | `None` | Invocado automaticamente por `__exit__`: executa `flush()` seguido de `close()` no socket do `KafkaProducer`. |
 
 ---
 
 ## 3. Auditoria e Telemetria de Streaming (`streaming_audit_logger.py`)
 
-A classe [`StreamingAuditLogger`](streaming_audit_logger.py#L16-L93) gerencia o ciclo de vida determinístico de até três arquivos locais opcionais de auditoria e telemetria durante a execução do streaming.
+A classe [`StreamingAuditLogger`](auditoria_streaming.py#L16-L93) gerencia o ciclo de vida determinístico de até três arquivos locais opcionais de auditoria e telemetria durante a execução do streaming.
 
 ### 3.1 Esquema de Telemetria (`PROGRESS_FIELDS`)
 
-Quando `--progress-jsonl` ou `--progress-csv` são fornecidos, cada chunk processado grava um registro contendo exatamente as 9 colunas definidas em [`StreamingAuditLogger.PROGRESS_FIELDS`](streaming_audit_logger.py#L22-L32):
+Quando `--progress-jsonl` ou `--progress-csv` são fornecidos, cada chunk processado grava um registro contendo exatamente as 9 colunas definidas em [`StreamingAuditLogger.PROGRESS_FIELDS`](auditoria_streaming.py#L22-L32):
 
 | Campo | Tipo | Descrição Técnica |
 | :--- | :--- | :--- |
@@ -144,8 +144,8 @@ Quando `--progress-jsonl` ou `--progress-csv` são fornecidos, cada chunk proces
 ### 4.1 Fluxo Operacional de Janelas Fechadas Dual-Branch
 
 O sistema dispõe de dois modos de publicação:
-- **Modo Atômico Isolado ([`ProdutorFocosStreaming`](producer_focus.py#L41-L162))**: lê o CSV bruto em chunks (`CHUNK_SIZE_FOCOS = 10000`), enriquece cada linha individualmente via [`ProcessadorFocos.transformar`](../../silver/streaming_processing/focus_processor.py#L31-L33) e publica no tópico `streaming_focos_incendio`.
-- **Modo Dual-Branch com Micro-Batching de Janela Fechada ([`ProdutorEventosStreaming`](producer_events.py#L72-L230))**: publica simultaneamente os focos atômicos válidos em `streaming_focos_incendio` e os clusters ST-DBSCAN consolidados em `streaming_eventos_incendio`.
+- **Modo Atômico Isolado ([`ProdutorFocosStreaming`](produtor_focos.py#L41-L162))**: lê o CSV bruto em chunks (`CHUNK_SIZE_FOCOS = 10000`), enriquece cada linha individualmente via [`ProcessadorFocos.transformar`](../processamento/processamento_streaming/processador_focos.py#L31-L33) e publica no tópico `streaming_focos_incendio`.
+- **Modo Dual-Branch com Micro-Batching de Janela Fechada ([`ProdutorEventosStreaming`](produtor_eventos.py#L72-L230))**: publica simultaneamente os focos atômicos válidos em `streaming_focos_incendio` e os clusters ST-DBSCAN consolidados em `streaming_eventos_incendio`.
 
 ```mermaid
 sequenceDiagram
@@ -187,25 +187,25 @@ sequenceDiagram
 
 ### 4.2 Catálogo de Funções e Classes dos Produtores
 
-#### Módulo [`producer_focus.py`](producer_focus.py)
+#### Módulo [`producer_focus.py`](produtor_focos.py)
 
 | Símbolo | Assinatura | Retorno | Descrição Técnica |
 | :--- | :--- | :--- | :--- |
-| [`linha_para_dict`](producer_focus.py#L28-L32) | `(linha: Any)` | `dict[str, Any]` | Converte `namedtuple` produzida por `chunk.itertuples(index=False)` (`_asdict()`) ou `Mapping` em `dict` padrão. |
-| [`validar_payload_json`](producer_focus.py#L35-L38) | `(payload: dict[str, Any])` | `bool` | Executa `json.dumps(payload, ensure_ascii=False, allow_nan=False)` antes de enfileirar no Kafka para rejeitar registros com `NaN`/`Inf` na origem. |
-| [`ProdutorFocosStreaming._run`](producer_focus.py#L63-L162) | `(self, *args, **kwargs)` | `dict[str, Any]` | Verifica os 8 arquivos obrigatórios (`verificar_arquivos_obrigatorios()`), abre o `KafkaStreamClient` via bloco `with`, itera sobre `RAW_FOCOS` em chunks, executa `processador.transformar` e `kafka_client.enviar(topico, payload_final)` com `flush()` ao fim de cada chunk. Retorna dicionário de telemetria (`total_lido`, `total_enviado`, `total_erros`, `total_coord_invalidas`, `tempo_total_s`, `taxa_msg_s`). |
-| [`iniciar_produtor`](producer_focus.py#L165-L167) | `()` | `dict[str, Any]` | Entrypoint CLI que instancia e executa `ProdutorFocosStreaming().execute()`. |
+| [`linha_para_dict`](produtor_focos.py#L28-L32) | `(linha: Any)` | `dict[str, Any]` | Converte `namedtuple` produzida por `chunk.itertuples(index=False)` (`_asdict()`) ou `Mapping` em `dict` padrão. |
+| [`validar_payload_json`](produtor_focos.py#L35-L38) | `(payload: dict[str, Any])` | `bool` | Executa `json.dumps(payload, ensure_ascii=False, allow_nan=False)` antes de enfileirar no Kafka para rejeitar registros com `NaN`/`Inf` na origem. |
+| [`ProdutorFocosStreaming._run`](produtor_focos.py#L63-L162) | `(self, *args, **kwargs)` | `dict[str, Any]` | Verifica os 8 arquivos obrigatórios (`verificar_arquivos_obrigatorios()`), abre o `KafkaStreamClient` via bloco `with`, itera sobre `RAW_FOCOS` em chunks, executa `processador.transformar` e `kafka_client.enviar(topico, payload_final)` com `flush()` ao fim de cada chunk. Retorna dicionário de telemetria (`total_lido`, `total_enviado`, `total_erros`, `total_coord_invalidas`, `tempo_total_s`, `taxa_msg_s`). |
+| [`iniciar_produtor`](produtor_focos.py#L165-L167) | `()` | `dict[str, Any]` | Entrypoint CLI que instancia e executa `ProdutorFocosStreaming().execute()`. |
 
-#### Módulo [`producer_events.py`](producer_events.py)
+#### Módulo [`producer_events.py`](produtor_eventos.py)
 
 | Símbolo | Assinatura | Retorno | Descrição Técnica |
 | :--- | :--- | :--- | :--- |
-| [`_config_eventos`](producer_events.py#L33-L35) | `(cfg: Any = settings)` | `EventoConfig` | Constrói `EventoConfig` a partir do objeto de configuração ativo via `EventoConfig.from_settings(cfg)`. |
-| [`_enviar_payload`](producer_events.py#L60-L69) | `(kafka_client, topico: str, payload: Any, auditoria: IO[str] \| None = None)` | `None` | Converte `payload` (se possuir `.model_dump()`) em dicionário, envia ao tópico via `kafka_client.enviar(topico, payload_dict)` e, se `auditoria` estiver aberto, grava a linha JSONL correspondente. |
-| [`ProdutorEventosStreaming._run`](producer_events.py#L96-L230) | `(self, debug_jsonl=None, progress_jsonl=None, progress_csv=None)` | `dict[str, Any]` | Executa o replay em janelas temporais fechadas gerenciando `StreamingAuditLogger` e `KafkaStreamClient` em um bloco `with` duplo. Retorna dicionário consolidado contendo `raw_lidas`, `focos_validos`, `focos_enviados`, `eventos_enviados`, `erros_janela` e `tempo_total_s`. |
-| [`iniciar_produtor`](producer_events.py#L233-L243) | `(debug_jsonl=None, progress_jsonl=None, progress_csv=None)` | `dict[str, Any]` | Fachada funcional para execução programática ou via orquestrador. |
-| [`main`](producer_events.py#L246-L258) | `()` | `None` | Parser CLI (`argparse`) que aceita `--debug-jsonl`, `--progress-jsonl` e `--progress-csv`. |
+| [`_config_eventos`](produtor_eventos.py#L33-L35) | `(cfg: Any = settings)` | `EventoConfig` | Constrói `EventoConfig` a partir do objeto de configuração ativo via `EventoConfig.from_settings(cfg)`. |
+| [`_enviar_payload`](produtor_eventos.py#L60-L69) | `(kafka_client, topico: str, payload: Any, auditoria: IO[str] \| None = None)` | `None` | Converte `payload` (se possuir `.model_dump()`) em dicionário, envia ao tópico via `kafka_client.enviar(topico, payload_dict)` e, se `auditoria` estiver aberto, grava a linha JSONL correspondente. |
+| [`ProdutorEventosStreaming._run`](produtor_eventos.py#L96-L230) | `(self, debug_jsonl=None, progress_jsonl=None, progress_csv=None)` | `dict[str, Any]` | Executa o replay em janelas temporais fechadas gerenciando `StreamingAuditLogger` e `KafkaStreamClient` em um bloco `with` duplo. Retorna dicionário consolidado contendo `raw_lidas`, `focos_validos`, `focos_enviados`, `eventos_enviados`, `erros_janela` e `tempo_total_s`. |
+| [`iniciar_produtor`](produtor_eventos.py#L233-L243) | `(debug_jsonl=None, progress_jsonl=None, progress_csv=None)` | `dict[str, Any]` | Fachada funcional para execução programática ou via orquestrador. |
+| [`main`](produtor_eventos.py#L246-L258) | `()` | `None` | Parser CLI (`argparse`) que aceita `--debug-jsonl`, `--progress-jsonl` e `--progress-csv`. |
 
 ---
 
-> **Trilha Modular — Etapa 14 de 18 (Ciclo 4.2 — Publicação Kafka e Streaming Dual-Branch (`src/gold/streaming/`))**: [Anterior: Ciclo 4.1 — Modelos Científicos ST-DBSCAN e Grafos SIN (`src/gold/science/`)](../ARQUITETURA.md) | [Portal Geral (`docs/README.md`)](../../../docs/README.md) | [Próximo: Ciclo 4.3 — Dicionário das Tabelas Fato (`src/gold/`)](../DICIONARIO_DADOS.md)
+> **Trilha Modular — Etapa 14 de 18 (Ciclo 4.2 — Publicação Kafka e Streaming Dual-Branch (`src/gold/streaming/`))**: [Anterior: Ciclo 4.1 — Modelos Científicos ST-DBSCAN e Grafos SIN (`src/gold/science/`)](../../docs/architecture/index.md) | [Portal Geral (`docs/README.md`)](../../docs/README.md) | [Próximo: Ciclo 4.3 — Dicionário das Tabelas Fato (`src/gold/`)](../../docs/data_dictionary/index.md)

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Pipeline ETL da Dimensão de Terras Indígenas (`ETLDimTerrasIndigenas`).
 
 Unifica polígonos fragmentados da FUNAI (`unary_union`), cruza metadados demográficos

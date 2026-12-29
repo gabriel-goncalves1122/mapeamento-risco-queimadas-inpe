@@ -1,4 +1,4 @@
-﻿"""
+"""
 Testes unitários do validador de integridade e unicidade dimensional (`DimensionIntegrityValidator`).
 
 Verifica a aderência aos contratos de dados da Arquitetura Snowflake e do Apache Druid
